@@ -1,0 +1,38 @@
+{
+ "id": "z-image-turbo.vram_gb.468addc87e",
+ "tool": "z-image-turbo",
+ "metric": "vram_gb",
+ "unit": "GB",
+ "value": 15.75,
+ "condition": "only",
+ "settings": {
+  "experiment": "ricerca-z-image-turbo-6ca4d28b",
+  "what_changes": "motore: ComfyUI (flusso standard) / nostro motore (stesso caso, passi letti dal grafo)",
+  "launched_at": "20261214-122310",
+  "measure": "peak of the dedicated memory over the whole test (all jobs)",
+  "dedicated_base_mb": 940
+ },
+ "case": "ricerca-z-image-turbo-6ca4d28b",
+ "date": "2026-12-14",
+ "origin": "ours",
+ "source": "sorveglianza della prova: <HOME>\\AppData\\Local\\Programs\\Python\\Python312\\python.exe <tutorial data>/vs_driver.py <tutorial data>/vs.json",
+ "artifacts": [
+  {
+   "type": "image",
+   "path": "<engine folder>/comfy_B_s0_r2.png"
+  },
+  {
+   "type": "image",
+   "path": "<engine folder>/engine_B_vs-ricerca-z-image-turbo-6ca4d28b_s0_r2_0.png"
+  }
+ ],
+ "experiment": "ricerca-z-image-turbo-6ca4d28b",
+ "hypothesis": "Comparison: ComfyUI (standard flow) versus our engine, using the same prompt, seed, steps, and resolution.",
+ "engine": {
+  "origin": "workshop",
+  "commit": "7634a32ce67a285505c134946d979ae34897f741",
+  "branch": "officina/studio-z-image-turbo-a9a304de-3-rimisura",
+  "folder": "<engine folder>",
+  "reason": "engine activated by the workshop for the tutorial"
+ }
+}

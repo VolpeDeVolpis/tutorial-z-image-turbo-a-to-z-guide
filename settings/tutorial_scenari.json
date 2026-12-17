@@ -1,0 +1,471 @@
+{
+ "pattern": "Regola dell'utente 11/12/2026: i confronti sono COMPLETI e AUTOMATICI. Quando una famiglia ha due modi di fare la stessa cosa (modo standard contro nostro motore; impostazione prima contro dopo per ogni regola scritta) il programma genera da solo il confronto su TUTTI gli scenari della matrice, approvato dal programma. Un solo scenario non vale. Letto da apidoc/tutorial/lab/scenario_config.py.",
+ "no_mark": "none",
+ "approved_by": "program (automatic comparison across scenarios)",
+ "time_metric": "seconds_per_scenario",
+ "consumption_metrics": {
+  "dedicated_peak_gb": "dedicated_gb_per_scenario",
+  "shared_peak_gb": "shared_gb_per_scenario",
+  "ram_peak_gb": "ram_gb_per_scenario",
+  "average_cpu_percent": "cpu_percent_per_scenario"
+ },
+ "sampling_s": 0.5,
+ "verdict": {
+  "same": "same (difference within the noise)",
+  "faster": "{factor} times faster",
+  "slower": "{factor} times slower",
+  "not_measured": "not measured: {reason}",
+  "not_comparable": "not comparable: different definitions (before: {before}; after: {after})"
+ },
+ "measurements_reason": "start = from process off to line {\"pronto\"}; first = from the first job sent to its result, engine just ready; warm = median of the single jobs after a warm-up job; total = from process off to the last result of the real job (all jobs sent together: the engine runs them as it can). Each scenario starts from a fresh process (cold). Consumption of each scenario: peak dedicated and shared memory (above the baseline taken before startup), peak RAM and CPU average of the process tree of the mode.",
+ "protocol_reason": "every mode is a command that speaks in JSON lines: it prints {\"pronto\": true}; it receives on stdin {\"lavori\": [{\"n\": k, \"dati\": ...}]}; it prints {\"fatto\": k} for each job or {\"errore\": text}. A real engine without this adapter = mode «non eseguibile» with the reason.",
+ "families": {
+  "images": {
+   "repetitions": 3,
+   "startup_wait_s": 600,
+   "job_wait_s": 900,
+   "modes": {
+    "standard": {
+     "name": "ComfyUI (standard flow).",
+     "command": [
+      "{python}",
+      "<tutorial data>/comfyui_adapter.py",
+      "--famiglia",
+      "images",
+      "--modo",
+      "standard"
+     ],
+     "required_files": [
+      "<tutorial data>/comfyui_adapter.py",
+      "<ComfyUI>/comfyui-rocm.bat",
+      "<engine folder>/bench.py"
+     ],
+     "start": [
+      "cmd",
+      "/c",
+      "<ComfyUI>/comfyui-rocm.bat"
+     ],
+     "engine_folder": "<ComfyUI>",
+     "output_folder": "<ComfyUI>",
+     "exit_reason": "cartella dove ComfyUI salva le immagini (avvio senza --output-directory = <motore>/output): da qui il «prodotto» di ogni ripetizione, nome con l'id della sessione",
+     "port": 8188,
+     "bench_folder": "<engine folder>",
+     "free_port_wait_s": 20,
+     "ready_wait_s": 600,
+     "job_wait_s": 900,
+     "check_s": 1,
+     "ready_reason": "pronto = ComfyUI risponde su /system_stats (il modello si carica al primo lavoro, come nel flusso standard)",
+     "ready_contract": {
+      "detected_by": "engine_signal",
+      "signal": "ComfyUI risponde su /system_stats",
+      "libraries_loaded": true,
+      "listening": true,
+      "loaded_model": false,
+      "control_waits_s": 1
+     }
+    },
+    "ours": {
+     "name": "our Z-Image engine (queue)",
+     "command": [
+      "{python}",
+      "<tutorial data>/zimage_adapter.py",
+      "--famiglia",
+      "images",
+      "--modo",
+      "ours"
+     ],
+     "required_files": [
+      "<tutorial data>/zimage_adapter.py",
+      "<engine folder>/coda_zimage.py",
+      "<ComfyUI>/python.exe"
+     ],
+     "setting_topic": [
+      "--set",
+      "{chiave}={valore}"
+     ],
+     "interpreter": "<ComfyUI>/python.exe",
+     "engine_folder": "<engine folder>",
+     "folder_topic": [
+      "--cartella-motore",
+      "{cartella}"
+     ],
+     "folder_topic_motif": "12/12: il modo si lancia dalla cartella del motore ATTIVATO dall'officina per il tutorial (engine_pick.py); la cartella qui sopra vale solo se non ce n'e' nessuna, e il record lo dice",
+     "engine": "coda_zimage.py",
+     "ready_wait_s": 600,
+     "job_wait_s": 900,
+     "invitation_to_viewers_wait_s": 60,
+     "check_s": 1,
+     "ready_reason": "ready = first line of the queue engine log (shift taken); the model loads at the first batch of jobs, as in the program",
+     "ready_contract": {
+      "detected_by": "engine_signal",
+      "signal": "launcher line after the engine is created (ComfyUI libraries loaded, queue listening)",
+      "libraries_loaded": true,
+      "listening": true,
+      "loaded_model": false,
+      "control_waits_s": 4
+     },
+     "wait_reason": "attese_di_controllo_s = adapter check (1 s) + engine empty-queue sleep (3 s, coda_zimage.py): wall-clock scenario uncertainty",
+     "launcher": {
+      "files": "<tutorial data>/engine_launcher.py",
+      "module": "guard",
+      "function": "cap_torch_memory",
+      "ready_line": "motore_pronto",
+      "reason": "the queue engine does not write when it is ready: the launcher (ours, the program copy is not touched) wraps the last call before the queue turn and writes the line"
+     }
+    }
+   },
+   "jobs": [
+    "A prompt for a photo of a red fox sitting in a snowy forest at dawn in natural light.",
+    "A prompt for a photo of a humpback whale leaping out of the water at sunset.",
+    "Close-up of a chameleon on a branch, macro photograph.",
+    "An old lighthouse on a cliff in a storm, photograph"
+   ],
+   "scenarios": [
+    {
+     "id": "cold_start",
+     "name": "cold start (from process off to ready)",
+     "names": {
+      "en": "cold start (from everything off to ready)"
+     },
+     "measure": "start",
+     "depends_on_ready": true,
+     "unit": 0
+    },
+    {
+     "id": "first_result",
+     "name": "first result (image latency, engine just ready)",
+     "names": {
+      "en": "first image (engine just ready)"
+     },
+     "measure": "first",
+     "depends_on_ready": true,
+     "unit": 1
+    },
+    {
+     "id": "warm_single",
+     "name": "one image, warm",
+     "names": {
+      "en": "one image with the engine warm"
+     },
+     "measure": "warm",
+     "depends_on_ready": false,
+     "unit": 3
+    },
+    {
+     "id": "real_job",
+     "name": "a documentary series: 12 images in a row with different prompts (jobs in a loop, different seed), from off",
+     "names": {
+      "en": "a series of 12 images in a row with different prompts, from everything off"
+     },
+     "measure": "total",
+     "depends_on_ready": false,
+     "unit": 12
+    }
+   ],
+   "work_folder": "<tutorial data>",
+   "base_seed": 1234,
+   "side": 1024,
+   "steps": 8,
+   "cfg": 1.0,
+   "common_reason": "seme, lato, passi e cfg UGUALI per i due modi (seme = seme_base + numero del lavoro: i prompt ripetuti a giro hanno un seme nuovo, ComfyUI non riusa un risultato identico). Valori del lavoro di riferimento di config/tutorial_famiglie.json e del grafo di bench.py."
+  },
+  "llm": {
+   "repetitions": 3,
+   "startup_wait_s": 600,
+   "job_wait_s": 900,
+   "modes": {
+    "standard": {
+     "port": 8091,
+     "profile": "qwen4/iq4xs_singola_nothinking",
+     "free_port_wait_s": 20,
+     "ready_wait_s": 600,
+     "job_wait_s": 900,
+     "reason_profile": "profile of locale.json used by the tutorial (roles.rapido, phase tutorial_ricerca); a port different from the program's (8080) so as not to touch someone else's server",
+     "name": "same model with basic settings",
+     "command": [
+      "{python}",
+      "<tutorial data>/llm_adapter.py",
+      "--famiglia",
+      "llm",
+      "--modo",
+      "standard"
+     ],
+     "required_files": [
+      "<tutorial data>/llm_adapter.py"
+     ],
+     "requires": [
+      "basic_settings"
+     ],
+     "basic_reason_settings": "topics of the standard llama-server mode (besides -m, --host, --port): the user picks them; as long as they are missing the mode is \"not runnable: missing impostazioni_base\"",
+     "ready_contract": {
+      "detected_by": "engine_signal",
+      "signal": "llama-server risponde 200 su /health (modello gia' caricato)",
+      "libraries_loaded": true,
+      "listening": true,
+      "loaded_model": true,
+      "control_waits_s": 0
+     }
+    },
+    "ours": {
+     "port": 8091,
+     "profile": "qwen4/iq4xs_singola_nothinking",
+     "free_port_wait_s": 20,
+     "ready_wait_s": 600,
+     "job_wait_s": 900,
+     "reason_profile": "profile of locale.json used by the tutorial (roles.rapido, phase tutorial_ricerca); a port different from the program's (8080) so as not to touch someone else's server",
+     "name": "our optimized profile (locale.json)",
+     "command": [
+      "{python}",
+      "<tutorial data>/llm_adapter.py",
+      "--famiglia",
+      "llm",
+      "--modo",
+      "ours"
+     ],
+     "required_files": [
+      "<tutorial data>/llm_adapter.py"
+     ],
+     "setting_topic": [
+      "--set",
+      "{chiave}={valore}"
+     ],
+     "ready_contract": {
+      "detected_by": "engine_signal",
+      "signal": "llama-server risponde 200 su /health (modello gia' caricato)",
+      "libraries_loaded": true,
+      "listening": true,
+      "loaded_model": true,
+      "control_waits_s": 0
+     }
+    }
+   },
+   "jobs": [
+    "Write a 400-word summary of the life cycle of a salmon, then list five facts."
+   ],
+   "scenarios": [
+    {
+     "id": "cold_start",
+     "name": "cold start",
+     "names": {
+      "en": "cold start"
+     },
+     "measure": "start",
+     "depends_on_ready": true,
+     "unit": 0
+    },
+    {
+     "id": "first_result",
+     "name": "first result",
+     "names": {
+      "en": "first answer"
+     },
+     "measure": "first",
+     "depends_on_ready": true,
+     "unit": 1
+    },
+    {
+     "id": "warm_single",
+     "name": "one short question, warm",
+     "names": {
+      "en": "a short question with the model warm"
+     },
+     "measure": "warm",
+     "depends_on_ready": false,
+     "unit": 3
+    },
+    {
+     "id": "real_job",
+     "name": "one long question with a long answer, from cold start",
+     "names": {
+      "en": "a long question with a long answer, from everything off"
+     },
+     "measure": "total",
+     "depends_on_ready": false,
+     "unit": 1
+    }
+   ],
+   "work_folder": "<tutorial data>",
+   "base_seed": 1234,
+   "answer_tokens": 800,
+   "reason_tokens": "maximum response length, the same for both modes (the job asks for about 400 words)"
+  },
+  "entry": {
+   "repetitions": 3,
+   "startup_wait_s": 600,
+   "job_wait_s": 900,
+   "work_folder": "<tutorial data>",
+   "base_seed": 42,
+   "modes": {
+    "standard": {
+     "name": "Higgs original cycle, one sentence per process (no batches and no warm server).",
+     "command": [
+      "{python}",
+      "<tutorial data>/voice_single_adapter.py",
+      "--famiglia",
+      "entry",
+      "--modo",
+      "standard"
+     ],
+     "required_files": [
+      "<tutorial data>/voice_single_adapter.py",
+      "<folder>/bench_base.py",
+      "<ComfyUI>/native.py"
+     ],
+     "interpreter": "<ComfyUI>/python.exe",
+     "engine_folder": "<folder>",
+     "engine": "bench_base.py",
+     "environment": {
+      "miopen_log_level": "1"
+     },
+     "job_wait_s": 900,
+     "item_from": {
+      "files": "<folder>/settings_voce.json",
+      "key": "voice"
+     },
+     "ready_reason": "nothing to start before the work: ready right away; loading the model and encoding the entry are built into every sentence (that is the standard mode)",
+     "ready_contract": {
+      "detected_by": "nothing_to_start",
+      "signal": "no engine before the work",
+      "libraries_loaded": false,
+      "listening": false,
+      "loaded_model": false,
+      "control_waits_s": 0
+     }
+    },
+    "ours": {
+     "name": "the program's Higgs voice server (fight bouts, warm server)",
+     "command": [
+      "{python}",
+      "<tutorial data>/voice_server_adapter.py",
+      "--famiglia",
+      "entry",
+      "--modo",
+      "ours"
+     ],
+     "required_files": [
+      "<tutorial data>/voice_server_adapter.py",
+      "<folder>/server.py"
+     ],
+     "setting_topic": [
+      "--set",
+      "{chiave}={valore}"
+     ],
+     "interpreter": "<ComfyUI>/python.exe",
+     "engine_folder": "<folder>",
+     "engine": "server.py",
+     "topics": [
+      "--idle-shutdown",
+      "0"
+     ],
+     "environment": {
+      "miopen_log_level": "1"
+     },
+     "port": 8092,
+     "free_port_wait_s": 20,
+     "ready_wait_s": 600,
+     "job_wait_s": 900,
+     "item_from": {
+      "files": "<folder>/settings_voce.json",
+      "key": "voice"
+     },
+     "start_reason": "come higgs/avvia_server.bat (stesso interprete, cartella e MIOPEN_LOG_LEVEL); porta diversa da quella del programma (8090) per non toccare un server altrui; --idle-shutdown 0: lo chiude l'adattatore",
+     "ready_reason": "pronto = /health dice ready e non loading",
+     "ready_contract": {
+      "detected_by": "engine_signal",
+      "signal": "/health dice ready e non loading",
+      "libraries_loaded": true,
+      "listening": true,
+      "loaded_model": true,
+      "control_waits_s": 0
+     }
+    }
+   },
+   "jobs": [
+    "The salmon is born in a small mountain stream, among the stones on the riverbed.",
+    "After a few months it heads down toward the sea, following the current of the river.",
+    "It grows in the sea for years and travels thousands of kilometres.",
+    "It then finds its way back home thanks to its sense of smell and swims back up the river against the current.",
+    "Skips the waterfalls, avoids the bears and arrives exhausted at the stream where_to_get_it was born.",
+    "It lays its eggs, and the cycle starts again."
+   ],
+   "works_reason": "a paragraph split into sentences: the real workload sends all the sentences of the paragraph",
+   "scenarios": [
+    {
+     "id": "cold_start",
+     "name": "cold start (from off to ready)",
+     "names": {
+      "en": "cold start (from off to ready)"
+     },
+     "measure": "start",
+     "depends_on_ready": true,
+     "unit": 0
+    },
+    {
+     "id": "first_result",
+     "name": "first phrase (engine just ready)",
+     "names": {
+      "en": "first sentence (engine just ready)"
+     },
+     "measure": "first",
+     "depends_on_ready": true,
+     "unit": 1
+    },
+    {
+     "id": "warm_single",
+     "name": "one sentence, warm",
+     "names": {
+      "en": "one sentence with the engine warm"
+     },
+     "measure": "warm",
+     "depends_on_ready": false,
+     "unit": 3
+    },
+    {
+     "id": "real_job",
+     "name": "a whole paragraph (all sentences), from cold start",
+     "names": {
+      "en": "a whole paragraph, from everything off"
+     },
+     "measure": "total",
+     "depends_on_ready": false,
+     "unit": 6
+    }
+   ]
+  }
+ },
+ "motif_adapters": "Adattatori dei modi (apidoc/tutorial/lab/adapters/): ogni modo e' un comando che parla a righe JSON. «{python}» = l'interprete dell'app. Ogni motore parte come FIGLIO dell'adattatore: la sonda dei consumi (scenario_probe) campiona l'albero e la chiusura dell'albero a fine sessione riporta il PC com'era. Porta della scheda e turno: li prende il driver (lanciato dall'EngineRunner), i motori figli rientrano nel turno del padre. Porta di rete gia' occupata = non e' nostra: errore, niente avviato ne' chiuso.",
+ "depends_on_ready_reason": "Correzione dell'utente 12/12/2026: la definizione del «pronto» conta SOLO per gli scenari i cui tempi dipendono dal «pronto» (avvio a freddo = da spento a pronto; primo risultato = da pronto a immagine). Gli scenari misurati da un capo all'altro (unita' a caldo, serie da documentario) non dipendono dal «pronto»: una definizione non dichiarata non li invalida. Due definizioni non dichiarate non sono mai uguali. Letto da apidoc/tutorial/lab/comparability.py.",
+ "contract_reason": "Regola dell'utente 12/12/2026 (diagnosi prima immagine): (a) un solo contratto di «pronto»: pronto = il modo puo' accettare un lavoro (librerie caricate e motore in ascolto); il modello caricato o no e' DICHIARATO per modo; il pronto si rileva con un segnale esplicito del motore, se manca con la prima risposta a un lavoro minimo, dichiarato nel record. (b) il tempo di un lavoro viene dagli orari del motore; se mancano, dalla comparsa del risultato con la risoluzione del controllo come incertezza. (c) ogni record dice la definizione usata; il verdetto non confronta definizioni diverse. (d) lo scenario composto «da spento a primo risultato» si calcola sempre: e' UNO solo, dichiarato in config/tutorial_indagini.json (composti). Letto da apidoc/tutorial/lab/scenario_measure.py e adapters/contract.py.",
+ "contract_ready": {
+  "detected_by": {
+   "engine_signal": "the engine says on its own that it is ready (server response or launcher line)",
+   "minimum_job": "first response to an empty or minimal job (the engine gives no signal)",
+   "nothing_to_start": "no engine to start before the work: ready right away"
+  },
+  "field_state": [
+   "libraries_loaded",
+   "listening",
+   "loaded_model"
+  ]
+ },
+ "contract_time": {
+  "engine_timings": {
+   "class": "without_check_waits"
+  },
+  "requested_duration": {
+   "class": "without_check_waits"
+  },
+  "process_duration": {
+   "class": "without_check_waits"
+  },
+  "file_appearance": {
+   "class": "with_control_waits"
+  }
+ },
+ "engine_markers": {
+  "start": "start of work",
+  "end": "end of calculation",
+  "saved": "saved"
+ },
+ "reason_markers": "righe scritte dagli adattatori sull'uscita di errore quando un lavoro e' finito, una per orario del motore: «<testo> n=<lavoro> t_motore=<orario epoch>» (fine = orario scritto dal motore: execution_success di ComfyUI, ora del file fatto della coda; inizio = execution_start oppure fine - secondi_lavoro). Senza orario di fine del motore NESSUN marcatore: le fasi restano «non misurato» (regola utente 12/12/2026). Stessi testi dei marcatori di config/tutorial_indagini.json (segnali), letti da timeline_driver.py, che mette t_motore sull'orologio della sessione (adapters/engine_marks.py)."
+}

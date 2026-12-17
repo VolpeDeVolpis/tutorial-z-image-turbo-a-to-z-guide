@@ -1,0 +1,42 @@
+{
+ "id": "z-image-turbo.vram_gb.c30a94f16b",
+ "tool": "z-image-turbo",
+ "metric": "vram_gb",
+ "unit": "GB",
+ "value": 16.67,
+ "condition": "only",
+ "settings": {
+  "experiment": "studio-z-image-turbo-ad9c987c",
+  "what_changes": "Add \"cfg\": 0.5 to the job JSON (the old fixed value was 1.0 for Lightning/Turbo)",
+  "launched_at": "20261214-122802",
+  "measure": "peak of the dedicated memory over the whole test (all jobs)",
+  "dedicated_base_mb": 21130
+ },
+ "case": "studio-z-image-turbo-ad9c987c",
+ "date": "2026-12-14",
+ "origin": "ours",
+ "source": "sorveglianza della prova: <HOME>\\AppData\\Local\\Programs\\Python\\Python312\\python.exe <tutorial data>/queue_driver.py <tutorial data>/lavori.json",
+ "artifacts": [
+  {
+   "type": "image",
+   "path": "<tutorial data>/studio-z-image-turbo-ad9c987c-v2.1.png"
+  },
+  {
+   "type": "image",
+   "path": "<tutorial data>/studio-z-image-turbo-ad9c987c-v1.1.png"
+  },
+  {
+   "type": "image",
+   "path": "<tutorial data>/studio-z-image-turbo-ad9c987c-rif.1.png"
+  }
+ ],
+ "experiment": "studio-z-image-turbo-ad9c987c",
+ "hypothesis": "The 'cfg' setting in job_params.py is None by default, which is treated as 1.0; giving cfg a value below 1.0 may reduce the computation done in each step and shorten generation time.",
+ "engine": {
+  "origin": "workshop",
+  "commit": "7634a32ce67a285505c134946d979ae34897f741",
+  "branch": "officina/studio-z-image-turbo-a9a304de-3-rimisura",
+  "folder": "<engine folder>",
+  "reason": "engine activated by the workshop for the tutorial"
+ }
+}

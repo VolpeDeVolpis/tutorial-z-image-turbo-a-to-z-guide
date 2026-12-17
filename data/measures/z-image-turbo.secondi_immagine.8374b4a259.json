@@ -1,0 +1,55 @@
+{
+ "id": "z-image-turbo.secondi_immagine.8374b4a259",
+ "tool": "z-image-turbo",
+ "metric": "seconds_per_image",
+ "unit": "s",
+ "value": 16.3,
+ "condition": "after",
+ "settings": {
+  "prompt": "A prompt for a photo of a red fox sitting in a snowy forest at dawn in natural light.",
+  "seed": 1234,
+  "width": 1024,
+  "height": 1024,
+  "steps": 9,
+  "job": "ricerca-z-image-turbo-8ddc1b47-v2",
+  "experiment": "ricerca-z-image-turbo-8ddc1b47",
+  "what_changes": "passi: 8 / 9 (stesso prompt e seme, una sola cosa cambia)",
+  "launched_at": "20261214-121155"
+ },
+ "case": "ricerca-z-image-turbo-8ddc1b47",
+ "date": "2026-12-14",
+ "origin": "ours",
+ "source": "comando: <HOME>\\AppData\\Local\\Programs\\Python\\Python312\\python.exe <tutorial data>/queue_driver.py <tutorial data>/lavori.json#ricerca-z-image-turbo-8ddc1b47-v2",
+ "artifacts": [
+  {
+   "type": "output",
+   "path": "<tutorial data>/ricerca-z-image-turbo-8ddc1b47-20261214-121155.log"
+  },
+  {
+   "type": "command",
+   "path": "<tutorial data>/ricerca-z-image-turbo-8ddc1b47-20261214-121155.comando.txt"
+  },
+  {
+   "type": "image",
+   "path": "<tutorial data>/ricerca-z-image-turbo-8ddc1b47-v2.1.png"
+  }
+ ],
+ "repetitions": 3,
+ "measured_values": [
+  17.6,
+  16.3,
+  16.2
+ ],
+ "spread_percent": 4.3,
+ "noise_reference_percent": 0.3,
+ "hypothesis": "using fewer inference steps reduces generation time proportionally | Using the 8-step distilled model will produce clearer images with reasonable composition compared to using more steps. | Raising steps from 9 to a higher value will not significantly improve output quality",
+ "experiment": "ricerca-z-image-turbo-8ddc1b47",
+ "test_seconds": 200.1,
+ "memory_during_the_test_run": {
+  "shared_base_mb": 75,
+  "shared_peak_mb": 303,
+  "dedicated_base_mb": 809,
+  "dedicated_peak_mb": 16312,
+  "shared_beyond_margin": "no"
+ }
+}

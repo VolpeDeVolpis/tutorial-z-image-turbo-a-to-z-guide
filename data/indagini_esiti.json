@@ -1,0 +1,2460 @@
+{
+ "indagine-vuoto-z-image-turbo-0f12378b": {
+  "type": "empty",
+  "tool": "z-image-turbo",
+  "family": "images",
+  "experiment": "scenari-z-image-turbo-691a77cd",
+  "scenarios": [
+   "real_job"
+  ],
+  "name": "waiting time between the end of the computation and the delivered result (checking at intervals) (documentary series: 12 images in a row with different prompts (jobs in rotation, different seed), from cold)",
+  "what": "6.061 s of empty time, 4.1% of the total (difference 4.1% above the measured noise (1.3%) and the safety threshold (1.95%))",
+  "measure_check": "empty measured on the timeline, session by session",
+  "empty": "waiting_at_intervals",
+  "experiments": [
+   "studio-z-image-turbo-4e3ccd66",
+   "studio-z-image-turbo-32e404f1",
+   "studio-z-image-turbo-1e3f8e70",
+   "studio-z-image-turbo-e5ec1b4c",
+   "studio-z-image-turbo-5e6521ee",
+   "studio-z-image-turbo-47b52184",
+   "studio-z-image-turbo-bbd1fdf5",
+   "studio-z-image-turbo-932f65f9"
+  ],
+  "created_at": "2026-12-14 13:44:38",
+  "phases": {
+   "real_job": {
+    "after": [
+     {
+      "name": "process startup until ready",
+      "seconds": 16.822
+     },
+     {
+      "name": "from job submitted to the start of the computation",
+      "seconds": 56.205
+     },
+     {
+      "name": "calculation",
+      "seconds": 10.6
+     },
+     {
+      "name": "from the end of the computation to the delivered result",
+      "seconds": 0.294
+     },
+     {
+      "name": "from job submitted to result",
+      "seconds": 67.096
+     }
+    ],
+    "before": [
+     {
+      "name": "process startup until ready",
+      "seconds": 29.93
+     },
+     {
+      "name": "from job submitted to the start of the computation",
+      "seconds": 0.021
+     },
+     {
+      "name": "calculation",
+      "seconds": 17.77
+     },
+     {
+      "name": "from the end of the computation to the delivered result",
+      "seconds": 0.451
+     },
+     {
+      "name": "from job submitted to result",
+      "seconds": 18.318
+     }
+    ]
+   }
+  },
+  "what_now": "6.061 s of empty time, 4.1% of the total (difference 4.1% above the measured noise (1.3%) and the safety threshold (1.95%))",
+  "tried": [
+   {
+    "hypothesis": "Replace the POLL=0.05 sleep-based queue check with a filesystem event watcher (for example watchdog) so the engine wakes instantly when a new job file arrives, eliminating the polling gap.",
+    "experiment": "studio-z-image-turbo-4e3ccd66",
+    "outcome": "workshop: pending (after the package: not relevant: 0.505 s x 1146 images generated = 9.6 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "Increase the POLL interval sensitivity: reduce POLL from 0.05 s to an even smaller value or spin-lock briefly before sleeping, to catch job arrivals with sub-frame latency.",
+    "experiment": "studio-z-image-turbo-32e404f1",
+    "outcome": "workshop: pending (after the package: not relevant: 0.505 s x 1146 images generated = 9.6 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "Pre-stage the next job: while the engine is still computing the current group (GROUP=6 jobs), read and parse the next batch of JSON files so the transition between groups has no I/O overhead.",
+    "experiment": "studio-z-image-turbo-1e3f8e70",
+    "outcome": "workshop: pending (after the package: not relevant: 0.505 s x 1146 images generated = 9.6 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "Remove the batch boundary overhead by processing jobs one at a time (GROUP=1) so there is no model-reload or group-transition cost between jobs, reducing the gap between jobs.",
+    "experiment": "studio-z-image-turbo-e5ec1b4c",
+    "outcome": "workshop: pending (after the package: not relevant: 0.505 s x 1146 images generated = 9.6 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "The 56.205 s \"from job sent to start of calculation\" in the 'dopo' (after) scenario indicates a cold-start penalty (loading the model from disk) that inflates the latency of the first job and may carry over into the gaps between jobs if the model is reloaded.",
+    "experiment": "studio-z-image-turbo-5e6521ee",
+    "outcome": "workshop: pending (after the package: not relevant: 0.505 s x 1146 images generated = 9.6 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "Overlap preparation and computation: while the GPU computes the current job, use the CPU to parse the next job's parameters (job_params.to_job) and prepare the tensors, so the transition is fully pipelined.",
+    "experiment": "studio-z-image-turbo-47b52184",
+    "outcome": "workshop: pending (after the package: not relevant: 0.505 s x 1146 images generated = 9.6 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "Part of the measured gap may come from the sorted glob and stat calls on the queue folder when jobs are dropped in quickly. Saving the folder listing in a cache, or using an index, would lower the cost of each step.",
+    "experiment": "studio-z-image-turbo-bbd1fdf5",
+    "outcome": "workshop: pending (after the package: not relevant: 0.505 s x 1146 images generated = 9.6 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "Pre-warm the engine at startup: run a dummy inference immediately after guardia.acquire to load all CUDA kernels and model weights into VRAM before the first real job, so the 'from the job being sent to the start of the computation' latency (56.205 s in the cold scenario) is eliminated.",
+    "experiment": "studio-z-image-turbo-932f65f9",
+    "outcome": "workshop: pending (after the package: not relevant: 0.505 s x 1146 images generated = 9.6 minutes (threshold 10)); measurements: not measured"
+   }
+  ]
+ },
+ "indagine-vuoto-z-image-turbo-17298f7e": {
+  "type": "empty",
+  "tool": "z-image-turbo",
+  "family": "images",
+  "experiment": "scenari-z-image-turbo-691a77cd",
+  "scenarios": [
+   "warm_single"
+  ],
+  "name": "process startup not overlapped with the job (one warm image)",
+  "what": "16.617 s idle, 106.5% of the total (difference 106.5% above the measured noise (0.3%) and the safety threshold (0.45%))",
+  "measure_check": "empty measured on the timeline, session by session",
+  "empty": "non_overlapped_start",
+  "experiments": [
+   "studio-z-image-turbo-d057d7a1",
+   "studio-z-image-turbo-9d944611",
+   "studio-z-image-turbo-cb07fd14",
+   "studio-z-image-turbo-ce32dba3",
+   "studio-z-image-turbo-d210524d",
+   "studio-z-image-turbo-f1bac4e6",
+   "studio-z-image-turbo-b4fd8503",
+   "studio-z-image-turbo-cba33200"
+  ],
+  "created_at": "2026-12-14 13:46:48",
+  "phases": {
+   "warm_single": {
+    "after": [
+     {
+      "name": "process startup until ready",
+      "seconds": 16.617
+     },
+     {
+      "name": "from job submitted to the start of the computation",
+      "seconds": 2.982
+     },
+     {
+      "name": "calculation",
+      "seconds": 17.3
+     },
+     {
+      "name": "from the end of the computation to the delivered result",
+      "seconds": 0.724
+     },
+     {
+      "name": "from job submitted to result",
+      "seconds": 21.045
+     }
+    ],
+    "before": [
+     {
+      "name": "process startup until ready",
+      "seconds": 29.965
+     },
+     {
+      "name": "from job submitted to the start of the computation",
+      "seconds": 0.016
+     },
+     {
+      "name": "calculation",
+      "seconds": 17.94
+     },
+     {
+      "name": "from the end of the computation to the delivered result",
+      "seconds": 0.504
+     },
+     {
+      "name": "from job submitted to result",
+      "seconds": 18.204
+     }
+    ]
+   }
+  },
+  "what_now": "16.617 s idle, 106.5% of the total (difference 106.5% above the measured noise (0.3%) and the safety threshold (0.45%))",
+  "tried": [
+   {
+    "hypothesis": "Pre-warm the model during process startup so the model is ready before the first job arrives",
+    "experiment": "studio-z-image-turbo-d057d7a1",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:avvio_non_sovrapposto» before the video; 5.539 s x 1146 images generated = 105.8 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "Use an event to wake the engine instead of polling: replace the 0.05 s sleep loop with a file-system watcher or a pipe signal so a new job is detected instantly.",
+    "experiment": "studio-z-image-turbo-9d944611",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:avvio_non_sovrapposto» before the video; 5.539 s x 1146 images generated = 105.8 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "Never-empty queue: have the caller enqueue the next job before the current one finishes drawing.",
+    "experiment": "studio-z-image-turbo-cb07fd14",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:avvio_non_sovrapposto» before the video; 5.539 s x 1146 images generated = 105.8 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "CPU/GPU overlap: prepare the next batch's tensors (pil_to_tensor, job_params.settings, to_job) on the CPU while the GPU finishes the current batch",
+    "experiment": "studio-z-image-turbo-ce32dba3",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:avvio_non_sovrapposto» before the video; 5.539 s x 1146 images generated = 105.8 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "Pre-load the model weights directly onto the card during process boot using load_unet_on_card, avoiding the RAM intermediate that adds startup latency",
+    "experiment": "studio-z-image-turbo-d210524d",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:avvio_non_sovrapposto» before the video; 5.539 s x 1146 images generated = 105.8 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "Keep the engine alive across batches: avoid re-creating Engine() between queue turns so model warm-up is paid only once per session",
+    "experiment": "studio-z-image-turbo-f1bac4e6",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:avvio_non_sovrapposto» before the video; 5.539 s x 1146 images generated = 105.8 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "Attach the LoRA while the model is loading: apply the Lightning LoRA as a forward-hook branch (attach_lora_as_branch) during idle time between batches instead of at job time.",
+    "experiment": "studio-z-image-turbo-b4fd8503",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:avvio_non_sovrapposto» before the video; 5.539 s x 1146 images generated = 105.8 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "Remove the double glob+read penalty: read all job files once and cache them, rather than re-globbing the queue on every loop iteration",
+    "experiment": "studio-z-image-turbo-cba33200",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:avvio_non_sovrapposto» before the video; 5.539 s x 1146 images generated = 105.8 minutes (threshold 10)); measurements: not measured"
+   }
+  ]
+ },
+ "indagine-vuoto-z-image-turbo-41fb497e": {
+  "type": "empty",
+  "tool": "z-image-turbo",
+  "family": "images",
+  "experiment": "scenari-z-image-turbo-0d2f2aa1",
+  "scenarios": [
+   "real_job"
+  ],
+  "name": "card idle between one job and the next (documentary series: 12 images in a row with different prompts (round-robin jobs, different seed), from off)",
+  "what": "50.822 s idle, 35.0% of the total (difference 35.0% above the measured noise (0.5%) and the safety threshold (0.75%))",
+  "measure_check": "empty measured on the timeline, session by session",
+  "empty": "idle_between_jobs",
+  "experiments": [
+   "studio-z-image-turbo-d5642960",
+   "studio-z-image-turbo-2fd24765",
+   "studio-z-image-turbo-4dd098b7",
+   "studio-z-image-turbo-052b282e",
+   "studio-z-image-turbo-ebeae672",
+   "studio-z-image-turbo-f5fb631f",
+   "studio-z-image-turbo-60dd6e1a",
+   "studio-z-image-turbo-6270fd05"
+  ],
+  "created_at": "2026-12-14 13:40:48",
+  "phases": {
+   "real_job": {
+    "after": [
+     {
+      "name": "process startup until ready",
+      "seconds": 15.386
+     },
+     {
+      "name": "from job submitted to the start of the computation",
+      "seconds": 56.153
+     },
+     {
+      "name": "calculation",
+      "seconds": 10.6
+     },
+     {
+      "name": "from the end of the computation to the delivered result",
+      "seconds": 0.241
+     },
+     {
+      "name": "from job submitted to result",
+      "seconds": 67.085
+     }
+    ],
+    "before": [
+     {
+      "name": "process startup until ready",
+      "seconds": 15.389
+     },
+     {
+      "name": "from job submitted to the start of the computation",
+      "seconds": 56.04
+     },
+     {
+      "name": "calculation",
+      "seconds": 10.6
+     },
+     {
+      "name": "from the end of the computation to the delivered result",
+      "seconds": 0.436
+     },
+     {
+      "name": "from job submitted to result",
+      "seconds": 67.078
+     }
+    ]
+   }
+  },
+  "what_now": "50.822 s idle, 35.0% of the total (difference 35.0% above the measured noise (0.5%) and the safety threshold (0.75%))",
+  "tried": [
+   {
+    "hypothesis": "Cold start: the process needs about 15 seconds to reach the ready state before it can draw the first image, and this time is counted as idle on the timeline.",
+    "experiment": "studio-z-image-turbo-d5642960",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:fermo_fra_lavori» before the video; 4.235 s x 1146 images generated = 80.9 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "The 56 seconds from job submission to the start of computation are mostly taken by loading the models from disk (UNet, LoRA, CLIP, VAE), which could be kept in VRAM between jobs in the same group.",
+    "experiment": "studio-z-image-turbo-2fd24765",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:fermo_fra_lavori» before the video; 4.235 s x 1146 images generated = 80.9 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "The queue is never filled in advance: each job is only written after the previous result has been delivered, which leaves an idle gap while the next job file is written and discovered.",
+    "experiment": "studio-z-image-turbo-4dd098b7",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:fermo_fra_lavori» before the video; 4.235 s x 1146 images generated = 80.9 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "There is no overlap between CPU work (saving the previous image, writing the done file, deleting the job file) and the GPU computation of the next image. The CPU work between jobs adds to the idle gap.",
+    "experiment": "studio-z-image-turbo-052b282e",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:fermo_fra_lavori» before the video; 4.235 s x 1146 images generated = 80.9 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "The group size GROUP=6 creates a reload boundary: after 6 jobs the engine may reload models or LoRAs, which produces a long idle gap at that boundary.",
+    "experiment": "studio-z-image-turbo-ebeae672",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:fermo_fra_lavori» before the video; 4.235 s x 1146 images generated = 80.9 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "Attaching a LoRA as a side branch (attach_lora_as_branch) adds overhead to every job when switching between jobs that use different LoRAs, and this is part of the 56-second preparation time.",
+    "experiment": "studio-z-image-turbo-f5fb631f",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:fermo_fra_lavori» before the video; 4.235 s x 1146 images generated = 80.9 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "The 0.241–0.436 second gap from the end of computation to the delivered result (tensor_to_pils, image save, done-file write) builds up and measurably adds to idle time across 12 images.",
+    "experiment": "studio-z-image-turbo-60dd6e1a",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:fermo_fra_lavori» before the video; 4.235 s x 1146 images generated = 80.9 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "Keeping the models loaded puts pressure on VRAM (the Z-Image UNet alone takes 12 GB, plus the LoRA, CLIP, and VAE), which forces the system to offload or reload between jobs. That creates idle time, which shows up as a gap on the timeline.",
+    "experiment": "studio-z-image-turbo-6270fd05",
+    "outcome": "not measured (state: skipped)"
+   }
+  ]
+ },
+ "indagine-vuoto-z-image-turbo-4c96003e": {
+  "type": "empty",
+  "tool": "z-image-turbo",
+  "family": "images",
+  "experiment": "scenari-z-image-turbo-691a77cd",
+  "scenarios": [
+   "real_job"
+  ],
+  "name": "warm-up before computing with the card idle (documentary series: 12 images in a row with different prompts (turnaround jobs, different seed), from cold)",
+  "what": "56.205 s of empty time, 38.0% of the total (difference 38.0% above the measured noise (1.3%) and the safety threshold (1.95%))",
+  "measure_check": "empty measured on the timeline, session by session",
+  "empty": "batch_warm_up",
+  "experiments": [
+   "studio-z-image-turbo-f37aa7f3",
+   "studio-z-image-turbo-f4d38ee8",
+   "studio-z-image-turbo-fda9e267",
+   "studio-z-image-turbo-65b58abf",
+   "studio-z-image-turbo-dc1e39df",
+   "studio-z-image-turbo-cd3f799a",
+   "studio-z-image-turbo-fcd1e726",
+   "studio-z-image-turbo-0b4bc0dc"
+  ],
+  "created_at": "2026-12-14 13:45:13",
+  "phases": {
+   "real_job": {
+    "after": [
+     {
+      "name": "process startup until ready",
+      "seconds": 16.822
+     },
+     {
+      "name": "from job submitted to the start of the computation",
+      "seconds": 56.205
+     },
+     {
+      "name": "calculation",
+      "seconds": 10.6
+     },
+     {
+      "name": "from the end of the computation to the delivered result",
+      "seconds": 0.294
+     },
+     {
+      "name": "from job submitted to result",
+      "seconds": 67.096
+     }
+    ],
+    "before": [
+     {
+      "name": "process startup until ready",
+      "seconds": 29.93
+     },
+     {
+      "name": "from job submitted to the start of the computation",
+      "seconds": 0.021
+     },
+     {
+      "name": "calculation",
+      "seconds": 17.77
+     },
+     {
+      "name": "from the end of the computation to the delivered result",
+      "seconds": 0.451
+     },
+     {
+      "name": "from job submitted to result",
+      "seconds": 18.318
+     }
+    ]
+   }
+  },
+  "what_now": "56.205 s of empty time, 38.0% of the total (difference 38.0% above the measured noise (1.3%) and the safety threshold (1.95%))",
+  "tried": [
+   {
+    "hypothesis": "Pre-load the first UNet at process startup (z-image-turbo safetensors) so that the first job does not pay the full model-loading cost inside the gap",
+    "experiment": "studio-z-image-turbo-f37aa7f3",
+    "outcome": "workshop: not activated (the diagnosis does not point to any engine file (CODE: sources)); measurements: not measured"
+   },
+   {
+    "hypothesis": "Prepare job N+1 on the CPU while the GPU computes job N, instead of preparing everything one after another before any calculation begins.",
+    "experiment": "studio-z-image-turbo-f4d38ee8",
+    "outcome": "workshop: not activated (the diagnosis does not point to any engine file (CODE: sources)); measurements: not measured"
+   },
+   {
+    "hypothesis": "Use an event to wake the engine instead of a POLL interval: replace time.sleep(POLL=0.05) with a signal sent when a new JSON file appears, removing up to 50 ms of idle time per job.",
+    "experiment": "studio-z-image-turbo-fda9e267",
+    "outcome": "workshop: not activated (the diagnosis does not point to any engine file (CODE: sources)); measurements: not measured"
+   },
+   {
+    "hypothesis": "Never-empty queue: deliver the next job file before the current one finishes calculating, so the queue is never empty and the loop never enters the POLL sleep.",
+    "experiment": "studio-z-image-turbo-65b58abf",
+    "outcome": "workshop: not activated (the diagnosis does not point to any engine file (CODE: sources)); measurements: not measured"
+   },
+   {
+    "hypothesis": "Reduce per-job model reloading by keeping the z-image-turbo UNet resident between jobs in a GROUP batch, so load_unet_on_card is not called repeatedly",
+    "experiment": "studio-z-image-turbo-dc1e39df",
+    "outcome": "workshop: not activated (the diagnosis does not point to any engine file (CODE: sources)); measurements: not measured"
+   },
+   {
+    "hypothesis": "Anticipate GGUF/safetensors file reading by memory-mapping the model file before the first job arrives, so that the OS page cache is warm when load_unet_on_card reads it",
+    "experiment": "studio-z-image-turbo-cd3f799a",
+    "outcome": "workshop: not activated (the diagnosis does not point to any engine file (CODE: sources)); measurements: not measured"
+   },
+   {
+    "hypothesis": "Pre-parse and pre-validate all 12 job JSON files at the start of the batch instead of parsing them one by one inside the main loop, reducing CPU work in the gap",
+    "experiment": "studio-z-image-turbo-fcd1e726",
+    "outcome": "workshop: not activated (the diagnosis does not point to any engine file (CODE: sources)); measurements: not measured"
+   },
+   {
+    "hypothesis": "Avoid free_card / model unload between jobs when the same family (zimage) is used consecutively, keeping the model on card across the full 12-image run",
+    "experiment": "studio-z-image-turbo-0b4bc0dc",
+    "outcome": "workshop: not activated (the diagnosis does not point to any engine file (CODE: sources)); measurements: not measured"
+   }
+  ]
+ },
+ "indagine-vuoto-z-image-turbo-4d593959": {
+  "type": "empty",
+  "tool": "z-image-turbo",
+  "family": "images",
+  "experiment": "scenari-z-image-turbo-0d2f2aa1",
+  "scenarios": [
+   "cold_start"
+  ],
+  "name": "process startup not overlapped with the job (cold start (from process off to ready))",
+  "what": "15.59 s idle, 100.0% of the total (difference 100.0% above the measured noise (37.3%) and the safety threshold (55.95%))",
+  "measure_check": "empty measured on the timeline, session by session",
+  "empty": "non_overlapped_start",
+  "experiments": [
+   "studio-z-image-turbo-7af2af68",
+   "studio-z-image-turbo-d60fd93d",
+   "studio-z-image-turbo-f0bddcae",
+   "studio-z-image-turbo-581ae281",
+   "studio-z-image-turbo-5c32b87c",
+   "studio-z-image-turbo-23aa9c3f"
+  ],
+  "created_at": "2026-12-14 13:40:26",
+  "phases": {
+   "cold_start": {
+    "after": [
+     {
+      "name": "process startup until ready",
+      "seconds": 15.59
+     },
+     {
+      "name": "from job submitted to the start of the computation",
+      "seconds": "not measured"
+     },
+     {
+      "name": "calculation",
+      "seconds": "not measured"
+     },
+     {
+      "name": "from the end of the computation to the delivered result",
+      "seconds": "not measured"
+     },
+     {
+      "name": "from job submitted to result",
+      "seconds": "not measured"
+     }
+    ],
+    "before": [
+     {
+      "name": "process startup until ready",
+      "seconds": 15.382
+     },
+     {
+      "name": "from job submitted to the start of the computation",
+      "seconds": "not measured"
+     },
+     {
+      "name": "calculation",
+      "seconds": "not measured"
+     },
+     {
+      "name": "from the end of the computation to the delivered result",
+      "seconds": "not measured"
+     },
+     {
+      "name": "from job submitted to result",
+      "seconds": "not measured"
+     }
+    ]
+   }
+  },
+  "what_now": "15.59 s idle, 100.0% of the total (difference 100.0% above the measured noise (37.3%) and the safety threshold (55.95%))",
+  "tried": [
+   {
+    "hypothesis": "Process pre-warming at app startup: the coda process is launched when the app starts, not when the first job is enqueued",
+    "experiment": "studio-z-image-turbo-7af2af68",
+    "outcome": "workshop: pending (after the package: WARNING gain per unit not measured: after the package); measurements: not measured"
+   },
+   {
+    "hypothesis": "Load the Z-Image model weights into VRAM during process initialization, before the first job arrives.",
+    "experiment": "studio-z-image-turbo-d60fd93d",
+    "outcome": "workshop: pending (after the package: WARNING gain per unit not measured: after the package); measurements: not measured"
+   },
+   {
+    "hypothesis": "Use an event to wake the engine instead of a polling interval: replace the sleep loop with an operating-system file-change notification.",
+    "experiment": "studio-z-image-turbo-f0bddcae",
+    "outcome": "workshop: pending (after the package: WARNING gain per unit not measured: after the package); measurements: not measured"
+   },
+   {
+    "hypothesis": "Pre-stage job parameters during the cold start: validate and parse job_params while the model is still loading",
+    "experiment": "studio-z-image-turbo-581ae281",
+    "outcome": "workshop: pending (after the package: WARNING gain per unit not measured: after the package); measurements: not measured"
+   },
+   {
+    "hypothesis": "Keep the process alive between batches: avoid full restart by letting the polling loop persist across job submissions",
+    "experiment": "studio-z-image-turbo-5c32b87c",
+    "outcome": "workshop: pending (after the package: WARNING gain per unit not measured: after the package); measurements: not measured"
+   },
+   {
+    "hypothesis": "Send the next job to the queue before the current one finishes (queue never empty): overlap job submission with the computation that is already running.",
+    "experiment": "studio-z-image-turbo-23aa9c3f",
+    "outcome": "workshop: pending (after the package: WARNING gain per unit not measured: after the package); measurements: not measured"
+   }
+  ]
+ },
+ "indagine-vuoto-z-image-turbo-4d932840": {
+  "type": "empty",
+  "tool": "z-image-turbo",
+  "family": "images",
+  "experiment": "scenari-z-image-turbo-0d2f2aa1",
+  "scenarios": [
+   "real_job"
+  ],
+  "name": "process startup not overlapped with the job (documentary series: 12 images in a row with different prompts (round-robin jobs, different seed), from off)",
+  "what": "15.386 s idle, 10.6% of the total (difference 10.6% above the measured noise (0.5%) and the safety threshold (0.75%))",
+  "measure_check": "empty measured on the timeline, session by session",
+  "empty": "non_overlapped_start",
+  "experiments": [
+   "studio-z-image-turbo-a13aea3a",
+   "studio-z-image-turbo-59cf43ec",
+   "studio-z-image-turbo-131d2cb3",
+   "studio-z-image-turbo-3eb010f1",
+   "studio-z-image-turbo-182fec7b",
+   "studio-z-image-turbo-51593b5f",
+   "studio-z-image-turbo-fbb472b7",
+   "studio-z-image-turbo-e5a793fe"
+  ],
+  "created_at": "2026-12-14 13:41:29",
+  "phases": {
+   "real_job": {
+    "after": [
+     {
+      "name": "process startup until ready",
+      "seconds": 15.386
+     },
+     {
+      "name": "from job submitted to the start of the computation",
+      "seconds": 56.153
+     },
+     {
+      "name": "calculation",
+      "seconds": 10.6
+     },
+     {
+      "name": "from the end of the computation to the delivered result",
+      "seconds": 0.241
+     },
+     {
+      "name": "from job submitted to result",
+      "seconds": 67.085
+     }
+    ],
+    "before": [
+     {
+      "name": "process startup until ready",
+      "seconds": 15.389
+     },
+     {
+      "name": "from job submitted to the start of the computation",
+      "seconds": 56.04
+     },
+     {
+      "name": "calculation",
+      "seconds": 10.6
+     },
+     {
+      "name": "from the end of the computation to the delivered result",
+      "seconds": 0.436
+     },
+     {
+      "name": "from job submitted to result",
+      "seconds": 67.078
+     }
+    ]
+   }
+  },
+  "what_now": "15.386 s idle, 10.6% of the total (difference 10.6% above the measured noise (0.5%) and the safety threshold (0.75%))",
+  "tried": [
+   {
+    "hypothesis": "Pre-warm the model during process startup so the first job arrives with the model already loaded, eliminating the gap between the process being ready and the start of the computation.",
+    "experiment": "studio-z-image-turbo-a13aea3a",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:avvio_non_sovrapposto» before the video; 1.282 s x 1146 images generated = 24.5 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "Pre-load the next job's LoRA weights while the current batch is generating, avoiding LoRA loading time between batches.",
+    "experiment": "studio-z-image-turbo-59cf43ec",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:avvio_non_sovrapposto» before the video; 1.282 s x 1146 images generated = 24.5 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "Pre-parse and validate all queue JSON files immediately after the process is ready, before the first generate_many call, removing file-read latency from the critical path.",
+    "experiment": "studio-z-image-turbo-131d2cb3",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:avvio_non_sovrapposto» before the video; 1.282 s x 1146 images generated = 24.5 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "Increase GROUP from 6 to 12 to match the documentary series size, reducing model-switch overhead and keeping one model load for the entire series.",
+    "experiment": "studio-z-image-turbo-3eb010f1",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:avvio_non_sovrapposto» before the video; 1.282 s x 1146 images generated = 24.5 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "Remove the 0.05 s poll sleep when jobs are already available, eliminating the dead time between the queue check and the start of generate_many.",
+    "experiment": "studio-z-image-turbo-182fec7b",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:avvio_non_sovrapposto» before the video; 1.282 s x 1146 images generated = 24.5 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "Let the GPU compute batch N while the CPU prepares and saves the results of batch N-1, so saving images does not block the next calculation.",
+    "experiment": "studio-z-image-turbo-51593b5f",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:avvio_non_sovrapposto» before the video; 1.282 s x 1146 images generated = 24.5 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "Create the output folders for all 12 images at the start of the batch, so no mkdir calls are needed while the results are saved.",
+    "experiment": "studio-z-image-turbo-fbb472b7",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:avvio_non_sovrapposto» before the video; 1.282 s x 1146 images generated = 24.5 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "Skip free_card() and keep_loaded between batches when all 12 jobs use the same model family, so that memory is not cleaned up and reloaded unnecessarily.",
+    "experiment": "studio-z-image-turbo-e5a793fe",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:avvio_non_sovrapposto» before the video; 1.282 s x 1146 images generated = 24.5 minutes (threshold 10)); measurements: not measured"
+   }
+  ]
+ },
+ "indagine-vuoto-z-image-turbo-4ef75e8c": {
+  "type": "empty",
+  "tool": "z-image-turbo",
+  "family": "images",
+  "experiment": "scenari-z-image-turbo-691a77cd",
+  "scenarios": [
+   "warm_single"
+  ],
+  "name": "idle card between one job and the next (a warm image)",
+  "what": "7.277 s of empty time, 46.6% of the total (difference 46.6% above the measured noise (0.3%) and the safety threshold (0.45%))",
+  "measure_check": "empty measured on the timeline, session by session",
+  "empty": "idle_between_jobs",
+  "experiments": [
+   "studio-z-image-turbo-2356453f",
+   "studio-z-image-turbo-90dbc6d3",
+   "studio-z-image-turbo-5fd0dc75",
+   "studio-z-image-turbo-cd88c5de",
+   "studio-z-image-turbo-b22f35cf",
+   "studio-z-image-turbo-58dd931b",
+   "studio-z-image-turbo-638786b6",
+   "studio-z-image-turbo-15feb9f5"
+  ],
+  "created_at": "2026-12-14 13:46:09",
+  "phases": {
+   "warm_single": {
+    "after": [
+     {
+      "name": "process startup until ready",
+      "seconds": 16.617
+     },
+     {
+      "name": "from job submitted to the start of the computation",
+      "seconds": 2.982
+     },
+     {
+      "name": "calculation",
+      "seconds": 17.3
+     },
+     {
+      "name": "from the end of the computation to the delivered result",
+      "seconds": 0.724
+     },
+     {
+      "name": "from job submitted to result",
+      "seconds": 21.045
+     }
+    ],
+    "before": [
+     {
+      "name": "process startup until ready",
+      "seconds": 29.965
+     },
+     {
+      "name": "from job submitted to the start of the computation",
+      "seconds": 0.016
+     },
+     {
+      "name": "calculation",
+      "seconds": 17.94
+     },
+     {
+      "name": "from the end of the computation to the delivered result",
+      "seconds": 0.504
+     },
+     {
+      "name": "from job submitted to result",
+      "seconds": 18.204
+     }
+    ]
+   }
+  },
+  "what_now": "7.277 s of empty time, 46.6% of the total (difference 46.6% above the measured noise (0.3%) and the safety threshold (0.45%))",
+  "tried": [
+   {
+    "hypothesis": "The queue is checked every POLL interval (0.05 s), and this interval is too long: a job submitted just after a check has to wait before it is picked up, which wastes time.",
+    "experiment": "studio-z-image-turbo-2356453f",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:fermo_fra_lavori» before the video; 2.426 s x 1146 images generated = 46.3 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "Jobs are not pre-loaded before the current job finishes; the queue empties between batches",
+    "experiment": "studio-z-image-turbo-90dbc6d3",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:fermo_fra_lavori» before the video; 2.426 s x 1146 images generated = 46.3 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "The CPU work (reading job files, building tensors, saving results) happens one step at a time together with the GPU computation, instead of running alongside it.",
+    "experiment": "studio-z-image-turbo-5fd0dc75",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:fermo_fra_lavori» before the video; 2.426 s x 1146 images generated = 46.3 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "The 2.982 s between sending the job and starting the calculation includes model initialization that could be warmed up in advance.",
+    "experiment": "studio-z-image-turbo-cd88c5de",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:fermo_fra_lavori» before the video; 2.426 s x 1146 images generated = 46.3 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "LoRAs are attached through forward hooks (attach_lora_as_branch) on every step instead of once per job.",
+    "experiment": "studio-z-image-turbo-b22f35cf",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:fermo_fra_lavori» before the video; 2.426 s x 1146 images generated = 46.3 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "File I/O (reading JSON jobs, writing results, moving to done folder) blocks the main loop",
+    "experiment": "studio-z-image-turbo-58dd931b",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:fermo_fra_lavori» before the video; 2.426 s x 1146 images generated = 46.3 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "The 0.724 s from the end of calculation to delivery of the result includes serialization or disk writes that are not needed.",
+    "experiment": "studio-z-image-turbo-638786b6",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:fermo_fra_lavori» before the video; 2.426 s x 1146 images generated = 46.3 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "A GROUP size of 6 jobs per load is too small, which causes frequent model re-loads or context switches.",
+    "experiment": "studio-z-image-turbo-15feb9f5",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:fermo_fra_lavori» before the video; 2.426 s x 1146 images generated = 46.3 minutes (threshold 10)); measurements: not measured"
+   }
+  ]
+ },
+ "indagine-vuoto-z-image-turbo-598cae50": {
+  "type": "empty",
+  "tool": "z-image-turbo",
+  "family": "images",
+  "experiment": "scenari-z-image-turbo-0d2f2aa1",
+  "scenarios": [
+   "warm_single"
+  ],
+  "name": "waiting time between the end of the computation and the delivered result (checking at intervals) (one warm image)",
+  "what": "1.757 s idle, 11.5% of the total (difference 11.5% above the measured noise (0.3%) and the safety threshold (0.45%))",
+  "measure_check": "empty measured on the timeline, session by session",
+  "empty": "waiting_at_intervals",
+  "experiments": [
+   "studio-z-image-turbo-9475a7bf",
+   "studio-z-image-turbo-ca49a902",
+   "studio-z-image-turbo-a5dc772d",
+   "studio-z-image-turbo-44428de0",
+   "studio-z-image-turbo-757d449a",
+   "studio-z-image-turbo-3d8a762a",
+   "studio-z-image-turbo-fb2c209e",
+   "studio-z-image-turbo-c449f920"
+  ],
+  "created_at": "2026-12-14 13:43:06",
+  "phases": {
+   "warm_single": {
+    "after": [
+     {
+      "name": "process startup until ready",
+      "seconds": 15.386
+     },
+     {
+      "name": "from job submitted to the start of the computation",
+      "seconds": 2.942
+     },
+     {
+      "name": "calculation",
+      "seconds": 16.8
+     },
+     {
+      "name": "from the end of the computation to the delivered result",
+      "seconds": 0.277
+     },
+     {
+      "name": "from job submitted to result",
+      "seconds": 20.019
+     }
+    ],
+    "before": [
+     {
+      "name": "process startup until ready",
+      "seconds": 15.399
+     },
+     {
+      "name": "from job submitted to the start of the computation",
+      "seconds": 2.951
+     },
+     {
+      "name": "calculation",
+      "seconds": 16.8
+     },
+     {
+      "name": "from the end of the computation to the delivered result",
+      "seconds": 0.366
+     },
+     {
+      "name": "from job submitted to result",
+      "seconds": 20.022
+     }
+    ]
+   }
+  },
+  "what_now": "1.757 s idle, 11.5% of the total (difference 11.5% above the measured noise (0.3%) and the safety threshold (0.45%))",
+  "tried": [
+   {
+    "hypothesis": "Replace the POLL interval sleep with an event-based wake-up (file-system watcher or pipe) so the engine is notified the instant a job file appears, instead of checking every 0.05 s and potentially waiting up to 50 ms before starting.",
+    "experiment": "studio-z-image-turbo-9475a7bf",
+    "outcome": "workshop: not activated (the diagnosis does not point to any engine file (CODE: sources)); measurements: not measured"
+   },
+   {
+    "hypothesis": "Deliver the whole job list in advance so the next batch is already read and parsed before the current batch finishes, taking the JSON-read and parse time off the critical path.",
+    "experiment": "studio-z-image-turbo-ca49a902",
+    "outcome": "workshop: not activated (the diagnosis does not point to any engine file (CODE: sources)); measurements: not measured"
+   },
+   {
+    "hypothesis": "Write result files and print log lines in a background thread so the main loop can glob the next batch while I/O is still in progress, overlapping save time with the next poll.",
+    "experiment": "studio-z-image-turbo-a5dc772d",
+    "outcome": "not measured (state: non_applicabile)"
+   },
+   {
+    "hypothesis": "Remove the GROUP batching overhead by processing jobs one at a time when the queue holds only one job, so no batch-read delay is added for single-image workloads.",
+    "experiment": "studio-z-image-turbo-44428de0",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:attesa_a_intervalli» before the video; 0.586 s x 1146 images generated = 11.2 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "Pre-convert job params (job_params.settings / to_job) for the entire queue before calling generate_many, so parameter validation and conversion do not sit on the critical path between poll and calculation start.",
+    "experiment": "studio-z-image-turbo-757d449a",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:attesa_a_intervalli» before the video; 0.586 s x 1146 images generated = 11.2 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "Increase GROUP size so fewer poll-save-read cycles are needed across a long queue, amortising the fixed overhead per batch over more images and reducing the cumulative empty time.",
+    "experiment": "studio-z-image-turbo-3d8a762a",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:attesa_a_intervalli» before the video; 0.586 s x 1146 images generated = 11.2 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "Save the previous batch's results while the GPU computes: while the GPU draws the current batch, a background thread writes the previous batch's images to disk, so the saving time does not add to the gap between batches.",
+    "experiment": "studio-z-image-turbo-fb2c209e",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:attesa_a_intervalli» before the video; 0.586 s x 1146 images generated = 11.2 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "Start engine.generate_many (which loads the model) before confirming the queue is non-empty, using a speculative start: begin loading the model as soon as the previous batch finishes, then check the queue; if it is empty, the model stays loaded for the next job and there is no reload penalty.",
+    "experiment": "studio-z-image-turbo-c449f920",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:attesa_a_intervalli» before the video; 0.586 s x 1146 images generated = 11.2 minutes (threshold 10)); measurements: not measured"
+   }
+  ]
+ },
+ "indagine-vuoto-z-image-turbo-5a40468c": {
+  "type": "empty",
+  "tool": "z-image-turbo",
+  "family": "images",
+  "experiment": "scenari-z-image-turbo-691a77cd",
+  "scenarios": [
+   "cold_start"
+  ],
+  "name": "process startup not overlapped with the job (cold start (from process off to ready))",
+  "what": "17.221 s idle, 100.0% of the total (difference 100.0% above the measured noise (16.5%) and the safety threshold (24.75%))",
+  "measure_check": "empty measured on the timeline, session by session",
+  "empty": "non_overlapped_start",
+  "experiments": [
+   "studio-z-image-turbo-25ef3bbb",
+   "studio-z-image-turbo-b5def760",
+   "studio-z-image-turbo-1dce043f",
+   "studio-z-image-turbo-0fb310fe",
+   "studio-z-image-turbo-f31b65b7",
+   "studio-z-image-turbo-a6c5f966"
+  ],
+  "created_at": "2026-12-14 13:43:55",
+  "phases": {
+   "cold_start": {
+    "after": [
+     {
+      "name": "process startup until ready",
+      "seconds": 17.221
+     },
+     {
+      "name": "from job submitted to the start of the computation",
+      "seconds": "not measured"
+     },
+     {
+      "name": "calculation",
+      "seconds": "not measured"
+     },
+     {
+      "name": "from the end of the computation to the delivered result",
+      "seconds": "not measured"
+     },
+     {
+      "name": "from job submitted to result",
+      "seconds": "not measured"
+     }
+    ],
+    "before": [
+     {
+      "name": "process startup until ready",
+      "seconds": 30.041
+     },
+     {
+      "name": "from job submitted to the start of the computation",
+      "seconds": "not measured"
+     },
+     {
+      "name": "calculation",
+      "seconds": "not measured"
+     },
+     {
+      "name": "from the end of the computation to the delivered result",
+      "seconds": "not measured"
+     },
+     {
+      "name": "from job submitted to result",
+      "seconds": "not measured"
+     }
+    ]
+   }
+  },
+  "what_now": "17.221 s idle, 100.0% of the total (difference 100.0% above the measured noise (16.5%) and the safety threshold (24.75%))",
+  "tried": [
+   {
+    "hypothesis": "Load the Z-Image model right after the process starts, before the queue loop, so the 17.221 s startup gap is covered by model preparation.",
+    "experiment": "studio-z-image-turbo-25ef3bbb",
+    "outcome": "workshop: pending (after the package: WARNING gain per unit not measured: after the package); measurements: not measured"
+   },
+   {
+    "hypothesis": "Wake the engine with an event when the queue file appears, instead of checking every 0.05 s, so work starts the moment a job arrives rather than waiting for the next check.",
+    "experiment": "studio-z-image-turbo-b5def760",
+    "outcome": "workshop: pending (after the package: WARNING gain per unit not measured: after the package); measurements: not measured"
+   },
+   {
+    "hypothesis": "Pre-parse the next job file during the current image generation so the CPU prepares job N+1 while the GPU computes job N, eliminating the inter-job gap within a group",
+    "experiment": "studio-z-image-turbo-1dce043f",
+    "outcome": "workshop: pending (after the package: WARNING gain per unit not measured: after the package); measurements: not measured"
+   },
+   {
+    "hypothesis": "Reduce startup by skipping the guardia.acquire card-lock wait when the card is known to be free, which shortens the sequential initialization time before the engine becomes ready",
+    "experiment": "studio-z-image-turbo-0fb310fe",
+    "outcome": "workshop: pending (after the package: WARNING gain per unit not measured: after the package); measurements: not measured"
+   },
+   {
+    "hypothesis": "Warm-start the model weights from the memory-mapped file while the process is booting, in a background thread, so that load_unet_on_card and attach_lora_as_branch run at the same time as the remaining startup steps.",
+    "experiment": "studio-z-image-turbo-f31b65b7",
+    "outcome": "workshop: pending (after the package: WARNING gain per unit not measured: after the package); measurements: not measured"
+   },
+   {
+    "hypothesis": "Build the engine object (pipelines.Engine) before entering the queue loop, so the first generate_many call does not pay a one-time initialization cost that shows up as a startup gap.",
+    "experiment": "studio-z-image-turbo-a6c5f966",
+    "outcome": "workshop: pending (after the package: WARNING gain per unit not measured: after the package); measurements: not measured"
+   }
+  ]
+ },
+ "indagine-vuoto-z-image-turbo-678d50a1": {
+  "type": "empty",
+  "tool": "z-image-turbo",
+  "family": "images",
+  "experiment": "scenari-z-image-turbo-0d2f2aa1",
+  "scenarios": [
+   "first_result"
+  ],
+  "name": "process startup not overlapped with the job (first result (latency of one image, engine just ready))",
+  "what": "15.396 s idle, 91.1% of the total (difference 91.1% above the measured noise (7.7%) and the safety threshold (11.55%))",
+  "measure_check": "empty measured on the timeline, session by session",
+  "empty": "non_overlapped_start",
+  "experiments": [
+   "studio-z-image-turbo-8f84bacb",
+   "studio-z-image-turbo-0a317ded",
+   "studio-z-image-turbo-3edb5e70",
+   "studio-z-image-turbo-26e87593",
+   "studio-z-image-turbo-ae6fa2ca",
+   "studio-z-image-turbo-a41a3280",
+   "studio-z-image-turbo-d4c9091e"
+  ],
+  "created_at": "2026-12-14 13:42:09",
+  "phases": {
+   "first_result": {
+    "after": [
+     {
+      "name": "process startup until ready",
+      "seconds": 15.396
+     },
+     {
+      "name": "from job submitted to the start of the computation",
+      "seconds": 2.886
+     },
+     {
+      "name": "calculation",
+      "seconds": 16.8
+     },
+     {
+      "name": "from the end of the computation to the delivered result",
+      "seconds": 0.341
+     },
+     {
+      "name": "from job submitted to result",
+      "seconds": 20.022
+     }
+    ],
+    "before": [
+     {
+      "name": "process startup until ready",
+      "seconds": 15.385
+     },
+     {
+      "name": "from job submitted to the start of the computation",
+      "seconds": 2.86
+     },
+     {
+      "name": "calculation",
+      "seconds": 16.8
+     },
+     {
+      "name": "from the end of the computation to the delivered result",
+      "seconds": 0.397
+     },
+     {
+      "name": "from job submitted to result",
+      "seconds": 20.024
+     }
+    ]
+   }
+  },
+  "what_now": "15.396 s idle, 91.1% of the total (difference 91.1% above the measured noise (7.7%) and the safety threshold (11.55%))",
+  "tried": [
+   {
+    "hypothesis": "Start the Z-Image Turbo process and begin loading models before the first job is added to the queue, so the 15.396 s startup is hidden behind idle time instead of delaying the first result",
+    "experiment": "studio-z-image-turbo-8f84bacb",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:avvio_non_sovrapposto» before the video; 15.396 s x 1146 images generated = 294.1 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "Load the Z-Image Turbo model weights into GPU memory during the 'from job submission to the start of the calculation' phase (2.886 s) by issuing a warm-up load right after the process starts, before any job arrives.",
+    "experiment": "studio-z-image-turbo-0a317ded",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:avvio_non_sovrapposto» before the video; 15.396 s x 1146 images generated = 294.1 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "Start preparing the first job on the CPU while the model is still loading: parse the job JSON files during process start-up and wake up on events instead of checking in a loop.",
+    "experiment": "studio-z-image-turbo-3edb5e70",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:avvio_non_sovrapposto» before the video; 15.396 s x 1146 images generated = 294.1 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "Keep the queue non-empty by pre-enqueuing the next job before the current one finishes, so that GROUP processing has no gap between groups and the time line shows no idle segments",
+    "experiment": "studio-z-image-turbo-26e87593",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:avvio_non_sovrapposto» before the video; 15.396 s x 1146 images generated = 294.1 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "Pipeline CPU and GPU work: while the GPU computes the current batch of GROUP=6 images, let the CPU prepare the next batch of jobs (parsing and validating them with job_params.check) at the same time, removing the sequential gap between batches.",
+    "experiment": "studio-z-image-turbo-ae6fa2ca",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:avvio_non_sovrapposto» before the video; 15.396 s x 1146 images generated = 294.1 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "Remove the guardia.acquire turn acquisition from the first-job critical path by pre-acquiring the card turn during process startup, so that the 15.396 s startup does not include waiting for another process to release the card",
+    "experiment": "studio-z-image-turbo-a41a3280",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:avvio_non_sovrapposto» before the video; 15.396 s x 1146 images generated = 294.1 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "Reduce the 0.341 s post-computation overhead ('from the end of the computation to the delivered result') by saving images asynchronously or writing the done JSON in a background thread instead of blocking the loop",
+    "experiment": "studio-z-image-turbo-d4c9091e",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:avvio_non_sovrapposto» before the video; 15.396 s x 1146 images generated = 294.1 minutes (threshold 10)); measurements: not measured"
+   }
+  ]
+ },
+ "indagine-vuoto-z-image-turbo-7de1d8ac": {
+  "type": "empty",
+  "tool": "z-image-turbo",
+  "family": "images",
+  "experiment": "scenari-z-image-turbo-691a77cd",
+  "scenarios": [
+   "first_result"
+  ],
+  "name": "warm-up before computing with the card idle (first result (image latency, engine just ready))",
+  "what": "2.934 s idle, 17.0% of the total (difference 17.0% above the measured noise (11.0%) and the safety threshold (16.5%))",
+  "measure_check": "empty measured on the timeline, session by session",
+  "empty": "batch_warm_up",
+  "experiments": [
+   "studio-z-image-turbo-2c51b9b6",
+   "studio-z-image-turbo-86079e0d",
+   "studio-z-image-turbo-7a9452cd",
+   "studio-z-image-turbo-4fd79f3d",
+   "studio-z-image-turbo-bcfb7611",
+   "studio-z-image-turbo-bc7ac077",
+   "studio-z-image-turbo-29b8b158",
+   "studio-z-image-turbo-913dec37"
+  ],
+  "created_at": "2026-12-14 13:45:54",
+  "phases": {
+   "first_result": {
+    "after": [
+     {
+      "name": "process startup until ready",
+      "seconds": 16.235
+     },
+     {
+      "name": "from job submitted to the start of the computation",
+      "seconds": 2.934
+     },
+     {
+      "name": "calculation",
+      "seconds": 17.3
+     },
+     {
+      "name": "from the end of the computation to the delivered result",
+      "seconds": 0.88
+     },
+     {
+      "name": "from job submitted to result",
+      "seconds": 21.027
+     }
+    ],
+    "before": [
+     {
+      "name": "process startup until ready",
+      "seconds": 30.063
+     },
+     {
+      "name": "from job submitted to the start of the computation",
+      "seconds": 0.008
+     },
+     {
+      "name": "calculation",
+      "seconds": 17.874
+     },
+     {
+      "name": "from the end of the computation to the delivered result",
+      "seconds": 0.663
+     },
+     {
+      "name": "from job submitted to result",
+      "seconds": 18.355
+     }
+    ]
+   }
+  },
+  "what_now": "2.934 s idle, 17.0% of the total (difference 17.0% above the measured noise (11.0%) and the safety threshold (16.5%))",
+  "tried": [
+   {
+    "hypothesis": "The engine stays idle while the model loads, because preparing the first job (loading the weights onto the GPU) is not overlapped with any computation. Using the SOLUTION CATALOG approach of preparing work ahead of time at startup would remove this idle gap before the first calculation.",
+    "experiment": "studio-z-image-turbo-2c51b9b6",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:preparazione_in_serie» before the video; 2.934 s x 1146 images generated = 56.0 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "CPU work and GPU work run one after the other: the CPU sets up the parameters for the next job and saves the current result while the GPU just waits. If the CPU prepared job N+1 and saved job N at the same time the GPU was working, this extra work would be hidden inside the GPU's busy time.",
+    "experiment": "studio-z-image-turbo-86079e0d",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:preparazione_in_serie» before the video; 2.934 s x 1146 images generated = 56.0 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "The queue poll interval (POLL = 0.05 s) adds dead time: after a batch finishes, the loop may wait up to 0.05 s before it notices the next file, and the GPU sits idle during that wait. Using event-driven wakeup (inotify or similar) instead of polling at fixed intervals would remove this gap.",
+    "experiment": "studio-z-image-turbo-7a9452cd",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:preparazione_in_serie» before the video; 2.934 s x 1146 images generated = 56.0 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "The queue is never kept full: after processing GROUP=6 jobs, the loop checks again and may find no new files, so the GPU stays idle. Making sure the next batch is already in the queue before the current batch finishes (pre-delivery) would keep the GPU busy the whole time.",
+    "experiment": "studio-z-image-turbo-4fd79f3d",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:preparazione_in_serie» before the video; 2.934 s x 1146 images generated = 56.0 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "Attaching LoRA as a side branch (attach_lora_as_branch) adds a forward hook to each layer, and these hooks may run one after another instead of in parallel with the GPU work. If the LoRA hooks are set up on the CPU side before every forward pass instead of being precomputed on the GPU, a noticeable gap appears between steps.",
+    "experiment": "studio-z-image-turbo-bcfb7611",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:preparazione_in_serie» before the video; 2.934 s x 1146 images generated = 56.0 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "For each job, the program calls job_params.settings() and to_job() one after the other on the CPU before any GPU work starts for that batch. Reading the parameters at the same time as the GPU warms up (for example, with a dummy forward pass) could overlap the roughly 2.9 s of preparation with useful GPU work.",
+    "experiment": "studio-z-image-turbo-bc7ac077",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:preparazione_in_serie» before the video; 2.934 s x 1146 images generated = 56.0 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "The 0.88 s 'dalla fine del calcolo al risultato consegnato' phase (tensor_to_pils, image save, JSON write, file move) blocks the loop before the next batch can start. Moving save/IO to a background thread so the main loop can immediately begin the next GPU batch would recover this time.",
+    "experiment": "studio-z-image-turbo-29b8b158",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:preparazione_in_serie» before the video; 2.934 s x 1146 images generated = 56.0 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "Engine setup (pipelines.Engine()) and guardia.cap_torch_memory() run before the loop starts, but after the process reports that it is ready. If these allocations trigger lazy CUDA initialization or memory fragmentation, the first real computation can stall. Reserving GPU memory with a dummy inference at startup would warm up the allocator.",
+    "experiment": "studio-z-image-turbo-913dec37",
+    "outcome": "not measured (state: skipped)"
+   }
+  ]
+ },
+ "indagine-vuoto-z-image-turbo-8742fa76": {
+  "type": "empty",
+  "tool": "z-image-turbo",
+  "family": "images",
+  "experiment": "scenari-z-image-turbo-0d2f2aa1",
+  "scenarios": [
+   "warm_single"
+  ],
+  "name": "process startup not overlapped with the job (one warm image)",
+  "what": "15.386 s idle, 99.9% of the total (difference 99.9% above the measured noise (0.3%) and the safety threshold (0.45%))",
+  "measure_check": "empty measured on the timeline, session by session",
+  "empty": "non_overlapped_start",
+  "experiments": [
+   "studio-z-image-turbo-0c445aea",
+   "studio-z-image-turbo-da2e62df",
+   "studio-z-image-turbo-e86f0294",
+   "studio-z-image-turbo-e260ee68",
+   "studio-z-image-turbo-47419e9f",
+   "studio-z-image-turbo-a4193a42"
+  ],
+  "created_at": "2026-12-14 13:43:23",
+  "phases": {
+   "warm_single": {
+    "after": [
+     {
+      "name": "process startup until ready",
+      "seconds": 15.386
+     },
+     {
+      "name": "from job submitted to the start of the computation",
+      "seconds": 2.942
+     },
+     {
+      "name": "calculation",
+      "seconds": 16.8
+     },
+     {
+      "name": "from the end of the computation to the delivered result",
+      "seconds": 0.277
+     },
+     {
+      "name": "from job submitted to result",
+      "seconds": 20.019
+     }
+    ],
+    "before": [
+     {
+      "name": "process startup until ready",
+      "seconds": 15.399
+     },
+     {
+      "name": "from job submitted to the start of the computation",
+      "seconds": 2.951
+     },
+     {
+      "name": "calculation",
+      "seconds": 16.8
+     },
+     {
+      "name": "from the end of the computation to the delivered result",
+      "seconds": 0.366
+     },
+     {
+      "name": "from job submitted to result",
+      "seconds": 20.022
+     }
+    ]
+   }
+  },
+  "what_now": "15.386 s idle, 99.9% of the total (difference 99.9% above the measured noise (0.3%) and the safety threshold (0.45%))",
+  "tried": [
+   {
+    "hypothesis": "Start the process before any job is in the queue, so the 15.386 s of startup overlaps with a preceding job or an idle period instead of delaying the first job.",
+    "experiment": "studio-z-image-turbo-0c445aea",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:avvio_non_sovrapposto» before the video; 5.129 s x 1146 images generated = 98.0 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "Load the Z-Image model when the process starts, before the first queue check, so the engine is already warm when the first job arrives and cold-start time is eliminated.",
+    "experiment": "studio-z-image-turbo-da2e62df",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:avvio_non_sovrapposto» before the video; 5.129 s x 1146 images generated = 98.0 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "Remove the POLL=0.05 s sleep when the queue is empty by switching from interval-based checking to event-driven wake-up (file system watcher), so the engine starts computing the moment a file lands.",
+    "experiment": "studio-z-image-turbo-e86f0294",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:avvio_non_sovrapposto» before the video; 5.129 s x 1146 images generated = 98.0 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "Keep the queue never empty by having the producer submit the next job before the current one finishes, so the engine restarts immediately without polling delay.",
+    "experiment": "studio-z-image-turbo-e260ee68",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:avvio_non_sovrapposto» before the video; 5.129 s x 1146 images generated = 98.0 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "Prepare job N+1 on the CPU (parsing the JSON, checking the parameters, building the image tensors) while the GPU is computing job N, which shortens the 2.942 s gap between work arriving and computation starting.",
+    "experiment": "studio-z-image-turbo-47419e9f",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:avvio_non_sovrapposto» before the video; 5.129 s x 1146 images generated = 98.0 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "Reduce the 15.386 s startup by caching the loaded model across restarts (for example with a persistent worker that stays alive), so 'process start-up' is paid only once instead of per session.",
+    "experiment": "studio-z-image-turbo-a4193a42",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:avvio_non_sovrapposto» before the video; 5.129 s x 1146 images generated = 98.0 minutes (threshold 10)); measurements: not measured"
+   }
+  ]
+ },
+ "indagine-vuoto-z-image-turbo-89ecfd71": {
+  "type": "empty",
+  "tool": "z-image-turbo",
+  "family": "images",
+  "experiment": "scenari-z-image-turbo-0d2f2aa1",
+  "scenarios": [
+   "real_job"
+  ],
+  "name": "warm-up before computing with the card idle (documentary series: 12 images in a row with different prompts (turnaround jobs, different seed), from cold)",
+  "what": "56.153 s of empty time, 38.5% of the total (difference 38.5% above the measured noise (0.5%) and the safety threshold (0.75%))",
+  "measure_check": "empty measured on the timeline, session by session",
+  "empty": "batch_warm_up",
+  "experiments": [
+   "studio-z-image-turbo-5f6a9789",
+   "studio-z-image-turbo-b6af7d05",
+   "studio-z-image-turbo-308709b9",
+   "studio-z-image-turbo-a01019c5",
+   "studio-z-image-turbo-35b142bc",
+   "studio-z-image-turbo-efebd392",
+   "studio-z-image-turbo-fea3416b"
+  ],
+  "created_at": "2026-12-14 13:41:48",
+  "phases": {
+   "real_job": {
+    "after": [
+     {
+      "name": "process startup until ready",
+      "seconds": 15.386
+     },
+     {
+      "name": "from job submitted to the start of the computation",
+      "seconds": 56.153
+     },
+     {
+      "name": "calculation",
+      "seconds": 10.6
+     },
+     {
+      "name": "from the end of the computation to the delivered result",
+      "seconds": 0.241
+     },
+     {
+      "name": "from job submitted to result",
+      "seconds": 67.085
+     }
+    ],
+    "before": [
+     {
+      "name": "process startup until ready",
+      "seconds": 15.389
+     },
+     {
+      "name": "from job submitted to the start of the computation",
+      "seconds": 56.04
+     },
+     {
+      "name": "calculation",
+      "seconds": 10.6
+     },
+     {
+      "name": "from the end of the computation to the delivered result",
+      "seconds": 0.436
+     },
+     {
+      "name": "from job submitted to result",
+      "seconds": 67.078
+     }
+    ]
+   }
+  },
+  "what_now": "56.153 s of empty time, 38.5% of the total (difference 38.5% above the measured noise (0.5%) and the safety threshold (0.75%))",
+  "tried": [
+   {
+    "hypothesis": "A POLL interval of 0.05 s means up to 50 ms of wasted waiting per job before the engine starts reading the work files; across 12 images that is up to 0.6 s of measurable gap between jobs.",
+    "experiment": "studio-z-image-turbo-5f6a9789",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:preparazione_in_serie» before the video; 4.679 s x 1146 images generated = 89.4 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "The engine starts inside the try block (pipelines.Engine()), and guardia.acquire() runs, one after the other, before the first job. All of this model-loading time is dead time because the GPU is idle while it loads. Overlapping the model load with the prompt preparation for the first job could save several seconds.",
+    "experiment": "studio-z-image-turbo-b6af7d05",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:preparazione_in_serie» before the video; 4.679 s x 1146 images generated = 89.4 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "Saving image N to disk and preparing image N+1 do not overlap: the loop saves all the results, then goes back to glob, reads the JSON again, and only then calls generate_many again. The CPU could prepare job N+1 (read the JSON, build the tensors) while the GPU is still computing job N or while the previous save is finishing.",
+    "experiment": "studio-z-image-turbo-308709b9",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:preparazione_in_serie» before the video; 4.679 s x 1146 images generated = 89.4 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "LoRAs are attached through attach_lora_as_branch once per job, inside generate_many. Jobs without LoRAs skip this step, but for jobs that use LoRAs the hook-attachment loop only runs after the model has already been loaded, so it adds CPU time on top of the model load time. If the same LoRA is used by several jobs, it is attached again for each one.",
+    "experiment": "studio-z-image-turbo-a01019c5",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:preparazione_in_serie» before the video; 4.679 s x 1146 images generated = 89.4 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "The queue is scanned with sorted() by mtime on every iteration. For 12 images the first batch is GROUP=6, but jobs 7-12 are not read until the first 6 finish. The JSON files for the second batch could be read and prepared while the first batch is still computing, which would shorten the gap before the second batch starts.",
+    "experiment": "studio-z-image-turbo-35b142bc",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:preparazione_in_serie» before the video; 4.679 s x 1146 images generated = 89.4 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "torch.cuda.synchronize() inside sync() is called but the engine may not use it at the right points: if sync() is only called at the end of generate_many, the CPU cannot start preparing the next job until the GPU has fully drained. Moving the sync to just before saving (not before preparing the next job) would let CPU prep start earlier.",
+    "experiment": "studio-z-image-turbo-efebd392",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:preparazione_in_serie» before the video; 4.679 s x 1146 images generated = 89.4 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "Starting the process ('avvio del processo fino a pronto', ~15.4 s) is pure dead time before any work can begin. If the process were kept running (always-on) and jobs were sent to it over IPC instead of restarting it, this 15.4 s would be removed for every image except the first.",
+    "experiment": "studio-z-image-turbo-fea3416b",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:preparazione_in_serie» before the video; 4.679 s x 1146 images generated = 89.4 minutes (threshold 10)); measurements: not measured"
+   }
+  ]
+ },
+ "indagine-vuoto-z-image-turbo-8c5ec976": {
+  "type": "empty",
+  "tool": "z-image-turbo",
+  "family": "images",
+  "experiment": "scenari-z-image-turbo-691a77cd",
+  "scenarios": [
+   "warm_single"
+  ],
+  "name": "warm-up before computing with the card idle (one image when hot)",
+  "what": "2.982 s idle, 19.2% of the total (difference 19.2% above the measured noise (0.3%) and the safety threshold (0.45%))",
+  "measure_check": "empty measured on the timeline, session by session",
+  "empty": "batch_warm_up",
+  "experiments": [
+   "studio-z-image-turbo-89b2541f",
+   "studio-z-image-turbo-98aadfcf",
+   "studio-z-image-turbo-93a97f39",
+   "studio-z-image-turbo-4119c615",
+   "studio-z-image-turbo-de033329",
+   "studio-z-image-turbo-f7453a6f",
+   "studio-z-image-turbo-3620d6f4",
+   "studio-z-image-turbo-d4a7b693"
+  ],
+  "created_at": "2026-12-14 13:47:06",
+  "phases": {
+   "warm_single": {
+    "after": [
+     {
+      "name": "process startup until ready",
+      "seconds": 16.617
+     },
+     {
+      "name": "from job submitted to the start of the computation",
+      "seconds": 2.982
+     },
+     {
+      "name": "calculation",
+      "seconds": 17.3
+     },
+     {
+      "name": "from the end of the computation to the delivered result",
+      "seconds": 0.724
+     },
+     {
+      "name": "from job submitted to result",
+      "seconds": 21.045
+     }
+    ],
+    "before": [
+     {
+      "name": "process startup until ready",
+      "seconds": 29.965
+     },
+     {
+      "name": "from job submitted to the start of the computation",
+      "seconds": 0.016
+     },
+     {
+      "name": "calculation",
+      "seconds": 17.94
+     },
+     {
+      "name": "from the end of the computation to the delivered result",
+      "seconds": 0.504
+     },
+     {
+      "name": "from job submitted to result",
+      "seconds": 18.204
+     }
+    ]
+   }
+  },
+  "what_now": "2.982 s idle, 19.2% of the total (difference 19.2% above the measured noise (0.3%) and the safety threshold (0.45%))",
+  "tried": [
+   {
+    "hypothesis": "A POLL interval of 0.05 s adds idle time whenever the queue is briefly empty between jobs.",
+    "experiment": "studio-z-image-turbo-89b2541f",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:preparazione_in_serie» before the video; 0.994 s x 1146 images generated = 19.0 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "Queue sorting (sorted by st_mtime) is recalculated on every iteration, which adds CPU overhead before drawing starts",
+    "experiment": "studio-z-image-turbo-98aadfcf",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:preparazione_in_serie» before the video; 0.994 s x 1146 images generated = 19.0 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "Engine.generate_many receives all jobs in the batch at once, causing sequential processing within the call with no overlap between CPU preparation and GPU calculation",
+    "experiment": "studio-z-image-turbo-93a97f39",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:preparazione_in_serie» before the video; 0.994 s x 1146 images generated = 19.0 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "Saving the image (imgs[0].save) and writing the done file are synchronous, blocking the loop from picking up the next job",
+    "experiment": "studio-z-image-turbo-4119c615",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:preparazione_in_serie» before the video; 0.994 s x 1146 images generated = 19.0 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "The GROUP batch size (6) means jobs arriving after the batch has been picked up have to wait a whole group cycle, which shows up as perceived idle time on the timeline.",
+    "experiment": "studio-z-image-turbo-de033329",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:preparazione_in_serie» before the video; 0.994 s x 1146 images generated = 19.0 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "The 2.982 s preparation gap (in the 'dopo' (after) scenario) is caused by engine.generate_many doing all the CPU-side work (prompt encoding, latent setup) before any GPU call, with no overlap.",
+    "experiment": "studio-z-image-turbo-f7453a6f",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:preparazione_in_serie» before the video; 0.994 s x 1146 images generated = 19.0 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "Engine instantiation (pipelines.Engine()) inside run() loads model parts into VRAM synchronously, which contributes to the preparation gap before the first draw",
+    "experiment": "studio-z-image-turbo-3620d6f4",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:preparazione_in_serie» before the video; 0.994 s x 1146 images generated = 19.0 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "Polling, sorting, preparing and saving together create a cumulative idle gap of 2.982 s per image (19.2% of the total). This can be removed by overlapping all CPU work with the GPU computation (queue never empty + overlapping).",
+    "experiment": "studio-z-image-turbo-d4a7b693",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:preparazione_in_serie» before the video; 0.994 s x 1146 images generated = 19.0 minutes (threshold 10)); measurements: not measured"
+   }
+  ]
+ },
+ "indagine-vuoto-z-image-turbo-8ef2049a": {
+  "type": "empty",
+  "tool": "z-image-turbo",
+  "family": "images",
+  "experiment": "scenari-z-image-turbo-691a77cd",
+  "scenarios": [
+   "warm_single"
+  ],
+  "name": "waiting time between the end of the computation and the delivered result (checking at intervals) (one warm image)",
+  "what": "2.62 s idle, 16.8% of the total (difference 16.8% above the measured noise (0.3%) and the safety threshold (0.45%))",
+  "measure_check": "empty measured on the timeline, session by session",
+  "empty": "waiting_at_intervals",
+  "experiments": [
+   "studio-z-image-turbo-707ab68a",
+   "studio-z-image-turbo-d7a7b51e",
+   "studio-z-image-turbo-10d5fec3",
+   "studio-z-image-turbo-d6d7b90e",
+   "studio-z-image-turbo-af6d6263",
+   "studio-z-image-turbo-7325c9f0"
+  ],
+  "created_at": "2026-12-14 13:46:26",
+  "phases": {
+   "warm_single": {
+    "after": [
+     {
+      "name": "process startup until ready",
+      "seconds": 16.617
+     },
+     {
+      "name": "from job submitted to the start of the computation",
+      "seconds": 2.982
+     },
+     {
+      "name": "calculation",
+      "seconds": 17.3
+     },
+     {
+      "name": "from the end of the computation to the delivered result",
+      "seconds": 0.724
+     },
+     {
+      "name": "from job submitted to result",
+      "seconds": 21.045
+     }
+    ],
+    "before": [
+     {
+      "name": "process startup until ready",
+      "seconds": 29.965
+     },
+     {
+      "name": "from job submitted to the start of the computation",
+      "seconds": 0.016
+     },
+     {
+      "name": "calculation",
+      "seconds": 17.94
+     },
+     {
+      "name": "from the end of the computation to the delivered result",
+      "seconds": 0.504
+     },
+     {
+      "name": "from job submitted to result",
+      "seconds": 18.204
+     }
+    ]
+   }
+  },
+  "what_now": "2.62 s idle, 16.8% of the total (difference 16.8% above the measured noise (0.3%) and the safety threshold (0.45%))",
+  "tried": [
+   {
+    "hypothesis": "The polling interval (POLL = 0.05 s) adds up to 50 ms of wasted time between the moment an image finishes calculating and the moment the result is saved. This happens because the loop only notices the work is done at the next poll.",
+    "experiment": "studio-z-image-turbo-707ab68a",
+    "outcome": "workshop: not activated (the diagnosis does not point to any engine file (CODE: sources)); measurements: not measured"
+   },
+   {
+    "hypothesis": "Processing jobs in groups (GROUP = 6) wastes time when fewer than 6 jobs are in the queue: the loop waits for the whole batch to finish before starting a new cycle. If only one job arrives, the remaining slots go unused and the next job has to wait for a full polling cycle.",
+    "experiment": "studio-z-image-turbo-d7a7b51e",
+    "outcome": "workshop: not activated (the diagnosis does not point to any engine file (CODE: sources)); measurements: not measured"
+   },
+   {
+    "hypothesis": "Once a batch is done, the loop scans the queue directory again (sorted glob plus a stat on every file), reads the JSON again, and parses job_params again; this CPU-side bookkeeping between one image being produced and the next image's calculation starting is what creates the measured 2.62 s gap.",
+    "experiment": "studio-z-image-turbo-10d5fec3",
+    "outcome": "workshop: not activated (the diagnosis does not point to any engine file (CODE: sources)); measurements: not measured"
+   },
+   {
+    "hypothesis": "The 'dalla fine del calcolo al risultato consegnato' phase (0.504–0.724 s) is spent on PIL conversion (tensor_to_pils: cpu().numpy(), clip, uint8 cast) and file I/O (save + write done JSON + unlink), which blocks the loop from picking up the next job.",
+    "experiment": "studio-z-image-turbo-d6d7b90e",
+    "outcome": "workshop: not activated (the diagnosis does not point to any engine file (CODE: sources)); measurements: not measured"
+   },
+   {
+    "hypothesis": "The cold-start gap of 2.982 s ('from the moment the work is sent until the calculation starts') in the 'dopo' (after) scenario happens because the first queue check does not find the job file yet — the sender is still writing it — so the engine sleeps for one POLL and tries again, adding the full 0.05 s for each retry until the file can be read.",
+    "experiment": "studio-z-image-turbo-af6d6263",
+    "outcome": "workshop: not activated (the diagnosis does not point to any engine file (CODE: sources)); measurements: not measured"
+   },
+   {
+    "hypothesis": "At startup, the program calls guardia.acquire before the engine is ready, and this call stops the process for an unpredictable amount of time. The 'dopo' scenario shows 16.617 s from process start until the engine is ready, which suggests that loading the model or checking the memory guard adds delay. That delay could run at the same time as queue polling.",
+    "experiment": "studio-z-image-turbo-7325c9f0",
+    "outcome": "workshop: not activated (the diagnosis does not point to any engine file (CODE: sources)); measurements: not measured"
+   }
+  ]
+ },
+ "indagine-vuoto-z-image-turbo-9aeda0cf": {
+  "type": "empty",
+  "tool": "z-image-turbo",
+  "family": "images",
+  "experiment": "scenari-z-image-turbo-691a77cd",
+  "scenarios": [
+   "real_job"
+  ],
+  "name": "card idle between one job and the next (documentary series: 12 images in a row with different prompts (round-robin jobs, different seed), from off)",
+  "what": "51.295 s idle, 34.7% of the total (difference 34.7% above the measured noise (1.3%) and the safety threshold (1.95%))",
+  "measure_check": "empty measured on the timeline, session by session",
+  "empty": "idle_between_jobs",
+  "experiments": [
+   "studio-z-image-turbo-82826688",
+   "studio-z-image-turbo-df8cb7d2",
+   "studio-z-image-turbo-280c0cbf",
+   "studio-z-image-turbo-5d1995be",
+   "studio-z-image-turbo-521c7749",
+   "studio-z-image-turbo-ed261530",
+   "studio-z-image-turbo-a365bc12",
+   "studio-z-image-turbo-a3c4ab83"
+  ],
+  "created_at": "2026-12-14 13:44:16",
+  "phases": {
+   "real_job": {
+    "after": [
+     {
+      "name": "process startup until ready",
+      "seconds": 16.822
+     },
+     {
+      "name": "from job submitted to the start of the computation",
+      "seconds": 56.205
+     },
+     {
+      "name": "calculation",
+      "seconds": 10.6
+     },
+     {
+      "name": "from the end of the computation to the delivered result",
+      "seconds": 0.294
+     },
+     {
+      "name": "from job submitted to result",
+      "seconds": 67.096
+     }
+    ],
+    "before": [
+     {
+      "name": "process startup until ready",
+      "seconds": 29.93
+     },
+     {
+      "name": "from job submitted to the start of the computation",
+      "seconds": 0.021
+     },
+     {
+      "name": "calculation",
+      "seconds": 17.77
+     },
+     {
+      "name": "from the end of the computation to the delivered result",
+      "seconds": 0.451
+     },
+     {
+      "name": "from job submitted to result",
+      "seconds": 18.318
+     }
+    ]
+   }
+  },
+  "what_now": "51.295 s idle, 34.7% of the total (difference 34.7% above the measured noise (1.3%) and the safety threshold (1.95%))",
+  "tried": [
+   {
+    "hypothesis": "The 0.05 s polling interval creates dead time between batches whenever the queue briefly looks empty; jobs dropped just after a check wait up to POLL seconds before being picked up.",
+    "experiment": "studio-z-image-turbo-82826688",
+    "outcome": "workshop: not activated (the diagnosis does not point to any engine file (CODE: sources)); measurements: not measured"
+   },
+   {
+    "hypothesis": "The GROUP batching boundary (GROUP=6) makes the engine finish a batch, go back to the top of the loop, scan the queue again, and possibly find it empty before the next batch of jobs has been dropped, creating a gap between batches.",
+    "experiment": "studio-z-image-turbo-df8cb7d2",
+    "outcome": "workshop: not activated (the diagnosis does not point to any engine file (CODE: sources)); measurements: not measured"
+   },
+   {
+    "hypothesis": "The 16.8 s process startup (from process start until it is ready) before the first image is pure overhead when the engine is not kept running all the time; from the user's point of view this time is completely empty.",
+    "experiment": "studio-z-image-turbo-280c0cbf",
+    "outcome": "workshop: not activated (the diagnosis does not point to any engine file (CODE: sources)); measurements: not measured"
+   },
+   {
+    "hypothesis": "The engine reloads the model for every batch because Engine() is created inside run() and keep_loaded was removed (spilling into shared memory). If generate_many unloads the model after each call, every new batch pays the model-load penalty.",
+    "experiment": "studio-z-image-turbo-5d1995be",
+    "outcome": "workshop: not activated (the diagnosis does not point to any engine file (CODE: sources)); measurements: not measured"
+   },
+   {
+    "hypothesis": "The queue file system operations (glob, stat, read_text, unlink) and the JSON parsing of each job file add noticeable CPU time between the end of one batch's generate_many call and the start of the next, especially when the filesystem is slow.",
+    "experiment": "studio-z-image-turbo-521c7749",
+    "outcome": "workshop: not activated (the diagnosis does not point to any engine file (CODE: sources)); measurements: not measured"
+   },
+   {
+    "hypothesis": "The FileExistsError / UnicodeDecodeError / JSONDecodeError catch blocks cause a time.sleep(POLL) and a full loop restart when a job file is still being written, adding an unnecessary 0.05 s delay and re-scanning the entire queue from scratch.",
+    "experiment": "studio-z-image-turbo-ed261530",
+    "outcome": "workshop: not activated (the diagnosis does not point to any engine file (CODE: sources)); measurements: not measured"
+   },
+   {
+    "hypothesis": "The program waits at the guardia.acquire call until VRAM is free. If an earlier process has not released its memory yet, the engine waits before it can even create the Engine. This adds to the delay between the user sending the work and the engine starting.",
+    "experiment": "studio-z-image-turbo-a365bc12",
+    "outcome": "workshop: not activated (the diagnosis does not point to any engine file (CODE: sources)); measurements: not measured"
+   },
+   {
+    "hypothesis": "The 51.3 s of empty time (34.7% of the total) may be mostly the gap between the last job finishing and the next job being dropped by the sender (the app's corrections.py); the engine is idle not because of internal delays but because the upstream producer is too slow.",
+    "experiment": "studio-z-image-turbo-a3c4ab83",
+    "outcome": "workshop: not activated (the diagnosis does not point to any engine file (CODE: sources)); measurements: not measured"
+   }
+  ]
+ },
+ "indagine-vuoto-z-image-turbo-a523fda0": {
+  "type": "empty",
+  "tool": "z-image-turbo",
+  "family": "images",
+  "experiment": "scenari-z-image-turbo-0d2f2aa1",
+  "scenarios": [
+   "warm_single"
+  ],
+  "name": "warm-up before computing with the card idle (one image when hot)",
+  "what": "2.942 s idle, 19.2% of the total (difference 19.2% above the measured noise (0.3%) and the safety threshold (0.45%))",
+  "measure_check": "empty measured on the timeline, session by session",
+  "empty": "batch_warm_up",
+  "experiments": [
+   "studio-z-image-turbo-e1530c59",
+   "studio-z-image-turbo-a230cd4c",
+   "studio-z-image-turbo-0df682d0",
+   "studio-z-image-turbo-308caf89",
+   "studio-z-image-turbo-5a7bbb47",
+   "studio-z-image-turbo-f6a30b38"
+  ],
+  "created_at": "2026-12-14 13:43:41",
+  "phases": {
+   "warm_single": {
+    "after": [
+     {
+      "name": "process startup until ready",
+      "seconds": 15.386
+     },
+     {
+      "name": "from job submitted to the start of the computation",
+      "seconds": 2.942
+     },
+     {
+      "name": "calculation",
+      "seconds": 16.8
+     },
+     {
+      "name": "from the end of the computation to the delivered result",
+      "seconds": 0.277
+     },
+     {
+      "name": "from job submitted to result",
+      "seconds": 20.019
+     }
+    ],
+    "before": [
+     {
+      "name": "process startup until ready",
+      "seconds": 15.399
+     },
+     {
+      "name": "from job submitted to the start of the computation",
+      "seconds": 2.951
+     },
+     {
+      "name": "calculation",
+      "seconds": 16.8
+     },
+     {
+      "name": "from the end of the computation to the delivered result",
+      "seconds": 0.366
+     },
+     {
+      "name": "from job submitted to result",
+      "seconds": 20.022
+     }
+    ]
+   }
+  },
+  "what_now": "2.942 s idle, 19.2% of the total (difference 19.2% above the measured noise (0.3%) and the safety threshold (0.45%))",
+  "tried": [
+   {
+    "hypothesis": "Prepare job N+1 on the CPU while the GPU computes job N: while the GPU runs the diffusion loop for the current group, the CPU should already be parsing the next JSON files and building their Job objects, so the 2.942 s of dead time between job delivery and the start of computation is hidden behind ongoing GPU work.",
+    "experiment": "studio-z-image-turbo-e1530c59",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:preparazione_in_serie» before the video; 0.981 s x 1146 images generated = 18.7 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "Pre-prepare at startup: while the process is starting up (from process start until ready, 15.386 s), the queue could already be scanned and the first batch of jobs read and parsed, so that when the engine is ready the first job's preparation time is zero.",
+    "experiment": "studio-z-image-turbo-a230cd4c",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:preparazione_in_serie» before the video; 0.981 s x 1146 images generated = 18.7 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "Use an event to wake the engine instead of polling: replace the time.sleep(POLL) loop that checks the queue every 0.05 s with a file-system watcher or an event signal, so an arriving job is processed immediately and no polling delay is added to the empty interval.",
+    "experiment": "studio-z-image-turbo-0df682d0",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:preparazione_in_serie» before the video; 0.981 s x 1146 images generated = 18.7 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "Keep-alive queue: ensure the next job is always delivered to the queue before the current one finishes, so the engine never finds an empty queue and the polling gap plus re-read latency are eliminated. The 2.942 s includes time spent waiting for the job to actually arrive after the sender dispatches it.",
+    "experiment": "studio-z-image-turbo-308caf89",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:preparazione_in_serie» before the video; 0.981 s x 1146 images generated = 18.7 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "The 2.942 s gap is mostly internal overhead in engine.generate_many (model patching, LoRA attachment, tensor conversion) that happens after the job is received but before the GPU starts computing; reducing this overhead by attaching LoRAs in advance or caching the model state between jobs in the same group would shrink the gap.",
+    "experiment": "studio-z-image-turbo-5a7bbb47",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:preparazione_in_serie» before the video; 0.981 s x 1146 images generated = 18.7 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "The job_params.check and to_job steps add measurable delay before the engine starts. Skipping checks that are not needed, or converting the job to a Job object during the polling gap (before the batch is officially taken), would move this cost out of the critical path.",
+    "experiment": "studio-z-image-turbo-f6a30b38",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:preparazione_in_serie» before the video; 0.981 s x 1146 images generated = 18.7 minutes (threshold 10)); measurements: not measured"
+   }
+  ]
+ },
+ "indagine-vuoto-z-image-turbo-a8183d27": {
+  "type": "empty",
+  "tool": "z-image-turbo",
+  "family": "images",
+  "experiment": "scenari-z-image-turbo-0d2f2aa1",
+  "scenarios": [
+   "first_result"
+  ],
+  "name": "warm-up before computing with the card idle (first result (image latency, engine just ready))",
+  "what": "2.886 s idle, 17.2% of the total (difference 17.2% above the measured noise (7.7%) and the safety threshold (11.55%))",
+  "measure_check": "empty measured on the timeline, session by session",
+  "empty": "batch_warm_up",
+  "experiments": [
+   "studio-z-image-turbo-55b6392e",
+   "studio-z-image-turbo-f60fdbf8",
+   "studio-z-image-turbo-3cb7a9c7",
+   "studio-z-image-turbo-773c1b30",
+   "studio-z-image-turbo-2764ddd6",
+   "studio-z-image-turbo-c52f8e5f",
+   "studio-z-image-turbo-b2f59fde",
+   "studio-z-image-turbo-5ed8c672"
+  ],
+  "created_at": "2026-12-14 13:42:27",
+  "phases": {
+   "first_result": {
+    "after": [
+     {
+      "name": "process startup until ready",
+      "seconds": 15.396
+     },
+     {
+      "name": "from job submitted to the start of the computation",
+      "seconds": 2.886
+     },
+     {
+      "name": "calculation",
+      "seconds": 16.8
+     },
+     {
+      "name": "from the end of the computation to the delivered result",
+      "seconds": 0.341
+     },
+     {
+      "name": "from job submitted to result",
+      "seconds": 20.022
+     }
+    ],
+    "before": [
+     {
+      "name": "process startup until ready",
+      "seconds": 15.385
+     },
+     {
+      "name": "from job submitted to the start of the computation",
+      "seconds": 2.86
+     },
+     {
+      "name": "calculation",
+      "seconds": 16.8
+     },
+     {
+      "name": "from the end of the computation to the delivered result",
+      "seconds": 0.397
+     },
+     {
+      "name": "from job submitted to result",
+      "seconds": 20.024
+     }
+    ]
+   }
+  },
+  "what_now": "2.886 s idle, 17.2% of the total (difference 17.2% above the measured noise (7.7%) and the safety threshold (11.55%))",
+  "tried": [
+   {
+    "hypothesis": "The queue is checked every POLL interval (0.05 s), and each check adds idle time when the queue is empty. With GROUP=6 and several sessions running, these repeated poll delays add up across groups and produce the observed 2.886 s gap.",
+    "experiment": "studio-z-image-turbo-55b6392e",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:preparazione_in_serie» before the video; 2.886 s x 1146 images generated = 55.1 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "The pipeline runs step by step — read the JSON, convert the parameters via job_params.settings, then call generate_many — which blocks the card while the CPU parses the files and builds the Job objects. Overlapping the JSON parsing and parameter validation for group N+1 with the GPU compute of group N could remove this idle window.",
+    "experiment": "studio-z-image-turbo-f60fdbf8",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:preparazione_in_serie» before the video; 2.886 s x 1146 images generated = 55.1 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "The Engine() constructor (loading the model into VRAM) happens after guardia.acquire and before the first generate_many call; the 2.886 s may include leftover setup costs that could be hidden by starting the engine warm-up earlier or pre-loading the weights during the guard acquisition phase.",
+    "experiment": "studio-z-image-turbo-3cb7a9c7",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:preparazione_in_serie» before the video; 2.886 s x 1146 images generated = 55.1 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "The torch.cuda.synchronize() call inside sync() in pipelines.py forces the GPU to finish all pending work; if it runs during the transition between groups, it adds a stall that shows up as empty time on the timeline.",
+    "experiment": "studio-z-image-turbo-773c1b30",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:preparazione_in_serie» before the video; 2.886 s x 1146 images generated = 55.1 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "The save loop (imgs[0].save, job dict write, path.unlink, print) runs sequentially after generate_many returns; the GPU sits idle during disk I/O for the previous group's results. Overlapping the save of group N with the start of compute for group N+1 would reclaim that time.",
+    "experiment": "studio-z-image-turbo-2764ddd6",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:preparazione_in_serie» before the video; 2.886 s x 1146 images generated = 55.1 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "Calling sorted(queue.glob('*.json'), key=stat.st_mtime) on every loop iteration adds filesystem latency when the queue folder holds many files. Caching the result or scanning less often could remove part of the 2.886 s.",
+    "experiment": "studio-z-image-turbo-c52f8e5f",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:preparazione_in_serie» before the video; 2.886 s x 1146 images generated = 55.1 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "The LoRA attachment step (attach_lora_as_branch) in pipelines.py goes through the patch keys one by one and registers hooks in order. If the first batch already contains LoRA jobs, this setup time adds to the wait before the actual computation begins.",
+    "experiment": "studio-z-image-turbo-b2f59fde",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:preparazione_in_serie» before the video; 2.886 s x 1146 images generated = 55.1 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "The engine.generate_many call converts every work item in the group one after another before the GPU starts computing. Converting only the first item and deferring the rest would let the GPU start sooner, at the cost of some throughput on the first image.",
+    "experiment": "studio-z-image-turbo-5ed8c672",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:preparazione_in_serie» before the video; 2.886 s x 1146 images generated = 55.1 minutes (threshold 10)); measurements: not measured"
+   }
+  ]
+ },
+ "indagine-vuoto-z-image-turbo-d5734367": {
+  "type": "empty",
+  "tool": "z-image-turbo",
+  "family": "images",
+  "experiment": "scenari-z-image-turbo-0d2f2aa1",
+  "scenarios": [
+   "warm_single"
+  ],
+  "name": "idle card between one job and the next (a warm image)",
+  "what": "7.439 s of empty time, 48.3% of the total (difference 48.3% above the measured noise (0.3%) and the safety threshold (0.45%))",
+  "measure_check": "empty measured on the timeline, session by session",
+  "empty": "idle_between_jobs",
+  "experiments": [
+   "studio-z-image-turbo-263a0488",
+   "studio-z-image-turbo-c8f510d2",
+   "studio-z-image-turbo-3885101b",
+   "studio-z-image-turbo-fe0b800e",
+   "studio-z-image-turbo-da4d8b4c",
+   "studio-z-image-turbo-15d91917",
+   "studio-z-image-turbo-9462221f",
+   "studio-z-image-turbo-7e395d41"
+  ],
+  "created_at": "2026-12-14 13:42:46",
+  "phases": {
+   "warm_single": {
+    "after": [
+     {
+      "name": "process startup until ready",
+      "seconds": 15.386
+     },
+     {
+      "name": "from job submitted to the start of the computation",
+      "seconds": 2.942
+     },
+     {
+      "name": "calculation",
+      "seconds": 16.8
+     },
+     {
+      "name": "from the end of the computation to the delivered result",
+      "seconds": 0.277
+     },
+     {
+      "name": "from job submitted to result",
+      "seconds": 20.019
+     }
+    ],
+    "before": [
+     {
+      "name": "process startup until ready",
+      "seconds": 15.399
+     },
+     {
+      "name": "from job submitted to the start of the computation",
+      "seconds": 2.951
+     },
+     {
+      "name": "calculation",
+      "seconds": 16.8
+     },
+     {
+      "name": "from the end of the computation to the delivered result",
+      "seconds": 0.366
+     },
+     {
+      "name": "from job submitted to result",
+      "seconds": 20.022
+     }
+    ]
+   }
+  },
+  "what_now": "7.439 s of empty time, 48.3% of the total (difference 48.3% above the measured noise (0.3%) and the safety threshold (0.45%))",
+  "tried": [
+   {
+    "hypothesis": "The queue is checked every POLL interval (50 ms), so whenever the queue is briefly empty the engine sits idle for that period.",
+    "experiment": "studio-z-image-turbo-263a0488",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:fermo_fra_lavori» before the video; 2.48 s x 1146 images generated = 47.4 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "The queue is empty between batches because GROUP=6 jobs are taken at once, which leaves a gap before the next batch is added.",
+    "experiment": "studio-z-image-turbo-c8f510d2",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:fermo_fra_lavori» before the video; 2.48 s x 1146 images generated = 47.4 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "The CPU-side work (parsing the JSON, saving with PIL, bookkeeping in lora_applicate) runs one after the other, after the GPU computation, and blocks the next iteration.",
+    "experiment": "studio-z-image-turbo-3885101b",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:fermo_fra_lavori» before the video; 2.48 s x 1146 images generated = 47.4 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "The 2.942 s between receiving the job and starting the computation is spent on model warm-up or queue-reading overhead that could be hidden.",
+    "experiment": "studio-z-image-turbo-fe0b800e",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:fermo_fra_lavori» before the video; 2.48 s x 1146 images generated = 47.4 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "The 15.386 s process startup is a fixed cost spread over too few jobs; if the process restarts between scenarios, startup time dominates.",
+    "experiment": "studio-z-image-turbo-da4d8b4c",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:fermo_fra_lavori» before the video; 2.48 s x 1146 images generated = 47.4 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "guardia.acquire may block waiting for GPU memory, inserting an unmeasured stall before the loop starts",
+    "experiment": "studio-z-image-turbo-15d91917",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:fermo_fra_lavori» before the video; 2.48 s x 1146 images generated = 47.4 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "File-system operations (stat, glob, read) on the queue folder add an unmeasured delay between one job finishing and the next batch being picked up.",
+    "experiment": "studio-z-image-turbo-9462221f",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:fermo_fra_lavori» before the video; 2.48 s x 1146 images generated = 47.4 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "The 0.277 s from the end of computation to delivery of the result (saving and writing the done file) adds up over many jobs and contributes to total empty time.",
+    "experiment": "studio-z-image-turbo-7e395d41",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:fermo_fra_lavori» before the video; 2.48 s x 1146 images generated = 47.4 minutes (threshold 10)); measurements: not measured"
+   }
+  ]
+ },
+ "indagine-vuoto-z-image-turbo-d9567960": {
+  "type": "empty",
+  "tool": "z-image-turbo",
+  "family": "images",
+  "experiment": "scenari-z-image-turbo-691a77cd",
+  "scenarios": [
+   "real_job"
+  ],
+  "name": "process startup not overlapped with the job (documentary series: 12 images in a row with different prompts (round-robin jobs, different seed), from off)",
+  "what": "16.822 s idle, 11.4% of the total (difference 11.4% above the measured noise (1.3%) and the safety threshold (1.95%))",
+  "measure_check": "empty measured on the timeline, session by session",
+  "empty": "non_overlapped_start",
+  "experiments": [
+   "studio-z-image-turbo-1387f8c3",
+   "studio-z-image-turbo-4a53b933",
+   "studio-z-image-turbo-92a8e8bc",
+   "studio-z-image-turbo-0bcac2d0",
+   "studio-z-image-turbo-68b3a0d6",
+   "studio-z-image-turbo-cdb5d3f7",
+   "studio-z-image-turbo-f96f9b7d",
+   "studio-z-image-turbo-efa73bd4"
+  ],
+  "created_at": "2026-12-14 13:44:57",
+  "phases": {
+   "real_job": {
+    "after": [
+     {
+      "name": "process startup until ready",
+      "seconds": 16.822
+     },
+     {
+      "name": "from job submitted to the start of the computation",
+      "seconds": 56.205
+     },
+     {
+      "name": "calculation",
+      "seconds": 10.6
+     },
+     {
+      "name": "from the end of the computation to the delivered result",
+      "seconds": 0.294
+     },
+     {
+      "name": "from job submitted to result",
+      "seconds": 67.096
+     }
+    ],
+    "before": [
+     {
+      "name": "process startup until ready",
+      "seconds": 29.93
+     },
+     {
+      "name": "from job submitted to the start of the computation",
+      "seconds": 0.021
+     },
+     {
+      "name": "calculation",
+      "seconds": 17.77
+     },
+     {
+      "name": "from the end of the computation to the delivered result",
+      "seconds": 0.451
+     },
+     {
+      "name": "from job submitted to result",
+      "seconds": 18.318
+     }
+    ]
+   }
+  },
+  "what_now": "16.822 s idle, 11.4% of the total (difference 11.4% above the measured noise (1.3%) and the safety threshold (1.95%))",
+  "tried": [
+   {
+    "hypothesis": "The process startup (Python imports and CUDA context initialization) happens after the first job arrives, so startup and work happen one after the other. Starting the process when the machine is powered on would make it ready before any job arrives.",
+    "experiment": "studio-z-image-turbo-1387f8c3",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:avvio_non_sovrapposto» before the video; 1.402 s x 1146 images generated = 26.8 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "Heavy Python imports (torch, PIL, numpy, ComfyUI internals) inside run() are paid for at the first job instead of at process start. Move them to module level so they finish during startup, before any job.",
+    "experiment": "studio-z-image-turbo-4a53b933",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:avvio_non_sovrapposto» before the video; 1.402 s x 1146 images generated = 26.8 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "The engine only loads the model part (moving the weights from disk onto the card) when the first job triggers generate_many. Loading the model part at process start would take this waiting time off the critical path.",
+    "experiment": "studio-z-image-turbo-92a8e8bc",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:avvio_non_sovrapposto» before the video; 1.402 s x 1146 images generated = 26.8 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "The 50 ms polling interval adds latency: a job dropped just after a check waits up to 50 ms. Using an event-driven wakeup (for example, a file-system watcher) instead of polling removes this gap.",
+    "experiment": "studio-z-image-turbo-0bcac2d0",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:avvio_non_sovrapposto» before the video; 1.402 s x 1146 images generated = 26.8 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "guardia.acquire() (card availability check, possible memory cleanup) runs before the engine is ready, serializing card-guard wait and model readiness. Running them in parallel or reordering to overlap card wait with model pre-load.",
+    "experiment": "studio-z-image-turbo-68b3a0d6",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:avvio_non_sovrapposto» before the video; 1.402 s x 1146 images generated = 26.8 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "The queue is empty between jobs (the 'coda mai vuota' pattern is not applied). The next job only arrives after the current batch has finished, which creates idle time. The next batch of jobs should be delivered before the current batch completes.",
+    "experiment": "studio-z-image-turbo-cdb5d3f7",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:avvio_non_sovrapposto» before the video; 1.402 s x 1146 images generated = 26.8 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "The CPU preparation work (encoding the prompt, running CLIP text processing, handling reference images) is not done at the same time as the GPU computation of the previous job. The plan is to prepare job N+1 on the CPU while the GPU is still finishing job N (an overlap pattern).",
+    "experiment": "studio-z-image-turbo-f96f9b7d",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:avvio_non_sovrapposto» before the video; 1.402 s x 1146 images generated = 26.8 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "The 56.2 s gap \"from job sent to start of calculation\" in the after-startup scenario (compared with 0.021 s in the before-startup scenario) suggests the engine is not ready when jobs arrive. A readiness signal or handshake between the process and the job sender would stop the sender from delivering jobs before the engine can accept them.",
+    "experiment": "studio-z-image-turbo-efa73bd4",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:avvio_non_sovrapposto» before the video; 1.402 s x 1146 images generated = 26.8 minutes (threshold 10)); measurements: not measured"
+   }
+  ]
+ },
+ "indagine-vuoto-z-image-turbo-e7918c19": {
+  "type": "empty",
+  "tool": "z-image-turbo",
+  "family": "images",
+  "experiment": "scenari-z-image-turbo-0d2f2aa1",
+  "scenarios": [
+   "real_job"
+  ],
+  "name": "waiting time between the end of the computation and the delivered result (checking at intervals) (documentary series: 12 images in a row with different prompts (jobs in rotation, different seed), from cold)",
+  "what": "6.491 s of empty time, 4.5% of the total (difference 4.5% above the measured noise (0.5%) and the safety threshold (0.75%))",
+  "measure_check": "empty measured on the timeline, session by session",
+  "empty": "waiting_at_intervals",
+  "experiments": [
+   "studio-z-image-turbo-7c70c722",
+   "studio-z-image-turbo-0d117cbb",
+   "studio-z-image-turbo-ad66c9f6",
+   "studio-z-image-turbo-01b4be92",
+   "studio-z-image-turbo-095b5c56",
+   "studio-z-image-turbo-cdd4e783",
+   "studio-z-image-turbo-0f1d7393",
+   "studio-z-image-turbo-36f8bb4c"
+  ],
+  "created_at": "2026-12-14 13:41:11",
+  "phases": {
+   "real_job": {
+    "after": [
+     {
+      "name": "process startup until ready",
+      "seconds": 15.386
+     },
+     {
+      "name": "from job submitted to the start of the computation",
+      "seconds": 56.153
+     },
+     {
+      "name": "calculation",
+      "seconds": 10.6
+     },
+     {
+      "name": "from the end of the computation to the delivered result",
+      "seconds": 0.241
+     },
+     {
+      "name": "from job submitted to result",
+      "seconds": 67.085
+     }
+    ],
+    "before": [
+     {
+      "name": "process startup until ready",
+      "seconds": 15.389
+     },
+     {
+      "name": "from job submitted to the start of the computation",
+      "seconds": 56.04
+     },
+     {
+      "name": "calculation",
+      "seconds": 10.6
+     },
+     {
+      "name": "from the end of the computation to the delivered result",
+      "seconds": 0.436
+     },
+     {
+      "name": "from job submitted to result",
+      "seconds": 67.078
+     }
+    ]
+   }
+  },
+  "what_now": "6.491 s of empty time, 4.5% of the total (difference 4.5% above the measured noise (0.5%) and the safety threshold (0.75%))",
+  "tried": [
+   {
+    "hypothesis": "The polling interval (POLL = 0.05 s) causes wasted time to build up. After each image is delivered, the engine sleeps for up to 50 ms before checking again. Over 12 images, this adds up to a noticeable share of the total time. Replacing the sleep-and-check cycle with an operating system event (a file system watcher) that fires as soon as a new JSON arrives would remove the wasted time completely.",
+    "experiment": "studio-z-image-turbo-7c70c722",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:attesa_a_intervalli» before the video; 0.541 s x 1146 images generated = 10.3 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "The 0.241 s gap between the end of computation and delivery of the result (the last phase before the loop goes back to polling for the next batch) can be reduced by saving and delivering the current image immediately inside the compute block, before the loop returns to poll for the next batch.",
+    "experiment": "studio-z-image-turbo-0d117cbb",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:attesa_a_intervalli» before the video; 0.541 s x 1146 images generated = 10.3 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "The end of a batch creates a gap: once GROUP images are done, the engine goes back to the outer loop, scans the files again, reads them again, and restarts its timing. For 12 images with GROUP=6 there are 2 such boundaries. Raising GROUP to 12 or more would halve this gap, or remove it completely for this scenario.",
+    "experiment": "studio-z-image-turbo-ad66c9f6",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:attesa_a_intervalli» before the video; 0.541 s x 1146 images generated = 10.3 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "The FileNotFoundError and JSONDecodeError handlers add one full POLL sleep (0.05 s) each time a job file is still being written by the sender. If the sender writes files slowly, or the glob races with the write, these sleeps build up as dead time. Reading the file with a retry-and-verify pattern (checking that the file size is stable) instead of sleeping avoids the delay.",
+    "experiment": "studio-z-image-turbo-01b4be92",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:attesa_a_intervalli» before the video; 0.541 s x 1146 images generated = 10.3 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "The time before the computation starts (56 s from job submission to the start of computation) may include idle waiting, for example while the model loads or while the first queue check looks for jobs. Loading the model and reading the queue once at startup, before the loop begins, would move this cost out of the per-image measurement and make the gap smaller.",
+    "experiment": "studio-z-image-turbo-095b5c56",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:attesa_a_intervalli» before the video; 0.541 s x 1146 images generated = 10.3 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "CPU-GPU overlap: while the GPU is computing image N, the CPU could already read and parse the JSON for image N+1, turn the prompt into a Job object in advance, and have it ready to submit the moment the GPU is free. At present this parsing only starts after the previous batch is finished, which adds CPU time to the gap between batches.",
+    "experiment": "studio-z-image-turbo-cdd4e783",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:attesa_a_intervalli» before the video; 0.541 s x 1146 images generated = 10.3 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "The sorted(queue.glob('*.json'), key=lambda p: p.stat().st_mtime) call performs a stat() system call for every file in the queue on every iteration. For 12 images this adds I/O overhead between batches. Caching the mtime or using creation time (which does not change) reduces the number of system calls.",
+    "experiment": "studio-z-image-turbo-0f1d7393",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:attesa_a_intervalli» before the video; 0.541 s x 1146 images generated = 10.3 minutes (threshold 10)); measurements: not measured"
+   },
+   {
+    "hypothesis": "The guardia.acquire call and the engine setup happen before the loop, but if limiting GPU memory (guardia.cap_torch_memory()) or warming up the model introduces an inconsistent delay before the first image, it shows up as dead time on the timeline for that first job. Warming up the engine with a dummy 1-step generation before the real jobs start would remove this penalty on the first image.",
+    "experiment": "studio-z-image-turbo-36f8bb4c",
+    "outcome": "workshop: pending (after the package: more than the 2 jobs of the type «immagini:attesa_a_intervalli» before the video; 0.541 s x 1146 images generated = 10.3 minutes (threshold 10)); measurements: not measured"
+   }
+  ]
+ },
+ "indagine-vuoto-z-image-turbo-f0f7a375": {
+  "type": "empty",
+  "tool": "z-image-turbo",
+  "family": "images",
+  "experiment": "scenari-z-image-turbo-691a77cd",
+  "scenarios": [
+   "first_result"
+  ],
+  "name": "process startup not overlapped with the job (first result (latency of one image, engine just ready))",
+  "what": "16.235 s idle, 94.4% of the total (difference 94.4% above the measured noise (11.0%) and the safety threshold (16.5%))",
+  "measure_check": "empty measured on the timeline, session by session",
+  "empty": "non_overlapped_start",
+  "experiments": [
+   "studio-z-image-turbo-2d170afd",
+   "studio-z-image-turbo-86780143",
+   "studio-z-image-turbo-b3b0d0ab",
+   "studio-z-image-turbo-9d8a7b6c",
+   "studio-z-image-turbo-3daa672b",
+   "studio-z-image-turbo-22e492e8",
+   "studio-z-image-turbo-9fa8bd6d",
+   "studio-z-image-turbo-d68bee90"
+  ],
+  "created_at": "2026-12-14 13:45:32",
+  "phases": {
+   "first_result": {
+    "after": [
+     {
+      "name": "process startup until ready",
+      "seconds": 16.235
+     },
+     {
+      "name": "from job submitted to the start of the computation",
+      "seconds": 2.934
+     },
+     {
+      "name": "calculation",
+      "seconds": 17.3
+     },
+     {
+      "name": "from the end of the computation to the delivered result",
+      "seconds": 0.88
+     },
+     {
+      "name": "from job submitted to result",
+      "seconds": 21.027
+     }
+    ],
+    "before": [
+     {
+      "name": "process startup until ready",
+      "seconds": 30.063
+     },
+     {
+      "name": "from job submitted to the start of the computation",
+      "seconds": 0.008
+     },
+     {
+      "name": "calculation",
+      "seconds": 17.874
+     },
+     {
+      "name": "from the end of the computation to the delivered result",
+      "seconds": 0.663
+     },
+     {
+      "name": "from job submitted to result",
+      "seconds": 18.355
+     }
+    ]
+   }
+  },
+  "what_now": "16.235 s idle, 94.4% of the total (difference 94.4% above the measured noise (11.0%) and the safety threshold (16.5%))",
+  "tried": [
+   {
+    "hypothesis": "Prewarm the engine at process launch: import pipelines, build Engine() and load the Z-Image model onto the card before the first job arrives, so the 16.235 s startup is already done when work appears.",
+    "experiment": "studio-z-image-turbo-2d170afd",
+    "outcome": "workshop: not activated (the diagnosis does not point to any engine file (CODE: sources)); measurements: not measured"
+   },
+   {
+    "hypothesis": "Pre-read and parse job JSON files during the POLL interval (0.05 s) instead of after acquiring the batch, cutting the 2.934 s gap 'from the job being sent to the start of the computation'.",
+    "experiment": "studio-z-image-turbo-86780143",
+    "outcome": "workshop: not activated (the diagnosis does not point to any engine file (CODE: sources)); measurements: not measured"
+   },
+   {
+    "hypothesis": "Update the lora_counts bookkeeping and write the JSON output for the first batch while the model for the next group is loading, so post-processing of group N does not delay the start of group N+1.",
+    "experiment": "studio-z-image-turbo-b3b0d0ab",
+    "outcome": "workshop: not activated (the diagnosis does not point to any engine file (CODE: sources)); measurements: not measured"
+   },
+   {
+    "hypothesis": "Create the output folders and validate job_params when the job is queued (already done by job_params.check), so no validation or mkdir cost appears inside the drawing loop.",
+    "experiment": "studio-z-image-turbo-9d8a7b6c",
+    "outcome": "workshop: not activated (the diagnosis does not point to any engine file (CODE: sources)); measurements: not measured"
+   },
+   {
+    "hypothesis": "Reduce the POLL sleep from 0.05 s to an event-driven wake (file-system watcher or inotify) so jobs queued during the idle poll are picked up instantly rather than after up to 50 ms.",
+    "experiment": "studio-z-image-turbo-3daa672b",
+    "outcome": "workshop: not activated (the diagnosis does not point to any engine file (CODE: sources)); measurements: not measured"
+   },
+   {
+    "hypothesis": "Load the CLIP and VAE models together with the UNet when the Engine is constructed, so the first generate_many call does not trigger lazy loads for clip and vae, reducing the 16.235 s startup.",
+    "experiment": "studio-z-image-turbo-22e492e8",
+    "outcome": "workshop: not activated (the diagnosis does not point to any engine file (CODE: sources)); measurements: not measured"
+   },
+   {
+    "hypothesis": "Move the guardia.acquire call so it overlaps with the initial Engine construction: start requesting the card turn while the process is still importing heavy modules, so the acquire latency is hidden behind the import time.",
+    "experiment": "studio-z-image-turbo-9fa8bd6d",
+    "outcome": "workshop: not activated (the diagnosis does not point to any engine file (CODE: sources)); measurements: not measured"
+   },
+   {
+    "hypothesis": "Keep the model warm across idle periods by preventing garbage collection or memory release during quiet intervals, so a job arriving after a short idle gap does not pay a reload cost.",
+    "experiment": "studio-z-image-turbo-d68bee90",
+    "outcome": "workshop: not activated (the diagnosis does not point to any engine file (CODE: sources)); measurements: not measured"
+   }
+  ]
+ }
+}

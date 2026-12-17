@@ -1,0 +1,724 @@
+{
+ "id": "dalla-a-alla-z-image-v3",
+ "done_on_the": "2026-12-17 06:24:01",
+ "strumenti": {
+  "z-image-turbo": {
+   "configuration": {
+    "settings": {
+     "prompt": "A prompt for a photo of a red fox sitting in a snowy forest at dawn in natural light.",
+     "width": 1024,
+     "height": 1024,
+     "seed": 1234
+    },
+    "origin": "reference_job",
+    "experiment": "none",
+    "value": "none",
+    "unit": "none"
+   },
+   "engine": {
+    "state": "verified",
+    "how many": 6,
+    "folder": "<engine folder>",
+    "files": [
+     "LICENSE",
+     "README.md",
+     "comfy_runtime.py",
+     "deferred_load.py",
+     "disk_read.py",
+     "gguf_stream.py",
+     "lora_extra.py",
+     "pipelines.py",
+     "run_batch.py",
+     "safetensors_header.py",
+     "stream_loader.py"
+    ],
+    "script": "<tutorial data>/launcher_z-image-turbo.py",
+    "requests": "<tutorial data>/prompts_z-image-turbo.txt"
+   },
+   "script": {
+    "state": "verified",
+    "files": "<tutorial data>/launcher_z-image-turbo.py",
+    "verifiche": {
+     "syntax": "ok",
+     "dry": "ok"
+    }
+   },
+   "flow": {
+    "state": "verified",
+    "files": "<tutorial data>/workflow_z-image-turbo_comfyui.json",
+    "standard": "comfyui",
+    "verifiche": {
+     "structure": "ok",
+     "engine_values": "ok"
+    }
+   },
+   "group_flow": {
+    "state": "verified",
+    "files": "<tutorial data>/workflow_z-image-turbo_comfyui_many.json",
+    "standard": "comfyui",
+    "how many": 6,
+    "verifiche": {
+     "structure": "ok"
+    },
+    "singles": [
+     {
+      "1": {
+       "class_type": "UNETLoader",
+       "inputs": {
+        "unet_name": "z_image_turbo_bf16.safetensors",
+        "weight_dtype": "default"
+       }
+      },
+      "2": {
+       "class_type": "CLIPLoader",
+       "inputs": {
+        "clip_name": "qwen_3_4b.safetensors",
+        "type": "lumina2"
+       }
+      },
+      "3": {
+       "class_type": "VAELoader",
+       "inputs": {
+        "vae_name": "ae.safetensors"
+       }
+      },
+      "4": {
+       "class_type": "ModelSamplingAuraFlow",
+       "inputs": {
+        "model": [
+         "1",
+         0
+        ],
+        "shift": 3.0
+       }
+      },
+      "7": {
+       "class_type": "EmptySD3LatentImage",
+       "inputs": {
+        "width": 1024,
+        "height": 1024,
+        "batch_size": 1
+       }
+      },
+      "1_5": {
+       "class_type": "CLIPTextEncode",
+       "inputs": {
+        "text": "A fishing village at dawn, wooden boats on calm water, soft mist, wide photograph",
+        "clip": [
+         "2",
+         0
+        ]
+       }
+      },
+      "1_6": {
+       "class_type": "ConditioningZeroOut.",
+       "inputs": {
+        "conditioning": [
+         "1_5",
+         0
+        ]
+       }
+      },
+      "1_8": {
+       "class_type": "KSampler",
+       "inputs": {
+        "model": [
+         "4",
+         0
+        ],
+        "seed": 1234,
+        "steps": 8,
+        "cfg": 1.0,
+        "sampler_name": "multi_step_resolution",
+        "scheduler": "simple",
+        "positive": [
+         "1_5",
+         0
+        ],
+        "negative": [
+         "1_6",
+         0
+        ],
+        "latent_image": [
+         "7",
+         0
+        ],
+        "denoise": 1.0
+       }
+      },
+      "1_9": {
+       "class_type": "VAEDecode",
+       "inputs": {
+        "samples": [
+         "1_8",
+         0
+        ],
+        "vae": [
+         "3",
+         0
+        ]
+       }
+      },
+      "1_10": {
+       "class_type": "SaveImage",
+       "inputs": {
+        "images": [
+         "1_9",
+         0
+        ],
+        "filename_prefix": "z-image-turbo"
+       }
+      }
+     },
+     {
+      "1": {
+       "class_type": "UNETLoader",
+       "inputs": {
+        "unet_name": "z_image_turbo_bf16.safetensors",
+        "weight_dtype": "default"
+       }
+      },
+      "2": {
+       "class_type": "CLIPLoader",
+       "inputs": {
+        "clip_name": "qwen_3_4b.safetensors",
+        "type": "lumina2"
+       }
+      },
+      "3": {
+       "class_type": "VAELoader",
+       "inputs": {
+        "vae_name": "ae.safetensors"
+       }
+      },
+      "4": {
+       "class_type": "ModelSamplingAuraFlow",
+       "inputs": {
+        "model": [
+         "1",
+         0
+        ],
+        "shift": 3.0
+       }
+      },
+      "7": {
+       "class_type": "EmptySD3LatentImage",
+       "inputs": {
+        "width": 1024,
+        "height": 1024,
+        "batch_size": 1
+       }
+      },
+      "1_5": {
+       "class_type": "CLIPTextEncode",
+       "inputs": {
+        "text": "A baker dusting flour over a round loaf, warm window light from the left, 50mm photograph",
+        "clip": [
+         "2",
+         0
+        ]
+       }
+      },
+      "1_6": {
+       "class_type": "ConditioningZeroOut.",
+       "inputs": {
+        "conditioning": [
+         "1_5",
+         0
+        ]
+       }
+      },
+      "1_8": {
+       "class_type": "KSampler",
+       "inputs": {
+        "model": [
+         "4",
+         0
+        ],
+        "seed": 1234,
+        "steps": 8,
+        "cfg": 1.0,
+        "sampler_name": "multi_step_resolution",
+        "scheduler": "simple",
+        "positive": [
+         "1_5",
+         0
+        ],
+        "negative": [
+         "1_6",
+         0
+        ],
+        "latent_image": [
+         "7",
+         0
+        ],
+        "denoise": 1.0
+       }
+      },
+      "1_9": {
+       "class_type": "VAEDecode",
+       "inputs": {
+        "samples": [
+         "1_8",
+         0
+        ],
+        "vae": [
+         "3",
+         0
+        ]
+       }
+      },
+      "1_10": {
+       "class_type": "SaveImage",
+       "inputs": {
+        "images": [
+         "1_9",
+         0
+        ],
+        "filename_prefix": "z-image-turbo"
+       }
+      }
+     },
+     {
+      "1": {
+       "class_type": "UNETLoader",
+       "inputs": {
+        "unet_name": "z_image_turbo_bf16.safetensors",
+        "weight_dtype": "default"
+       }
+      },
+      "2": {
+       "class_type": "CLIPLoader",
+       "inputs": {
+        "clip_name": "qwen_3_4b.safetensors",
+        "type": "lumina2"
+       }
+      },
+      "3": {
+       "class_type": "VAELoader",
+       "inputs": {
+        "vae_name": "ae.safetensors"
+       }
+      },
+      "4": {
+       "class_type": "ModelSamplingAuraFlow",
+       "inputs": {
+        "model": [
+         "1",
+         0
+        ],
+        "shift": 3.0
+       }
+      },
+      "7": {
+       "class_type": "EmptySD3LatentImage",
+       "inputs": {
+        "width": 1024,
+        "height": 1024,
+        "batch_size": 1
+       }
+      },
+      "1_5": {
+       "class_type": "CLIPTextEncode",
+       "inputs": {
+        "text": "A prompt for a photo of a red vintage tram climbing a steep street in the rain, with reflections on the cobblestones.",
+        "clip": [
+         "2",
+         0
+        ]
+       }
+      },
+      "1_6": {
+       "class_type": "ConditioningZeroOut.",
+       "inputs": {
+        "conditioning": [
+         "1_5",
+         0
+        ]
+       }
+      },
+      "1_8": {
+       "class_type": "KSampler",
+       "inputs": {
+        "model": [
+         "4",
+         0
+        ],
+        "seed": 1234,
+        "steps": 8,
+        "cfg": 1.0,
+        "sampler_name": "multi_step_resolution",
+        "scheduler": "simple",
+        "positive": [
+         "1_5",
+         0
+        ],
+        "negative": [
+         "1_6",
+         0
+        ],
+        "latent_image": [
+         "7",
+         0
+        ],
+        "denoise": 1.0
+       }
+      },
+      "1_9": {
+       "class_type": "VAEDecode",
+       "inputs": {
+        "samples": [
+         "1_8",
+         0
+        ],
+        "vae": [
+         "3",
+         0
+        ]
+       }
+      },
+      "1_10": {
+       "class_type": "SaveImage",
+       "inputs": {
+        "images": [
+         "1_9",
+         0
+        ],
+        "filename_prefix": "z-image-turbo"
+       }
+      }
+     },
+     {
+      "1": {
+       "class_type": "UNETLoader",
+       "inputs": {
+        "unet_name": "z_image_turbo_bf16.safetensors",
+        "weight_dtype": "default"
+       }
+      },
+      "2": {
+       "class_type": "CLIPLoader",
+       "inputs": {
+        "clip_name": "qwen_3_4b.safetensors",
+        "type": "lumina2"
+       }
+      },
+      "3": {
+       "class_type": "VAELoader",
+       "inputs": {
+        "vae_name": "ae.safetensors"
+       }
+      },
+      "4": {
+       "class_type": "ModelSamplingAuraFlow",
+       "inputs": {
+        "model": [
+         "1",
+         0
+        ],
+        "shift": 3.0
+       }
+      },
+      "7": {
+       "class_type": "EmptySD3LatentImage",
+       "inputs": {
+        "width": 1024,
+        "height": 1024,
+        "batch_size": 1
+       }
+      },
+      "1_5": {
+       "class_type": "CLIPTextEncode",
+       "inputs": {
+        "text": "A prompt for a 400mm photo of a snowy owl landing on a fence post with its wings open in cold winter light.",
+        "clip": [
+         "2",
+         0
+        ]
+       }
+      },
+      "1_6": {
+       "class_type": "ConditioningZeroOut.",
+       "inputs": {
+        "conditioning": [
+         "1_5",
+         0
+        ]
+       }
+      },
+      "1_8": {
+       "class_type": "KSampler",
+       "inputs": {
+        "model": [
+         "4",
+         0
+        ],
+        "seed": 1234,
+        "steps": 8,
+        "cfg": 1.0,
+        "sampler_name": "multi_step_resolution",
+        "scheduler": "simple",
+        "positive": [
+         "1_5",
+         0
+        ],
+        "negative": [
+         "1_6",
+         0
+        ],
+        "latent_image": [
+         "7",
+         0
+        ],
+        "denoise": 1.0
+       }
+      },
+      "1_9": {
+       "class_type": "VAEDecode",
+       "inputs": {
+        "samples": [
+         "1_8",
+         0
+        ],
+        "vae": [
+         "3",
+         0
+        ]
+       }
+      },
+      "1_10": {
+       "class_type": "SaveImage",
+       "inputs": {
+        "images": [
+         "1_9",
+         0
+        ],
+        "filename_prefix": "z-image-turbo"
+       }
+      }
+     },
+     {
+      "1": {
+       "class_type": "UNETLoader",
+       "inputs": {
+        "unet_name": "z_image_turbo_bf16.safetensors",
+        "weight_dtype": "default"
+       }
+      },
+      "2": {
+       "class_type": "CLIPLoader",
+       "inputs": {
+        "clip_name": "qwen_3_4b.safetensors",
+        "type": "lumina2"
+       }
+      },
+      "3": {
+       "class_type": "VAELoader",
+       "inputs": {
+        "vae_name": "ae.safetensors"
+       }
+      },
+      "4": {
+       "class_type": "ModelSamplingAuraFlow",
+       "inputs": {
+        "model": [
+         "1",
+         0
+        ],
+        "shift": 3.0
+       }
+      },
+      "7": {
+       "class_type": "EmptySD3LatentImage",
+       "inputs": {
+        "width": 1024,
+        "height": 1024,
+        "batch_size": 1
+       }
+      },
+      "1_5": {
+       "class_type": "CLIPTextEncode",
+       "inputs": {
+        "text": "A prompt for a photo of a glass greenhouse filled with ferns and orchids, with morning sunlight coming through the glass panes.",
+        "clip": [
+         "2",
+         0
+        ]
+       }
+      },
+      "1_6": {
+       "class_type": "ConditioningZeroOut.",
+       "inputs": {
+        "conditioning": [
+         "1_5",
+         0
+        ]
+       }
+      },
+      "1_8": {
+       "class_type": "KSampler",
+       "inputs": {
+        "model": [
+         "4",
+         0
+        ],
+        "seed": 1234,
+        "steps": 8,
+        "cfg": 1.0,
+        "sampler_name": "multi_step_resolution",
+        "scheduler": "simple",
+        "positive": [
+         "1_5",
+         0
+        ],
+        "negative": [
+         "1_6",
+         0
+        ],
+        "latent_image": [
+         "7",
+         0
+        ],
+        "denoise": 1.0
+       }
+      },
+      "1_9": {
+       "class_type": "VAEDecode",
+       "inputs": {
+        "samples": [
+         "1_8",
+         0
+        ],
+        "vae": [
+         "3",
+         0
+        ]
+       }
+      },
+      "1_10": {
+       "class_type": "SaveImage",
+       "inputs": {
+        "images": [
+         "1_9",
+         0
+        ],
+        "filename_prefix": "z-image-turbo"
+       }
+      }
+     },
+     {
+      "1": {
+       "class_type": "UNETLoader",
+       "inputs": {
+        "unet_name": "z_image_turbo_bf16.safetensors",
+        "weight_dtype": "default"
+       }
+      },
+      "2": {
+       "class_type": "CLIPLoader",
+       "inputs": {
+        "clip_name": "qwen_3_4b.safetensors",
+        "type": "lumina2"
+       }
+      },
+      "3": {
+       "class_type": "VAELoader",
+       "inputs": {
+        "vae_name": "ae.safetensors"
+       }
+      },
+      "4": {
+       "class_type": "ModelSamplingAuraFlow",
+       "inputs": {
+        "model": [
+         "1",
+         0
+        ],
+        "shift": 3.0
+       }
+      },
+      "7": {
+       "class_type": "EmptySD3LatentImage",
+       "inputs": {
+        "width": 1024,
+        "height": 1024,
+        "batch_size": 1
+       }
+      },
+      "1_5": {
+       "class_type": "CLIPTextEncode",
+       "inputs": {
+        "text": "An old clockmaker looking through a magnifying glass, brass gears on the bench, close-up photograph",
+        "clip": [
+         "2",
+         0
+        ]
+       }
+      },
+      "1_6": {
+       "class_type": "ConditioningZeroOut.",
+       "inputs": {
+        "conditioning": [
+         "1_5",
+         0
+        ]
+       }
+      },
+      "1_8": {
+       "class_type": "KSampler",
+       "inputs": {
+        "model": [
+         "4",
+         0
+        ],
+        "seed": 1234,
+        "steps": 8,
+        "cfg": 1.0,
+        "sampler_name": "multi_step_resolution",
+        "scheduler": "simple",
+        "positive": [
+         "1_5",
+         0
+        ],
+        "negative": [
+         "1_6",
+         0
+        ],
+        "latent_image": [
+         "7",
+         0
+        ],
+        "denoise": 1.0
+       }
+      },
+      "1_9": {
+       "class_type": "VAEDecode",
+       "inputs": {
+        "samples": [
+         "1_8",
+         0
+        ],
+        "vae": [
+         "3",
+         0
+        ]
+       }
+      },
+      "1_10": {
+       "class_type": "SaveImage",
+       "inputs": {
+        "images": [
+         "1_9",
+         0
+        ],
+        "filename_prefix": "z-image-turbo"
+       }
+      }
+     }
+    ]
+   },
+   "real_test": "to run",
+   "wrapper": "not applicable"
+  }
+ }
+}

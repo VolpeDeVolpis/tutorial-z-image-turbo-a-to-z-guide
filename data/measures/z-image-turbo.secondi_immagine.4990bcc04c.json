@@ -1,0 +1,53 @@
+{
+ "id": "z-image-turbo.secondi_immagine.4990bcc04c",
+ "tool": "z-image-turbo",
+ "metric": "seconds_per_image",
+ "unit": "s",
+ "value": 15.84,
+ "condition": "before",
+ "settings": {
+  "steps": 8,
+  "width": 1024,
+  "height": 1024,
+  "case": "B",
+  "prompt_and_seed": "the same scene 0 of the same case file (--soggetti) in both scripts",
+  "engine": "comfyui",
+  "job": "ricerca-z-image-turbo-6ca4d28b-rif",
+  "experiment": "ricerca-z-image-turbo-6ca4d28b",
+  "what_changes": "motore: ComfyUI (flusso standard) / nostro motore (stesso caso, passi letti dal grafo)",
+  "launched_at": "20261214-122005"
+ },
+ "case": "ricerca-z-image-turbo-6ca4d28b",
+ "date": "2026-12-14",
+ "origin": "ours",
+ "source": "comando: <HOME>\\AppData\\Local\\Programs\\Python\\Python312\\python.exe <tutorial data>/vs_driver.py <tutorial data>/vs.json#ricerca-z-image-turbo-6ca4d28b-rif",
+ "artifacts": [
+  {
+   "type": "output",
+   "path": "<tutorial data>/ricerca-z-image-turbo-6ca4d28b-20261214-122005.log"
+  },
+  {
+   "type": "command",
+   "path": "<tutorial data>/ricerca-z-image-turbo-6ca4d28b-20261214-122005.comando.txt"
+  },
+  {
+   "type": "image",
+   "path": "<engine folder>/comfy_B_s0_r2.png"
+  }
+ ],
+ "repetitions": 1,
+ "measured_values": [
+  15.84
+ ],
+ "spread_percent": "not measured",
+ "hypothesis": "Comparison: ComfyUI (standard flow) versus our engine, using the same prompt, seed, steps, and resolution.",
+ "experiment": "ricerca-z-image-turbo-6ca4d28b",
+ "test_seconds": 175.1,
+ "memory_during_the_test_run": {
+  "shared_base_mb": 78,
+  "shared_peak_mb": 380,
+  "dedicated_base_mb": 940,
+  "dedicated_peak_mb": 16133,
+  "shared_beyond_margin": "no"
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "id": "z-image-turbo.secondi_immagine.835e2acb53",
+ "tool": "z-image-turbo",
+ "metric": "seconds_per_image",
+ "unit": "s",
+ "value": 15.0,
+ "condition": "after",
+ "settings": {
+  "prompt": "Close-up of two hands holding a cup of tea, photograph.",
+  "seed": 1234,
+  "width": 1024,
+  "height": 1024,
+  "job": "ricerca-z-image-turbo-1d4d313d-v2",
+  "experiment": "ricerca-z-image-turbo-1d4d313d",
+  "what_changes": "prompt: A shop sign that reads OPEN DAILY in clear letters, photograph / Close-up of two hands holding a cup of tea, photograph / A wide panoramic mountain landscape at sunset, photograph / A red fox in a snowy forest, watercolor painting / A photorealistic portrait of a young woman in a red Hanfu with a golden phoenix headdress, holding a round folding fan, neon lightning-bolt lamp glowing above her left palm, soft-lit outdoor night background with a silhouetted tiered pagoda and blurred colorful distant lights. / A lifelike photograph of an elderly fisherman mending a net on a weathered wooden dock at dawn, with detailed skin texture, realistic water reflections, and golden-hour sunlight illuminating his face. / A neon sign in a rainy alley reading 'OPEN' in English and '営業中' in Chinese, with realistic glow reflections on wet pavement. / An image depicting what might be found at the bottom of the ocean, showing bioluminescent creatures and coral formations inferred from the description. / nothing / An image of a cute sloth painted in the style of Van Gogh's Starry Night, generated from a GGUF quantized Z-Image-Turbo model. / A generated image that would normally trigger a content filter, showing the ablated encoder allows generation without refusal. / A generated pose-controlled image showing a natural result with the Lite ControlNet model, with relaxed but coherent body positioning. (stesso seme del lavoro di riferimento)",
+  "launched_at": "20261214-040904"
+ },
+ "case": "ricerca-z-image-turbo-1d4d313d",
+ "date": "2026-12-14",
+ "origin": "ours",
+ "source": "comando: <HOME>\\AppData\\Local\\Programs\\Python\\Python312\\python.exe <tutorial data>/queue_driver.py <tutorial data>/lavori.json#ricerca-z-image-turbo-1d4d313d-v2",
+ "artifacts": [
+  {
+   "type": "output",
+   "path": "<tutorial data>/ricerca-z-image-turbo-1d4d313d-20261214-040904.log"
+  },
+  {
+   "type": "command",
+   "path": "<tutorial data>/ricerca-z-image-turbo-1d4d313d-20261214-040904.comando.txt"
+  },
+  {
+   "type": "image",
+   "path": "<tutorial data>/ricerca-z-image-turbo-1d4d313d-v2.1.png"
+  }
+ ],
+ "repetitions": 3,
+ "measured_values": [
+  15.0,
+  15.1,
+  15.0
+ ],
+ "spread_percent": 0.3,
+ "noise_reference_percent": 0.3,
+ "hypothesis": "immagini speciali (testo leggibile, mani, proporzioni insolite, stili) | Text-to-image generation from prompts: Generates images from text prompts; the Turbo variant uses only 8 NFEs for fast generation with 6B parameters. | Photorealistic image generation: Z-Image-Turbo delivers strong photorealistic image generation while maintaining excellent aesthetic quality. | Bilingual text rendering (English & Chinese): Z-Image-Turbo excels at accurately rendering complex Chinese and English text inside images. | Prompt Enhancing & Reasoning: Prompt Enhancer empowers the model with reasoning capabilities, enabling it to transcend surface-level descriptions and tap into underlying world knowledge. | Negative prompting: Z-Image (foundation model) supports effective negative prompting; Z-Image-Turbo uses guidance_scale 0.0 and does not use negative prompts. | Flash Attention 2 and Flash Attention 3 backends: The diffusers pipeline supports switching to Flash Attention 2 or Flash Attention 3 for better efficiency, with SDPA as the default. | Model compilation for accelerated inference: Compiling the DiT model accelerates inference, though the first run takes longer to compile. | CPU offloading for memory-constrained devices: Enables CPU offloading via pipe.enable_model_cpu_offload() for running on devices with limited VRAM. | GGUF quantization with Unsloth Dynamic 2.0: GGUF quantized version of Z-Image-Turbo uses Unsloth Dynamic 2.0 methodology where important layers are upcasted to higher precision for SOTA performance. | Abliterated text encoder (censorship removal): An abliterated version of the Z-Image-Turbo text encoder using the p-e-w heretic method with 1000 trials, achieving KL Divergence of 0.0004 and refusal rate of 4/100, available in multiple GGUF quantization levels from F16 down to Q2_K. | ControlNet Lite models for lower-spec machines: Lite models apply control to fewer layers (3 layer blocks vs 15), resulting in weaker control but allowing larger control_context_scale values with more natural results, suitable for lower-spec machines. | ControlNet multi-resolution control images (512–1536): The 2601 ControlNet models use multi-resolution control images (512–1536) instead of single resolution (512), reducing artifacts and mask information leakage. | Z-Image Carto LoRA layer validation: Checks LoRA A/B weight completeness before loading and verifies all target layers match the Z-Image Transformer, refusing partial-layer matches to prevent silent errors; only one LoRA active at a time. | Low VRAM presets for 4GB, 6-8GB, and 10GB+ GPUs: 4GB mode enables CPU offload, diffusion flash attention, VAE tiling, and direct VAE convolution with optional text encoder on CPU; 6-8GB enables CPU offload and flash attention with optional VAE tiling; 10GB+ uses lighter command for faster GPU usage. | LoRA support via models\\loras\\ folder: Supports Z-Image-compatible LoRA files placed in a dedicated folder; UI passes selected LoRAs to stable-diffusion.cpp using prompt tags and the configured LoRA model directory. | Native resolution support up to 2MP: Native support for resolutions up to 2MP (e.g., 1024×1536, 1440×1440). | OrbitQuant quantization for Z-Image-Turbo: A data-agnostic weight-activation quantizer using randomized permuted block-Hadamard rotation and Lloyd-Max codebooks that sets state of the art for post-training quantization of Z-Image-Turbo at several low-bit settings, pushing to W2A4 with usable quality. | Velocity Correction Framework for improving instruction following: A lightweight corrector with fewer than 20M parameters that learns residual velocity adjustments at selected sampling steps for a frozen Z-Image-Turbo, achieving +17.60-percentage-point NetWin in pairwise instruction-following evaluation with only 26.9 ms additional latency per image.",
+ "experiment": "ricerca-z-image-turbo-1d4d313d",
+ "test_seconds": 670.2,
+ "memory_during_the_test_run": {
+  "shared_base_mb": 153,
+  "shared_peak_mb": 387,
+  "dedicated_base_mb": 1876,
+  "dedicated_peak_mb": 17148,
+  "shared_beyond_margin": "no"
+ }
+}

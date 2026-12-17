@@ -32,7 +32,7 @@
  "5": {
   "class_type": "CLIPTextEncode",
   "inputs": {
-   "text": "A red fox sitting in a snowy forest at dawn, natural light, photograph",
+   "text": "A prompt for a photo of a red fox sitting in a snowy forest at dawn in natural light.",
    "clip": [
     "2",
     0
@@ -40,7 +40,7 @@
   }
  },
  "6": {
-  "class_type": "ConditioningZeroOut",
+  "class_type": "ConditioningZeroOut.",
   "inputs": {
    "conditioning": [
     "5",
@@ -66,7 +66,7 @@
    "seed": 1234,
    "steps": 8,
    "cfg": 1.0,
-   "sampler_name": "res_multistep",
+   "sampler_name": "multi_step_resolution",
    "scheduler": "simple",
    "positive": [
     "5",

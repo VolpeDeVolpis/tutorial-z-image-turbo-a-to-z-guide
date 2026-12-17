@@ -1,0 +1,464 @@
+{
+ "scenari-z-image-turbo-691a77cd": {
+  "tool": "z-image-turbo",
+  "hypothesis": "our Z-Image engine (queue) versus ComfyUI (standard flow): all scenarios, not just the warm unit",
+  "modes": [
+   {
+    "id": "standard",
+    "role": "before",
+    "name": "ComfyUI (standard flow)."
+   },
+   {
+    "id": "ours",
+    "role": "after",
+    "name": "our Z-Image engine (queue)"
+   }
+  ],
+  "state": "done",
+  "time_estimate": "not measured",
+  "scenarios": [
+   {
+    "scenario": "cold_start",
+    "name": "cold start (from process off to ready)",
+    "engines": {
+     "before": "external not applicable <ComfyUI>",
+     "after": "config not read (config folder) <engine folder>"
+    },
+    "seconds": {
+     "before": 30.041,
+     "after": 17.221
+    },
+    "factor": 1.74,
+    "noise_percent": 16.5,
+    "beyond_noise": "uncertain",
+    "noise_note": "uncertain: 42.7% between the noise 30.1% and the safety threshold 45.15%, to be re-measured",
+    "repetitions": {
+     "before": 3,
+     "after": 3
+    },
+    "consumption": {
+     "shared_gb_per_scenario": {
+      "before": 0.076,
+      "after": 0.076
+     },
+     "cpu_percent_per_scenario": {
+      "before": 64.7,
+      "after": 62.6
+     },
+     "dedicated_gb_per_scenario": {
+      "before": 0.255,
+      "after": 0.26
+     },
+     "ram_gb_per_scenario": {
+      "before": 0.991,
+      "after": 0.837
+     }
+    },
+    "to_remeasure": "no: remeasure after the package",
+    "verdict": "not demonstrated: remeasure after the package (uncertain: 42.7% between the noise 30.1% and the safety threshold 45.15%, to be remeasured)",
+    "id_before": "z-image-turbo.secondi_scenario.4399326cb1",
+    "id_after": "z-image-turbo.secondi_scenario.6ab46de1f0",
+    "definitions": {
+     "before": "libraries loaded: yes; listening: yes; model loaded: no",
+     "after": "libraries loaded: yes; listening: yes; model loaded: no"
+    },
+    "demonstrated": "no"
+   },
+   {
+    "scenario": "first_result",
+    "name": "first result (image latency, engine just ready)",
+    "engines": {
+     "before": "external not applicable <ComfyUI>",
+     "after": "config not read (config folder) <engine folder>"
+    },
+    "seconds": {
+     "before": 17.874,
+     "after": 17.3
+    },
+    "factor": 1.03,
+    "noise_percent": 11.0,
+    "beyond_noise": "no",
+    "noise_note": "difference indistinguishable from noise: 3.2% against noise 11.3%",
+    "repetitions": {
+     "before": 3,
+     "after": 3
+    },
+    "consumption": {
+     "shared_gb_per_scenario": {
+      "before": 0.295,
+      "after": 0.221
+     },
+     "cpu_percent_per_scenario": {
+      "before": 120.4,
+      "after": 121.7
+     },
+     "dedicated_gb_per_scenario": {
+      "before": 13.066,
+      "after": 14.818
+     },
+     "ram_gb_per_scenario": {
+      "before": 1.565,
+      "after": 1.332
+     }
+    },
+    "to_remeasure": "no",
+    "verdict": "same (difference within the noise)",
+    "id_before": "z-image-turbo.secondi_scenario.f622c65655",
+    "id_after": "z-image-turbo.secondi_scenario.966bd81087",
+    "definitions": {
+     "before": "libraries loaded: yes; listening: yes; model loaded: no | senza_attese_di_controllo",
+     "after": "libraries loaded: yes; listening: yes; model loaded: no | senza_attese_di_controllo"
+    }
+   },
+   {
+    "scenario": "warm_single",
+    "name": "one image, warm",
+    "engines": {
+     "before": "external not applicable <ComfyUI>",
+     "after": "config not read (config folder) <engine folder>"
+    },
+    "seconds": {
+     "before": 15.535,
+     "after": 15.5
+    },
+    "factor": 1.0,
+    "noise_percent": 0.3,
+    "beyond_noise": "no",
+    "noise_note": "difference not distinguishable from noise: 0.2% against noise 0.3%",
+    "repetitions": {
+     "before": 3,
+     "after": 3
+    },
+    "consumption": {
+     "shared_gb_per_scenario": {
+      "before": 0.295,
+      "after": 0.221
+     },
+     "cpu_percent_per_scenario": {
+      "before": 175.8,
+      "after": 150.8
+     },
+     "dedicated_gb_per_scenario": {
+      "before": 13.116,
+      "after": 14.864
+     },
+     "ram_gb_per_scenario": {
+      "before": 1.626,
+      "after": 1.533
+     }
+    },
+    "to_remeasure": "no",
+    "verdict": "same (difference within the noise)",
+    "id_before": "z-image-turbo.secondi_scenario.5924db2d19",
+    "id_after": "z-image-turbo.secondi_scenario.557a95e052",
+    "definitions": {
+     "before": "without_check_waits",
+     "after": "without_check_waits"
+    }
+   },
+   {
+    "scenario": "real_job",
+    "name": "a documentary series: 12 images in a row with different prompts (jobs in a loop, different seed), from off",
+    "engines": {
+     "before": "external not applicable <ComfyUI>",
+     "after": "config not read (config folder) <engine folder>"
+    },
+    "seconds": {
+     "before": 210.352,
+     "after": 148.056
+    },
+    "factor": 1.42,
+    "noise_percent": 1.3,
+    "beyond_noise": "yes",
+    "noise_note": "difference 29.6% above the measured noise (1.7%) and the safety threshold (2.55%)",
+    "repetitions": {
+     "before": 3,
+     "after": 3
+    },
+    "consumption": {
+     "shared_gb_per_scenario": {
+      "before": 0.295,
+      "after": 0.221
+     },
+     "cpu_percent_per_scenario": {
+      "before": 204.8,
+      "after": 170.9
+     },
+     "dedicated_gb_per_scenario": {
+      "before": 13.534,
+      "after": 14.878
+     },
+     "ram_gb_per_scenario": {
+      "before": 1.642,
+      "after": 1.543
+     }
+    },
+    "to_remeasure": "no",
+    "verdict": "1.42 times faster",
+    "id_before": "z-image-turbo.secondi_scenario.a209fb13e4",
+    "id_after": "z-image-turbo.secondi_scenario.bd1b791de7",
+    "definitions": {
+     "before": "driver clock",
+     "after": "driver clock"
+    }
+   }
+  ],
+  "verdict": "cold start (from process off to ready): not demonstrated: remeasure after the package (uncertain: 42.7% between the noise 30.1% and the safety threshold 45.15%, to be remeasured); first result (latency of one image, engine just ready): equal (difference within the noise); one warm image: equal (difference within the noise); documentary series: 12 images in a row with different prompts (round-robin jobs, different seed), from off: 1.42 times faster",
+  "strongest_factor": {
+   "scenario": "real_job",
+   "name": "a documentary series: 12 images in a row with different prompts (jobs in a loop, different seed), from off",
+   "factor": 1.42
+  }
+ },
+ "scenari-z-image-turbo-97efc2ab": {
+  "tool": "z-image-turbo",
+  "hypothesis": "search rule z-image-turbo-1d4d313d: before-versus-after setting across all scenarios",
+  "modes": [
+   {
+    "id": "ours",
+    "role": "before",
+    "name": "our Z-Image engine (queue)"
+   },
+   {
+    "id": "ours",
+    "role": "after",
+    "name": "our Z-Image engine (queue)"
+   }
+  ],
+  "state": "not_runnable",
+  "time_estimate": "not measured",
+  "scenarios": [
+   {
+    "scenario": "cold_start",
+    "name": "cold start (from process off to ready)",
+    "verdict": "non eseguibile: nostro motore Z-Image (coda): impostazioni prima/dopo della regola non lette dalla misura; nostro motore Z-Image (coda): impostazioni prima/dopo della regola non lette dalla misura"
+   },
+   {
+    "scenario": "first_result",
+    "name": "first result (image latency, engine just ready)",
+    "verdict": "non eseguibile: nostro motore Z-Image (coda): impostazioni prima/dopo della regola non lette dalla misura; nostro motore Z-Image (coda): impostazioni prima/dopo della regola non lette dalla misura"
+   },
+   {
+    "scenario": "warm_single",
+    "name": "one image, warm",
+    "verdict": "non eseguibile: nostro motore Z-Image (coda): impostazioni prima/dopo della regola non lette dalla misura; nostro motore Z-Image (coda): impostazioni prima/dopo della regola non lette dalla misura"
+   },
+   {
+    "scenario": "real_job",
+    "name": "a documentary series: 12 images in a row with different prompts (jobs in a loop, different seed), from off",
+    "verdict": "non eseguibile: nostro motore Z-Image (coda): impostazioni prima/dopo della regola non lette dalla misura; nostro motore Z-Image (coda): impostazioni prima/dopo della regola non lette dalla misura"
+   }
+  ],
+  "verdict": "non eseguibile: nostro motore Z-Image (coda): impostazioni prima/dopo della regola non lette dalla misura; nostro motore Z-Image (coda): impostazioni prima/dopo della regola non lette dalla misura",
+  "strongest_factor": "none"
+ },
+ "scenari-z-image-turbo-0d2f2aa1": {
+  "tool": "z-image-turbo",
+  "hypothesis": "study rule z-image-turbo-ad9c987c: before-versus-after setting across all scenarios",
+  "modes": [
+   {
+    "id": "ours",
+    "role": "before",
+    "name": "our Z-Image engine (queue)"
+   },
+   {
+    "id": "ours-after",
+    "role": "after",
+    "name": "our Z-Image engine (queue)"
+   }
+  ],
+  "state": "done",
+  "time_estimate": {
+   "seconds": 1674.1,
+   "from": "recorded measurements of the same scenarios (last one per scenario and mode) x repetitions"
+  },
+  "scenarios": [
+   {
+    "scenario": "cold_start",
+    "name": "cold start (from process off to ready)",
+    "engines": {
+     "before": "config not read (config folder) <engine folder>",
+     "after": "config not read (config folder) <engine folder>"
+    },
+    "seconds": {
+     "before": 15.382,
+     "after": 15.59
+    },
+    "factor": 0.99,
+    "noise_percent": 37.3,
+    "beyond_noise": "no",
+    "noise_note": "difference not distinguishable from noise: 1.4% against noise 38.6%",
+    "repetitions": {
+     "before": 3,
+     "after": 3
+    },
+    "consumption": {
+     "shared_gb_per_scenario": {
+      "before": 0.076,
+      "after": 0.076
+     },
+     "cpu_percent_per_scenario": {
+      "before": 66.1,
+      "after": 66.0
+     },
+     "dedicated_gb_per_scenario": {
+      "before": 0.233,
+      "after": 0.232
+     },
+     "ram_gb_per_scenario": {
+      "before": 0.896,
+      "after": 0.895
+     }
+    },
+    "to_remeasure": "no",
+    "verdict": "same (difference within the noise)",
+    "id_before": "z-image-turbo.secondi_scenario.0ae7220410",
+    "id_after": "z-image-turbo.secondi_scenario.bb01671128",
+    "definitions": {
+     "before": "libraries loaded: yes; listening: yes; model loaded: no",
+     "after": "libraries loaded: yes; listening: yes; model loaded: no"
+    }
+   },
+   {
+    "scenario": "first_result",
+    "name": "first result (image latency, engine just ready)",
+    "engines": {
+     "before": "config not read (config folder) <engine folder>",
+     "after": "config not read (config folder) <engine folder>"
+    },
+    "seconds": {
+     "before": 16.8,
+     "after": 16.8
+    },
+    "factor": 1.0,
+    "noise_percent": 7.7,
+    "beyond_noise": "no",
+    "noise_note": "difference not distinguishable from noise: 0.0% against noise 8.0%",
+    "repetitions": {
+     "before": 3,
+     "after": 3
+    },
+    "consumption": {
+     "shared_gb_per_scenario": {
+      "before": 0.221,
+      "after": 0.221
+     },
+     "cpu_percent_per_scenario": {
+      "before": 125.2,
+      "after": 125.8
+     },
+     "dedicated_gb_per_scenario": {
+      "before": 14.869,
+      "after": 14.815
+     },
+     "ram_gb_per_scenario": {
+      "before": 1.339,
+      "after": 1.325
+     }
+    },
+    "to_remeasure": "no",
+    "verdict": "same (difference within the noise)",
+    "id_before": "z-image-turbo.secondi_scenario.3689894bcc",
+    "id_after": "z-image-turbo.secondi_scenario.ac3d807dde",
+    "definitions": {
+     "before": "libraries loaded: yes; listening: yes; model loaded: no | senza_attese_di_controllo",
+     "after": "libraries loaded: yes; listening: yes; model loaded: no | senza_attese_di_controllo"
+    }
+   },
+   {
+    "scenario": "warm_single",
+    "name": "one image, warm",
+    "engines": {
+     "before": "config not read (config folder) <engine folder>",
+     "after": "config not read (config folder) <engine folder>"
+    },
+    "seconds": {
+     "before": 15.4,
+     "after": 15.4
+    },
+    "factor": 1.0,
+    "noise_percent": 0.3,
+    "beyond_noise": "no",
+    "noise_note": "difference not distinguishable from noise: 0.0% against noise 0.6%",
+    "repetitions": {
+     "before": 3,
+     "after": 3
+    },
+    "consumption": {
+     "shared_gb_per_scenario": {
+      "before": 0.221,
+      "after": 0.221
+     },
+     "cpu_percent_per_scenario": {
+      "before": 154.2,
+      "after": 152.5
+     },
+     "dedicated_gb_per_scenario": {
+      "before": 14.867,
+      "after": 14.894
+     },
+     "ram_gb_per_scenario": {
+      "before": 1.528,
+      "after": 1.526
+     }
+    },
+    "to_remeasure": "no",
+    "verdict": "same (difference within the noise)",
+    "id_before": "z-image-turbo.secondi_scenario.cfcce4ff8b",
+    "id_after": "z-image-turbo.secondi_scenario.f11343741c",
+    "definitions": {
+     "before": "without_check_waits",
+     "after": "without_check_waits"
+    }
+   },
+   {
+    "scenario": "real_job",
+    "name": "a documentary series: 12 images in a row with different prompts (jobs in a loop, different seed), from off",
+    "engines": {
+     "before": "config not read (config folder) <engine folder>",
+     "after": "config not read (config folder) <engine folder>"
+    },
+    "seconds": {
+     "before": 145.593,
+     "after": 145.582
+    },
+    "factor": 1.0,
+    "noise_percent": 0.5,
+    "beyond_noise": "no",
+    "noise_note": "difference not distinguishable from noise: 0.0% against noise 0.9%",
+    "repetitions": {
+     "before": 3,
+     "after": 3
+    },
+    "consumption": {
+     "shared_gb_per_scenario": {
+      "before": 0.221,
+      "after": 0.221
+     },
+     "cpu_percent_per_scenario": {
+      "before": 179.3,
+      "after": 180.5
+     },
+     "dedicated_gb_per_scenario": {
+      "before": 14.907,
+      "after": 14.883
+     },
+     "ram_gb_per_scenario": {
+      "before": 1.541,
+      "after": 1.542
+     }
+    },
+    "to_remeasure": "no",
+    "verdict": "same (difference within the noise)",
+    "id_before": "z-image-turbo.secondi_scenario.3436bb3011",
+    "id_after": "z-image-turbo.secondi_scenario.708e911b40",
+    "definitions": {
+     "before": "driver clock",
+     "after": "driver clock"
+    }
+   }
+  ],
+  "verdict": "cold start (from process off to ready): equal (difference within the noise); first result (latency of one image, engine just ready): equal (difference within the noise); one warm image: equal (difference within the noise); documentary series: 12 images in a row with different prompts (round-robin jobs, different seed), from off: equal (difference within the noise)",
+  "strongest_factor": "none (no difference beyond the noise)"
+ }
+}

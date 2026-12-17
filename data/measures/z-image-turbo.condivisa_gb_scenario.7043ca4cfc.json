@@ -1,0 +1,68 @@
+{
+ "id": "z-image-turbo.condivisa_gb_scenario.7043ca4cfc",
+ "tool": "z-image-turbo",
+ "metric": "shared_gb_per_scenario",
+ "unit": "GB",
+ "value": 0.221,
+ "condition": "after",
+ "settings": {
+  "mode": "ours-after",
+  "mode_name": "our Z-Image engine (queue)",
+  "scenario": "warm_single",
+  "imp_cfg": 1.0,
+  "experiment": "scenari-z-image-turbo-0d2f2aa1",
+  "what_changes": "prima: nostro motore Z-Image (coda) / dopo: nostro motore Z-Image (coda) | scenari: avvio a freddo (da processo spento a pronto); primo risultato (latenza di un'immagine, motore appena pronto); un'immagine a caldo; serie di un documentario: 12 immagini di fila con prompt diversi (lavori a giro, seme diverso), da spento",
+  "launched_at": "20261214-130940"
+ },
+ "case": "units_warm_scenari_z_image_turbo_0d2f2aa1",
+ "date": "2026-12-14",
+ "origin": "ours",
+ "source": "comando: <HOME>\\AppData\\Local\\Programs\\Python\\Python312\\python.exe <tutorial data>/scenario_driver.py <tutorial data>",
+ "artifacts": [
+  {
+   "type": "output",
+   "path": "<tutorial data>/scenari-z-image-turbo-0d2f2aa1-20261214-130940.log"
+  },
+  {
+   "type": "command",
+   "path": "<tutorial data>/scenari-z-image-turbo-0d2f2aa1-20261214-130940.comando.txt"
+  }
+ ],
+ "repetitions": 3,
+ "measured_values": [
+  0.221,
+  0.221,
+  0.221
+ ],
+ "spread_percent": 0.0,
+ "scenario": "warm_single",
+ "mode": "ours-after",
+ "comparison_key": "without_check_waits",
+ "engine": {
+  "origin": "config",
+  "commit": "not read (config folder)",
+  "branch": "none",
+  "folder": "<engine folder>",
+  "reason": "no engine activated by the workshop for \"images\" (officina_motore.json)"
+ },
+ "definition": {
+  "ready_status": "libraries loaded: yes; listening: yes; model loaded: no",
+  "ready_detected_by": "engine_signal",
+  "ready_signal": "launcher line after the engine is created (ComfyUI libraries loaded, queue listening)",
+  "source_time": "engine_timings",
+  "class_time": "without_check_waits",
+  "uncertainty_s": 0.05,
+  "comparison_key": "without_check_waits"
+ },
+ "hypothesis": "study rule z-image-turbo-ad9c987c: before-versus-after setting across all scenarios",
+ "experiment": "scenari-z-image-turbo-0d2f2aa1",
+ "test_seconds": 1775.5,
+ "memory_during_the_test_run": {
+  "shared_base_mb": 73,
+  "shared_peak_mb": 299,
+  "dedicated_base_mb": 821,
+  "dedicated_peak_mb": 16031,
+  "shared_beyond_margin": "no"
+ },
+ "paired_with": "z-image-turbo.condivisa_gb_scenario.0749513d64"
+}

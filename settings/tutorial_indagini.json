@@ -1,0 +1,199 @@
+{
+ "pattern": "Regole dell'utente 12/12/2026: (1) «la discrepanza tra i dati e' proprio un motivo di investigazione e studio (che poi si mettera' nel tutorial)»; (2) «dove c'e' un vuoto o una latenza, analizzare per renderla nulla migliorando le prestazioni». TAPPA FISSA «indagini» di ogni tutorial, dopo i confronti, per ogni famiglia e strumento. Il programma cerca da solo le discrepanze nei confronti a scenari e i tempi vuoti nella linea del tempo di ogni lavoro; per ognuna crea UNA indagine: misura delle fasi, diagnosi del modello dal punto unico (ipotesi nostre), esperimenti prima/dopo approvati in automatico. Le ipotesi si verificano con le misure, mai con il testo del modello. Letto da apidoc/tutorial/lab/inquiry_config.py.",
+ "no_mark": "none",
+ "approved_by": "program (automatic survey)",
+ "line_origin": "automatic investigation (timeline)",
+ "hypothesis_source": "automatic investigation",
+ "line_repeats": 3,
+ "composted_reason": "scenarios to be read TOGETHER: seconds = sum of the medians of the scenarios with those measurements (separate sessions: calculated value, not measured in a single run); noise = the highest of the parts",
+ "composted": [
+  {
+   "id": "from_off_to_first",
+   "name": "from process off to first result (startup + first result)",
+   "sum": [
+    "start",
+    "first"
+   ]
+  }
+ ],
+ "motif_signals": "timeline signals: «start» (process launched), «ready», «send» and «done» (protocol, with job number) are always marked by the program; the others are markers read from the mode's error lines and, if declared, from the engine log (text searched, {n} = job number if present). A signal never seen = «not measured».",
+ "signals": {
+  "images": {
+   "log": "none",
+   "markers": {
+    "start_of_calculation": "start of work",
+    "end_of_calculation": "end of calculation",
+    "saved": "saved"
+   }
+  },
+  "entry": {
+   "log": "none",
+   "markers": {
+    "start_of_calculation": "start of work",
+    "end_of_calculation": "end of calculation",
+    "saved": "saved"
+   }
+  },
+  "llm": {
+   "log": "none",
+   "markers": {
+    "start_of_calculation": "start of work",
+    "end_of_calculation": "end of calculation",
+    "saved": "saved"
+   }
+  }
+ },
+ "phase_reason": "phases per family: traced from one signal to the other (same job, first job of the session). They are used to say WHY one scenario loses.",
+ "phases": {
+  "images": [
+   {
+    "name": "process startup until ready",
+    "from": "start",
+    "a": "ready"
+   },
+   {
+    "name": "from job submitted to the start of the computation",
+    "from": "send",
+    "a": "start_of_calculation"
+   },
+   {
+    "name": "calculation",
+    "from": "start_of_calculation",
+    "a": "end_of_calculation"
+   },
+   {
+    "name": "from the end of the computation to the delivered result",
+    "from": "end_of_calculation",
+    "a": "done"
+   },
+   {
+    "name": "from job submitted to result",
+    "from": "send",
+    "a": "done"
+   }
+  ],
+  "entry": [
+   {
+    "name": "process startup until ready",
+    "from": "start",
+    "a": "ready"
+   },
+   {
+    "name": "from job submitted to the start of the computation",
+    "from": "send",
+    "a": "start_of_calculation"
+   },
+   {
+    "name": "calculation",
+    "from": "start_of_calculation",
+    "a": "end_of_calculation"
+   },
+   {
+    "name": "from job submitted to result",
+    "from": "send",
+    "a": "done"
+   }
+  ],
+  "llm": [
+   {
+    "name": "process startup until ready",
+    "from": "start",
+    "a": "ready"
+   },
+   {
+    "name": "from job submitted to the start of the computation",
+    "from": "send",
+    "a": "start_of_calculation"
+   },
+   {
+    "name": "calculation",
+    "from": "start_of_calculation",
+    "a": "end_of_calculation"
+   },
+   {
+    "name": "from job submitted to result",
+    "from": "send",
+    "a": "done"
+   }
+  ]
+ },
+ "empty_reason": "idle times measured on the timeline of each session: from the «from» signal of job n to the «to» signal of job n+step, summed per session («solo_primo»: only the first job of the session, because the jobs that follow wait in the queue for the ones before); weight = percentage of the session total; it is a gap worth investigating only if the weight exceeds the noise of the scenario (same rule as the noise of the measurements). Use of the graphics card over time: not measured (the reader measures memory, not usage).",
+ "empty": [
+  {
+   "id": "idle_between_jobs",
+   "name": "card idle between one job and the next",
+   "from": "done",
+   "a": "start_of_calculation",
+   "passo": 1,
+   "solutions": [
+    "queue_never_empty",
+    "overlap"
+   ]
+  },
+  {
+   "id": "waiting_at_intervals",
+   "name": "waiting time between the end of the computation and the delivered result (checking at intervals)",
+   "from": "end_of_calculation",
+   "a": "done",
+   "passo": 0,
+   "solutions": [
+    "event_driven_wake_up"
+   ]
+  },
+  {
+   "id": "non_overlapped_start",
+   "name": "process startup not overlapped with the job",
+   "from": "start",
+   "a": "ready",
+   "passo": 0,
+   "solutions": [
+    "warm_up"
+   ]
+  },
+  {
+   "id": "batch_warm_up",
+   "name": "warm-up before computing with the card idle",
+   "from": "send",
+   "a": "start_of_calculation",
+   "passo": 0,
+   "first_only": true,
+   "solutions": [
+    "overlap",
+    "warm_up"
+   ]
+  },
+  {
+   "id": "batch_saving",
+   "name": "batch saving after the computation",
+   "from": "end_of_calculation",
+   "a": "saved",
+   "passo": 0,
+   "solutions": [
+    "overlap"
+   ]
+  }
+ ],
+ "solutions": {
+  "event_driven_wake_up": "event-driven wake-up instead of interval polling",
+  "queue_never_empty": "queue never empty: the next job is already handed over before the current one finishes",
+  "overlap": "overlap: the CPU prepares job N+1 and saves job N while the GPU computes",
+  "warm_up": "warm-up at startup"
+ },
+ "workshop_input": "workshop entry: the hypothesis changes the code of an engine, not an option (the program tests it: files involved and measured objective)",
+ "texts": {
+  "section": "investigations",
+  "why": "{tool}, {scenario}: {what}. Why it happens (measured phases): {phases}",
+  "tried": "{tool}, {scenario}: what we tried: {hypothesis} -> {outcome}",
+  "discrepancy_chapter": "first_after",
+  "empty_chapter": "ottimizzazione"
+ },
+ "phase_validity_reason": "Regola dell'utente 12/12/2026: gli orari delle fasi vengono dagli orari scritti dal MOTORE (t_motore), riportati sull'orologio della sessione. Una scomposizione con una fase di durata nulla o negativa, o con marcatori timbrati all'arrivo tutti nello stesso istante, NON e' valida: non si usa per i tempi vuoti ne' per le indagini. Le indagini nate da fasi non valide si segnano «da rifare» e non vanno all'officina; i loro esperimenti si ritirano col motivo; la linea del tempo si rifa' una volta col codice corretto. Letto da apidoc/tutorial/lab/phase_check.py e inquiry_redo.py.",
+ "phase_validity": {
+  "not_valid": "invalid measurement: to be redone",
+  "same_instant": "{quanti} job markers for job {lavoro} stamped at the same arrival moment ({t} s): engine times missing",
+  "zero_duration": "phase «{fase}» of {secondi} s (nothing or negative)",
+  "withdrawn": "withdrawn: born from the survey {indagine}, based on invalid phases ({motivo})",
+  "redrawn_line": "timeline redone: the previous one had invalid phases ({motivo})",
+  "stop": "invalid phases (to redo)"
+ }
+}

@@ -1,0 +1,257 @@
+{
+ "pattern": "Decisione dell'utente 12/12/2026: OGNI tutorial ha il capitolo «Come lanciarlo» con DUE allegati veri, obbligati: (a) uno script di avvio minimo e commentato del NOSTRO motore ottimizzato, (b) il flusso per lo strumento standard della famiglia (immagini: workflow ComfyUI in JSON). Tutti e due partono dalla configurazione realmente usata nella prova migliore (record di misure/), mai scritta a mano; vanno VERIFICATI (sintassi + prova a secco), la prova vera sulla scheda resta «da eseguire» (Porta, tappa dimostrazioni). Letto da apidoc/tutorial/kit/.",
+ "no_mark": "none",
+ "folder": "attachments",
+ "kit_files": "kit.json",
+ "dry_run_test_seconds": 60,
+ "real_test": "to run",
+ "pattern_test_texts": "Stato della prova vera CALCOLATO dai dati (apidoc/tutorial/kit/proof.py): il valore «prova_vera» qui sopra e' solo lo stato aperto quando nessuna misura registrata prova la configurazione.",
+ "test_texts": {
+  "our_engine_origin": "ours",
+  "tried": "tested by the measurement {id}, {date}",
+  "wrapper_not_executed": "wrapper not executed",
+  "wrapper_executed": "wrapper executed",
+  "wrapper_not_applicable": "not applicable"
+ },
+ "script_name": "launcher_tool_py",
+ "flow_name": "workflow_tool_standard_json",
+ "description_header": "Attachments",
+ "description_line": "- {file}: {what}",
+ "what_script": "launcher of our optimized engine",
+ "what_flow": "workflow for {standard}",
+ "families": {
+  "images": {
+   "standard": "comfyui",
+   "pattern_values_from_the_engine": "Regola utente 12/12/2026: un valore che ha gia' una fonte si LEGGE da li', non si copia. Qui c'e' solo DOVE leggere i valori predefiniti del motore (file nella cartella del motore + posto nel codice, letto con ast in sola lettura, senza importare torch). Prima vale il record della misura, poi il motore. Valore non trovato = «non trovato: <fonte>» e allegato «da rivedere». Spiegazione dei tipi: apidoc/tutorial/kit/engine_values.py.",
+   "values_from_the_engine": {
+    "files": "pipelines.py",
+    "engine_key": "zimage",
+    "values": {
+     "steps": {
+      "assignment": [
+       "sampler",
+       "default_steps"
+      ],
+      "index": 1
+     },
+     "sampler": {
+      "assignment": [
+       "sampler",
+       "default_steps"
+      ],
+      "index": 0
+     },
+     "cfg": {
+      "call": "KSampler",
+      "topic": "cfg"
+     },
+     "scheduler": {
+      "call": "KSampler",
+      "topic": "scheduler"
+     },
+     "shift": {
+      "call": "ModelSamplingAuraFlow",
+      "topic": "shift",
+      "occurrence": "last"
+     }
+    }
+   },
+   "models_from_the_engine": {
+    "files": "pipelines.py",
+    "name": "ZIMAGE"
+   },
+   "recipe_keys": [
+    "prompt",
+    "seed"
+   ],
+   "key_aliases": {
+    "seed": "seed"
+   },
+   "default_output": "image.png",
+   "standard_flow": {
+    "1": {
+     "class_type": "UNETLoader",
+     "inputs": {
+      "unet_name": "@unet",
+      "weight_dtype": "default"
+     }
+    },
+    "2": {
+     "class_type": "CLIPLoader",
+     "inputs": {
+      "clip_name": "@clip",
+      "type": "lumina2"
+     }
+    },
+    "3": {
+     "class_type": "VAELoader",
+     "inputs": {
+      "vae_name": "@vae"
+     }
+    },
+    "4": {
+     "class_type": "ModelSamplingAuraFlow",
+     "inputs": {
+      "model": [
+       "1",
+       0
+      ],
+      "shift": "@shift"
+     }
+    },
+    "5": {
+     "class_type": "CLIPTextEncode",
+     "inputs": {
+      "text": "@prompt",
+      "clip": [
+       "2",
+       0
+      ]
+     }
+    },
+    "6": {
+     "class_type": "ConditioningZeroOut.",
+     "inputs": {
+      "conditioning": [
+       "5",
+       0
+      ]
+     }
+    },
+    "7": {
+     "class_type": "EmptySD3LatentImage",
+     "inputs": {
+      "width": "@larghezza",
+      "height": "@altezza",
+      "batch_size": 1
+     }
+    },
+    "8": {
+     "class_type": "KSampler",
+     "inputs": {
+      "model": [
+       "4",
+       0
+      ],
+      "seed": "@seed",
+      "steps": "@passi",
+      "cfg": "@cfg",
+      "sampler_name": "@sampler",
+      "scheduler": "@scheduler",
+      "positive": [
+       "5",
+       0
+      ],
+      "negative": [
+       "6",
+       0
+      ],
+      "latent_image": [
+       "7",
+       0
+      ],
+      "denoise": 1.0
+     }
+    },
+    "9": {
+     "class_type": "VAEDecode",
+     "inputs": {
+      "samples": [
+       "8",
+       0
+      ],
+      "vae": [
+       "3",
+       0
+      ]
+     }
+    },
+    "10": {
+     "class_type": "SaveImage",
+     "inputs": {
+      "images": [
+       "9",
+       0
+      ],
+      "filename_prefix": "@tool"
+     }
+    }
+   },
+   "engine_package": {
+    "pattern": "utente 17/12/2026: il nostro motore si pubblica su GitHub col tutorial. I moduli si COPIANO dal motore attivo (quello misurato) seguendo i suoi import; «sostituiti» = pezzi legati al nostro PC, presi da apidoc/tutorial/kit/engine_public. Licenza GPL-3.0 per questa cartella: il motore usa il codice di ComfyUI (GPL-3.0); il resto del repository resta MIT",
+    "input": "pipelines.py",
+    "replaced": [
+     "comfy_runtime.py",
+     "lora_extra.py"
+    ],
+    "engine_family": "zimage",
+    "group": {
+     "files": "coda_zimage.py",
+     "name": "GROUP"
+    },
+    "folder": "engine_tool",
+    "request_files": "prompts_tool_txt",
+    "license": "config/licenze/GPL-3.0.txt",
+    "words": {
+     "non-streaming load": "model file read the slow way"
+    },
+    "model_folders": {
+     "unet": "diffusion_models",
+     "clip": "text_encoders",
+     "vae": "vae"
+    },
+    "example_requests": [
+     "A fishing village at dawn, wooden boats on calm water, soft mist, wide photograph",
+     "A baker dusting flour over a round loaf, warm window light from the left, 50mm photograph",
+     "A prompt for a photo of a red vintage tram climbing a steep street in the rain, with reflections on the cobblestones.",
+     "A prompt for a 400mm photo of a snowy owl landing on a fence post with its wings open in cold winter light.",
+     "A prompt for a photo of a glass greenhouse filled with ferns and orchids, with morning sunlight coming through the glass panes.",
+     "An old clockmaker looking through a magnifying glass, brass gears on the bench, close-up photograph"
+    ]
+   }
+  }
+ },
+ "facts_texts": {
+  "requirements_section": "what it is and what it needs",
+  "quality_compared_section": "quality compared",
+  "launch_section": "how to launch it",
+  "memory": "{tool}: the memory it needs, measured in our tests: {need} GB",
+  "memory_unknown": "{tool}: the memory it needs was not measured",
+  "part_names": {
+   "unet": "the model",
+   "clip": "the text reader (text encoder)",
+   "vae": "the image decoder (VAE)"
+  },
+  "screen_line": "{what}: {name}",
+  "interpreter_screen": "Python",
+  "script_screen": "launcher",
+  "flow_screen": "workflow",
+  "memory_screen": "memory of the model",
+  "interpreter": "{tool} runs with the Python that comes with the program it needs, not with another one (its path is on the screen)",
+  "models": "{tool} needs these model files: {models}",
+  "qualita": "{tool}, quality judge on the same prompt and seed: reference ({before}) against variant ({after}): better {better}; defects of the reference: {left}; defects of the variant: {right}",
+  "quality_compared_to_review": " (verdict to review)",
+  "unnamed_defect": "a defect without a name in the catalog",
+  "quality_compared_missing": "{tool}: no quality comparison is available (we had no pair of judged images)",
+  "script": "{tool}: our optimized engine is published with this tutorial, together with its launcher (just double-click it and it walks you through): one text file, one prompt per line, one command, and a folder full of pictures; it uses the ComfyUI you already have installed; the settings are the same as in our best measured run ({setup}); options you can change: {options}",
+  "flow": "{tool}: attached workflow for {standard} with the same configuration ({setup})",
+  "real_test_closed": [
+   "executed",
+   "tested by the measurement"
+  ],
+  "real_test_text": "; real test on the card: {real}",
+  "launch_missing": "{tool}: attachments not available: {why}",
+  "requirements_chapter": "what_is_needed",
+  "quality_compared_chapter": "qualita",
+  "launch_chapter": "how_to_launch",
+  "group_flow": "{tool}: attached workflow for {standard} with {count} prompts in one go, the model loaded only once",
+  "our_test": "{tool}, what you download, tried by us from an empty folder: {count} different pictures with one command in {seconds} seconds, start included",
+  "test_group_better": "{tool} in {standard}, tried by us with {count} prompts: one at a time {alone} seconds, all in one workflow {together} seconds",
+  "test_group_equal": "{tool} in {standard}, tried by us with {count} prompts: putting them in one workflow makes no real difference ({alone} against {together} seconds)",
+  "minimum_gain_percent": 10,
+  "group_flow_screen": "workflow, many prompts"
+ },
+ "flow_group_name": "workflow_tool_standard_many_json",
+ "what_flow_group": "workflow for {standard}: many prompts in one go",
+ "what_engine": "our optimized engine"
+}

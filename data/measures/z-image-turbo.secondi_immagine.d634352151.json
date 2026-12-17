@@ -1,0 +1,53 @@
+{
+ "id": "z-image-turbo.secondi_immagine.d634352151",
+ "tool": "z-image-turbo",
+ "metric": "seconds_per_image",
+ "unit": "s",
+ "value": 16.3,
+ "condition": "before",
+ "settings": {
+  "prompt": "A prompt for a photo of a red fox sitting in a snowy forest at dawn in natural light.",
+  "seed": 1234,
+  "width": 1024,
+  "height": 1024,
+  "job": "studio-z-image-turbo-ad9c987c-rif",
+  "experiment": "studio-z-image-turbo-ad9c987c",
+  "what_changes": "Add \"cfg\": 0.5 to the job JSON (the old fixed value was 1.0 for Lightning/Turbo)",
+  "launched_at": "20261214-122410"
+ },
+ "case": "studio-z-image-turbo-ad9c987c",
+ "date": "2026-12-14",
+ "origin": "ours",
+ "source": "comando: <HOME>\\AppData\\Local\\Programs\\Python\\Python312\\python.exe <tutorial data>/queue_driver.py <tutorial data>/lavori.json#studio-z-image-turbo-ad9c987c-rif",
+ "artifacts": [
+  {
+   "type": "output",
+   "path": "<tutorial data>/studio-z-image-turbo-ad9c987c-20261214-122410.log"
+  },
+  {
+   "type": "command",
+   "path": "<tutorial data>/studio-z-image-turbo-ad9c987c-20261214-122410.comando.txt"
+  },
+  {
+   "type": "image",
+   "path": "<tutorial data>/studio-z-image-turbo-ad9c987c-rif.1.png"
+  }
+ ],
+ "repetitions": 3,
+ "measured_values": [
+  17.1,
+  16.3,
+  16.2
+ ],
+ "spread_percent": 2.8,
+ "hypothesis": "The 'cfg' setting in job_params.py is None by default, which is treated as 1.0; giving cfg a value below 1.0 may reduce the computation done in each step and shorten generation time.",
+ "experiment": "studio-z-image-turbo-ad9c987c",
+ "test_seconds": 220.1,
+ "memory_during_the_test_run": {
+  "shared_base_mb": 2538,
+  "shared_peak_mb": 304,
+  "dedicated_base_mb": 21130,
+  "dedicated_peak_mb": 17068,
+  "shared_beyond_margin": "no"
+ }
+}

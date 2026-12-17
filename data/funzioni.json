@@ -1,0 +1,1123 @@
+{
+ "z-image-turbo": [
+  {
+   "name": "Generating images from text prompts",
+   "what_it_does": "Creates images from text prompts; the Turbo variant uses only 8 NFEs for fast generation with 6B parameters.",
+   "inputs": "Prompt text, steps, dimensions",
+   "sources": [
+    "https://github.com/Aaryan-Kapoor/z-image-turbo",
+    "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo"
+   ],
+   "confirmations": 2,
+   "source_families": [
+    "official"
+   ],
+   "insolita": "no",
+   "type": "settings_comparison",
+   "executable": "yes",
+   "what_is_missing": "nothing",
+   "demonstration": "A prompt for a realistic portrait of a young woman wearing a red Hanfu and a golden phoenix headdress, holding a round folding fan, with a neon lightning-bolt lamp glowing above her left palm, set against a softly lit outdoor night background with a silhouetted tiered pagoda and blurred colorful lights in the distance."
+  },
+  {
+   "name": "Photorealistic image generation.",
+   "what_it_does": "Z-Image-Turbo produces strong photorealistic images while keeping very good aesthetic quality.",
+   "inputs": "Prompt text",
+   "sources": [
+    "http://arxiv.org/abs/2511.22699v5",
+    "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo"
+   ],
+   "confirmations": 2,
+   "source_families": [
+    "guide",
+    "official"
+   ],
+   "insolita": "no",
+   "type": "settings_comparison",
+   "executable": "yes",
+   "what_is_missing": "nothing",
+   "demonstration": "A prompt for a lifelike photo of an elderly fisherman repairing a net on a weathered wooden dock at dawn, with detailed skin, realistic reflections in the water, and golden-hour sunlight on his face."
+  },
+  {
+   "name": "Bilingual text rendering (English and Chinese)",
+   "what_it_does": "Z-Image-Turbo is very good at rendering complex Chinese and English text inside images accurately.",
+   "inputs": "Prompt text containing lettering",
+   "sources": [
+    "https://github.com/Aaryan-Kapoor/z-image-turbo",
+    "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo",
+    "https://news.ycombinator.com/item?id=46363477"
+   ],
+   "confirmations": 3,
+   "source_families": [
+    "forum",
+    "official"
+   ],
+   "insolita": "yes",
+   "type": "special_images",
+   "executable": "yes",
+   "what_is_missing": "nothing",
+   "demonstration": "A prompt for a neon sign in a rainy alley that reads 'OPEN' in English and '営業中' in Chinese, with realistic light reflecting off the wet pavement."
+  },
+  {
+   "name": "Prompt Enhancing & Reasoning",
+   "what_it_does": "Prompt Enhancer empowers the model with reasoning capabilities, enabling it to transcend surface-level descriptions and tap into underlying world knowledge.",
+   "inputs": "Simple or abstract prompt",
+   "sources": [
+    "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo"
+   ],
+   "confirmations": 1,
+   "source_families": [
+    "official"
+   ],
+   "insolita": "yes",
+   "type": "settings_comparison",
+   "executable": "yes",
+   "what_is_missing": "nothing",
+   "demonstration": "An image showing what might be found at the bottom of the ocean, with bioluminescent creatures and coral formations inferred from the description."
+  },
+  {
+   "name": "Creative image editing (Z-Image-Edit variant)",
+   "what_it_does": "Z-Image-Edit is a version fine-tuned for image editing work. It supports creative image-to-image generation that follows instructions, so you can make precise edits from natural language prompts.",
+   "inputs": "Source image, editing instruction prompt",
+   "sources": [
+    "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo"
+   ],
+   "confirmations": 1,
+   "source_families": [
+    "official"
+   ],
+   "insolita": "no",
+   "type": "modification",
+   "executable": "yes",
+   "what_is_missing": "Z-Image-Edit checkpoint",
+   "demonstration": "A photo of a living room in which a sofa is digitally moved to a different layout, following an instruction such as 'move the sofa to the left wall'."
+  },
+  {
+   "name": "Sub-second inference latency on enterprise GPUs",
+   "what_it_does": "Z-Image-Turbo gives sub-second inference latency on enterprise-grade H800 GPUs.",
+   "inputs": "Prompt text on H800 hardware",
+   "sources": [
+    "http://arxiv.org/abs/2511.22699v5",
+    "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo"
+   ],
+   "confirmations": 2,
+   "source_families": [
+    "guide",
+    "official"
+   ],
+   "insolita": "no",
+   "type": "not_runnable",
+   "executable": "no: none of our engine's experiment types covers it",
+   "what_is_missing": "nothing",
+   "demonstration": "nothing"
+  },
+  {
+   "name": "Runs on 16 GB VRAM consumer devices",
+   "what_it_does": "Z-Image-Turbo fits comfortably on consumer devices with 16G VRAM.",
+   "inputs": "Prompt text on consumer GPU",
+   "sources": [
+    "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo"
+   ],
+   "confirmations": 1,
+   "source_families": [
+    "official"
+   ],
+   "insolita": "no",
+   "type": "not_runnable",
+   "executable": "no: none of our engine's experiment types covers it",
+   "what_is_missing": "nothing",
+   "demonstration": "nothing"
+  },
+  {
+   "name": "Scalable Single-Stream DiT (S3-DiT) architecture",
+   "what_it_does": "It uses a single-stream architecture: the text, the visual semantic tokens, and the image VAE tokens are all joined together into one sequence, which uses model parameters more efficiently than dual-stream approaches do.",
+   "inputs": "Internal model design",
+   "sources": [
+    "http://arxiv.org/abs/2511.22699v5",
+    "https://github.com/Aaryan-Kapoor/z-image-turbo",
+    "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo"
+   ],
+   "confirmations": 3,
+   "source_families": [
+    "guide",
+    "official"
+   ],
+   "insolita": "yes",
+   "type": "not_runnable",
+   "executable": "no: none of our engine's experiment types covers it",
+   "what_is_missing": "nothing",
+   "demonstration": "nothing"
+  },
+  {
+   "name": "Decoupled-DMD few-step distillation",
+   "what_it_does": "Decoupled-DMD is the core distillation algorithm; it separates CFG Augmentation (the engine driving distillation) from Distribution Matching (the regularizer that ensures stability), enabling 8-step generation.",
+   "inputs": "Internal training algorithm",
+   "sources": [
+    "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo"
+   ],
+   "confirmations": 1,
+   "source_families": [
+    "official"
+   ],
+   "insolita": "yes",
+   "type": "not_runnable",
+   "executable": "no: none of our engine's experiment types covers it",
+   "what_is_missing": "nothing",
+   "demonstration": "nothing"
+  },
+  {
+   "name": "DMDR (Distribution Matching Distillation with Reinforcement Learning)",
+   "what_it_does": "DMDR combines RL and DMD together during post-training to improve semantic alignment, aesthetic quality, structural coherence, and high-frequency details.",
+   "inputs": "Internal training algorithm",
+   "sources": [
+    "https://github.com/Aaryan-Kapoor/z-image-turbo",
+    "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo"
+   ],
+   "confirmations": 2,
+   "source_families": [
+    "official"
+   ],
+   "insolita": "yes",
+   "type": "not_runnable",
+   "executable": "no: none of our engine's experiment types covers it",
+   "what_is_missing": "nothing",
+   "demonstration": "nothing"
+  },
+  {
+   "name": "Z-Image-Omni-Base (generation + editing foundation)",
+   "what_it_does": "A flexible base model that can both create new images and edit existing ones, offered as the most 'raw' starting point for fine-tuning by the community.",
+   "inputs": "Prompt or editing instruction",
+   "sources": [
+    "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo"
+   ],
+   "confirmations": 1,
+   "source_families": [
+    "official"
+   ],
+   "insolita": "no",
+   "type": "modification",
+   "executable": "yes",
+   "what_is_missing": "Z-Image-Omni-Base checkpoint (to be released)",
+   "demonstration": "nothing"
+  },
+  {
+   "name": "Whether Z-Image and Z-Image-Omni-Base can be fine-tuned.",
+   "what_it_does": "Z-Image and Z-Image-Omni-Base are marked as 'Easy' for fine-tuning; Z-Image-Turbo is marked 'N/A' (not fine-tunable).",
+   "inputs": "Training data and base weights",
+   "sources": [
+    "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo"
+   ],
+   "confirmations": 1,
+   "source_families": [
+    "official"
+   ],
+   "insolita": "no",
+   "type": "not_runnable",
+   "executable": "no: none of our engine's experiment types covers it",
+   "what_is_missing": "nothing",
+   "demonstration": "nothing"
+  },
+  {
+   "name": "Negative prompting.",
+   "what_it_does": "The Z-Image foundation model supports negative prompting effectively, while Z-Image-Turbo uses guidance_scale 0.0 and does not use negative prompts.",
+   "inputs": "Negative prompt text (foundation model only).",
+   "sources": [
+    "https://github.com/alexturkey/z-image-turbo-pascal-4gb",
+    "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo"
+   ],
+   "confirmations": 2,
+   "source_families": [
+    "official"
+   ],
+   "insolita": "no",
+   "type": "settings_comparison",
+   "executable": "yes",
+   "what_is_missing": "nothing",
+   "demonstration": "nothing"
+  },
+  {
+   "name": "Flash Attention 2 and Flash Attention 3 backends.",
+   "what_it_does": "The diffusers pipeline supports switching to Flash Attention 2 or Flash Attention 3 for better efficiency; SDPA is used by default.",
+   "inputs": "Code setting in pipeline.",
+   "sources": [
+    "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo"
+   ],
+   "confirmations": 1,
+   "source_families": [
+    "official"
+   ],
+   "insolita": "no",
+   "type": "settings_comparison",
+   "executable": "yes",
+   "what_is_missing": "nothing",
+   "demonstration": "nothing"
+  },
+  {
+   "name": "Model compilation for faster inference",
+   "what_it_does": "Compiling the DiT model makes inference faster, although the first run takes longer because of the compilation.",
+   "inputs": "Code setting in pipeline.",
+   "sources": [
+    "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo"
+   ],
+   "confirmations": 1,
+   "source_families": [
+    "official"
+   ],
+   "insolita": "no",
+   "type": "settings_comparison",
+   "executable": "yes",
+   "what_is_missing": "nothing",
+   "demonstration": "nothing"
+  },
+  {
+   "name": "CPU offloading for devices with limited memory.",
+   "what_it_does": "Enables CPU offloading via pipe.enable_model_cpu_offload() for running on devices with limited VRAM.",
+   "inputs": "Code setting in pipeline.",
+   "sources": [
+    "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo"
+   ],
+   "confirmations": 1,
+   "source_families": [
+    "official"
+   ],
+   "insolita": "no",
+   "type": "settings_comparison",
+   "executable": "yes",
+   "what_is_missing": "nothing",
+   "demonstration": "nothing"
+  },
+  {
+   "name": "ComfyUI ControlNet workflow (Fun Union ControlNet).",
+   "what_it_does": "Provides a ComfyUI workflow for guided image generation using the Z-Image-Turbo Fun Union ControlNet.",
+   "inputs": "Control signal image, prompt, ComfyUI workflow.",
+   "sources": [
+    "https://huggingface.co/Comfy-Org/Z-Image-Turbo"
+   ],
+   "confirmations": 1,
+   "source_families": [
+    "official"
+   ],
+   "insolita": "no",
+   "type": "vs_comfyui",
+   "executable": "yes",
+   "what_is_missing": "nothing",
+   "demonstration": "A generated image of a person in a dynamic pose matching a skeleton pose control input, shown next to the pose skeleton overlay."
+  },
+  {
+   "name": "GGUF quantization with Unsloth Dynamic 2.0.",
+   "what_it_does": "The GGUF quantized version of Z-Image-Turbo uses the Unsloth Dynamic 2.0 method, which keeps important layers at higher precision for state-of-the-art performance.",
+   "inputs": "Quantized model file",
+   "sources": [
+    "https://huggingface.co/unsloth/Z-Image-Turbo-GGUF"
+   ],
+   "confirmations": 1,
+   "source_families": [
+    "official"
+   ],
+   "insolita": "yes",
+   "type": "settings_comparison",
+   "executable": "yes",
+   "what_is_missing": "nothing",
+   "demonstration": "An image of a cute sloth painted in the style of Van Gogh's Starry Night, generated from a GGUF quantized Z-Image-Turbo model."
+  },
+  {
+   "name": "An 'abliterated' text encoder, meaning a version with the built-in censorship removed.",
+   "what_it_does": "An abliterated version of the Z-Image-Turbo text encoder using the p-e-w heretic method with 1000 trials, achieving KL Divergence of 0.0004 and refusal rate of 4/100, available in multiple GGUF quantization levels from F16 down to Q2_K.",
+   "inputs": "Prompt text with ablated text encoder",
+   "sources": [
+    "https://huggingface.co/BennyDaBall/Qwen3-4b-Z-Image-Turbo-AbliteratedV1"
+   ],
+   "confirmations": 1,
+   "source_families": [
+    "official"
+   ],
+   "insolita": "yes",
+   "type": "lora_weight",
+   "executable": "yes",
+   "what_is_missing": "nothing",
+   "demonstration": "An example image that would normally be blocked by a safety filter, showing that the modified text encoder lets the model produce it without refusing."
+  },
+  {
+   "name": "ControlNet Union (Canny, Depth, Pose, MLSD, Hed, Scribble, Gray).",
+   "what_it_does": "A ControlNet applied to Z-Image-Turbo supporting multiple control conditions: Canny edge, Depth, Pose, MLSD, Hed, Scribble, and Gray (in 2602 models).",
+   "inputs": "Control condition image (edge map, depth map, pose skeleton, and so on), prompt.",
+   "sources": [
+    "https://huggingface.co/alibaba-pai/Z-Image-Turbo-Fun-Controlnet-Union-2.1"
+   ],
+   "confirmations": 1,
+   "source_families": [
+    "official"
+   ],
+   "insolita": "no",
+   "type": "modification",
+   "executable": "yes",
+   "what_is_missing": "Z-Image-Turbo-Fun-Controlnet-Union-2.1 weights, VideoX-Fun",
+   "demonstration": "A generated image of a person standing in a park, with the pose skeleton from the control input overlaid, showing accurate body position matching."
+  },
+  {
+   "name": "ControlNet Tile model for super-resolution.",
+   "what_it_does": "A Tile ControlNet model trained on high-definition datasets up to 2048×2048 for super-resolution, distilled using an 8-step algorithm.",
+   "inputs": "Low-resolution image, Tile ControlNet weights",
+   "sources": [
+    "https://huggingface.co/alibaba-pai/Z-Image-Turbo-Fun-Controlnet-Union-2.1"
+   ],
+   "confirmations": 1,
+   "source_families": [
+    "official"
+   ],
+   "insolita": "yes",
+   "type": "filters_after",
+   "executable": "no: not runnable: the image engine has no filter or upscale step as a queued job",
+   "what_is_missing": "Z-Image-Turbo-Fun-Controlnet-Tile-2.1-8steps weights, VideoX-Fun",
+   "demonstration": "A side-by-side comparison showing a blurry, low-resolution photo of a detailed city skyline on the left and the same scene rendered in sharp, high-resolution detail on the right."
+  },
+  {
+   "name": "ControlNet inpainting mode.",
+   "what_it_does": "Supports inpainting mode when used together with ControlNet; a larger control_context_scale gives better image continuity.",
+   "inputs": "Source image, mask, pose control, inpaint prompt",
+   "sources": [
+    "https://huggingface.co/alibaba-pai/Z-Image-Turbo-Fun-Controlnet-Union-2.1"
+   ],
+   "confirmations": 1,
+   "source_families": [
+    "official"
+   ],
+   "insolita": "yes",
+   "type": "modification",
+   "executable": "yes",
+   "what_is_missing": "Z-Image-Turbo-Fun-Controlnet-Union-2.1 weights, VideoX-Fun",
+   "demonstration": "An image of a room where a masked area has been filled in with new furniture that matches the surrounding style, shown together with the original mask overlay."
+  },
+  {
+   "name": "ControlNet Lite models for lower-spec machines.",
+   "what_it_does": "Lite models apply control to fewer layers (3 layer blocks vs 15), resulting in weaker control but allowing larger control_context_scale values with more natural results, suitable for lower-spec machines.",
+   "inputs": "Control condition image, prompt.",
+   "sources": [
+    "https://huggingface.co/alibaba-pai/Z-Image-Turbo-Fun-Controlnet-Union-2.1"
+   ],
+   "confirmations": 1,
+   "source_families": [
+    "official"
+   ],
+   "insolita": "yes",
+   "type": "settings_comparison",
+   "executable": "yes",
+   "what_is_missing": "Z-Image-Turbo-Fun-Controlnet-Union-2.1-lite weights, VideoX-Fun",
+   "demonstration": "A generated image whose pose was controlled with the Lite ControlNet model, showing a natural-looking result with a relaxed but consistent body position."
+  },
+  {
+   "name": "ControlNet multi-resolution control images (512–1536)",
+   "what_it_does": "The 2601 ControlNet models use control images at multiple resolutions (512–1536) instead of a single resolution (512), which reduces artifacts and leakage of mask information.",
+   "inputs": "Control condition image at different resolutions.",
+   "sources": [
+    "https://huggingface.co/alibaba-pai/Z-Image-Turbo-Fun-Controlnet-Union-2.1"
+   ],
+   "confirmations": 1,
+   "source_families": [
+    "official"
+   ],
+   "insolita": "yes",
+   "type": "settings_comparison",
+   "executable": "yes",
+   "what_is_missing": "Z-Image-Turbo-Fun-Controlnet-Union-2.1-2601-8steps weights, VideoX-Fun",
+   "demonstration": "nothing"
+  },
+  {
+   "name": "ControlNet with Gray control condition (2602 models)",
+   "what_it_does": "Version 2602 adds support for Gray control as an extra control condition, alongside Canny, Depth, Pose, MLSD, Hed, and Scribble.",
+   "inputs": "Gray-scale control image, prompt.",
+   "sources": [
+    "https://huggingface.co/alibaba-pai/Z-Image-Turbo-Fun-Controlnet-Union-2.1"
+   ],
+   "confirmations": 1,
+   "source_families": [
+    "official"
+   ],
+   "insolita": "yes",
+   "type": "modification",
+   "executable": "yes",
+   "what_is_missing": "Z-Image-Turbo-Fun-Controlnet-Union-2.1-2602-8steps weights, VideoX-Fun",
+   "demonstration": "A gray structural guide image shown next to a finished color image that follows the gray guide for its layout and composition."
+  },
+  {
+   "name": "Z-Image Power Nodes: Style & Prompt Encoder with 100+ predefined styles",
+   "what_it_does": "A ComfyUI node library of over 100 predefined visual styles; selecting a style automatically handles prompting to shift the artistic direction while keeping subject and composition intact, browsable via a searchable gallery with thumbnails.",
+   "inputs": "Style selection, subject prompt",
+   "sources": [
+    "https://github.com/martin-rizzo/ComfyUI-ZImagePowerNodes"
+   ],
+   "confirmations": 1,
+   "source_families": [
+    "official"
+   ],
+   "insolita": "yes",
+   "type": "vs_comfyui",
+   "executable": "yes",
+   "what_is_missing": "Z-Image Power Nodes for ComfyUI.",
+   "demonstration": "A landscape painted in the style of a classical oil painting, with visible brush strokes and rich colors that the style encoder adds automatically."
+  },
+  {
+   "name": "Z-Image Power Nodes: Z-Sampler Turbo with consistency from 3 steps",
+   "what_it_does": "The Z-Sampler Turbo node keeps the image consistent from 3 steps onwards, so you can test prompts quickly with few steps, and you get high quality at 7+ steps.",
+   "inputs": "Prompt, step count setting",
+   "sources": [
+    "https://github.com/martin-rizzo/ComfyUI-ZImagePowerNodes"
+   ],
+   "confirmations": 1,
+   "source_families": [
+    "official"
+   ],
+   "insolita": "yes",
+   "type": "vs_comfyui",
+   "executable": "yes",
+   "what_is_missing": "Z-Image Power Nodes for ComfyUI.",
+   "demonstration": "nothing"
+  },
+  {
+   "name": "Z-Image Power Nodes: intensity control (contrast and saturation).",
+   "what_it_does": "The Intensity setting changes the strength of the starting noise. Values above 0.0 increase contrast and make edges sharper. Values below 0.0 give a softer, more washed-out image with less fine detail.",
+   "inputs": "Intensity value (positive or negative)",
+   "sources": [
+    "https://github.com/martin-rizzo/ComfyUI-ZImagePowerNodes"
+   ],
+   "confirmations": 1,
+   "source_families": [
+    "official"
+   ],
+   "insolita": "yes",
+   "type": "vs_comfyui",
+   "executable": "yes",
+   "what_is_missing": "Z-Image Power Nodes for ComfyUI.",
+   "demonstration": "Two versions of the same portrait side by side: one with high intensity, showing sharp contrast and strong edges, and one with negative intensity, showing a soft, muted, low-contrast look."
+  },
+  {
+   "name": "Z-Image Power Nodes: Intensity Bias.",
+   "what_it_does": "A companion parameter that calibrates the bias of the initial noise, affecting brightness and potentially in-focus appearance; usually kept at 0.0.",
+   "inputs": "Intensity Bias value",
+   "sources": [
+    "https://github.com/martin-rizzo/ComfyUI-ZImagePowerNodes"
+   ],
+   "confirmations": 1,
+   "source_families": [
+    "official"
+   ],
+   "insolita": "yes",
+   "type": "vs_comfyui",
+   "executable": "yes",
+   "what_is_missing": "Z-Image Power Nodes for ComfyUI.",
+   "demonstration": "nothing"
+  },
+  {
+   "name": "Z-Image Power Nodes: VAE Encode for Soft Inpainting",
+   "what_it_does": "A VAE encoder node for inpainting with Z-Image-specific parameters that encodes images into latent representation with an embedded mask for inpainting.",
+   "inputs": "Source image, inpainting mask",
+   "sources": [
+    "https://github.com/martin-rizzo/ComfyUI-ZImagePowerNodes"
+   ],
+   "confirmations": 1,
+   "source_families": [
+    "official"
+   ],
+   "insolita": "no",
+   "type": "vs_comfyui",
+   "executable": "yes",
+   "what_is_missing": "Z-Image Power Nodes for ComfyUI.",
+   "demonstration": "nothing"
+  },
+  {
+   "name": "Z-Image Power Nodes: Save Image with CivitAI-compatible metadata",
+   "what_it_does": "Saves generated images with the option to embed CivitAI-compatible metadata for easy sharing of generation parameters.",
+   "inputs": "Generated image.",
+   "sources": [
+    "https://github.com/martin-rizzo/ComfyUI-ZImagePowerNodes"
+   ],
+   "confirmations": 1,
+   "source_families": [
+    "official"
+   ],
+   "insolita": "yes",
+   "type": "vs_comfyui",
+   "executable": "yes",
+   "what_is_missing": "Z-Image Power Nodes for ComfyUI.",
+   "demonstration": "nothing"
+  },
+  {
+   "name": "Z-Image Power Nodes: My Top-10 Styles (one-click activation)",
+   "what_it_does": "A node that lets you save a list of your 10 favorite styles so you can turn on your most-used ones with a single click.",
+   "inputs": "Style selection from the user's top-10 list",
+   "sources": [
+    "https://github.com/martin-rizzo/ComfyUI-ZImagePowerNodes"
+   ],
+   "confirmations": 1,
+   "source_families": [
+    "official"
+   ],
+   "insolita": "no",
+   "type": "vs_comfyui",
+   "executable": "yes",
+   "what_is_missing": "Z-Image Power Nodes for ComfyUI.",
+   "demonstration": "nothing"
+  },
+  {
+   "name": "Z-Image Power Nodes: Empty Z-Image Latent Image (aspect ratio, scale, orientation).",
+   "what_it_does": "Creates an empty latent image of the right size for Z-Image, with a choice of aspect ratio, scale, and orientation.",
+   "inputs": "Aspect ratio, scale, and orientation settings",
+   "sources": [
+    "https://github.com/martin-rizzo/ComfyUI-ZImagePowerNodes"
+   ],
+   "confirmations": 1,
+   "source_families": [
+    "official"
+   ],
+   "insolita": "no",
+   "type": "vs_comfyui",
+   "executable": "yes",
+   "what_is_missing": "Z-Image Power Nodes for ComfyUI.",
+   "demonstration": "nothing"
+  },
+  {
+   "name": "Z-Image Power Nodes: Style String Injector",
+   "what_it_does": "Seamlessly integrates a chosen style into prompt text by accepting a string as input and modifying it based on the selected style.",
+   "inputs": "Prompt string, style selection",
+   "sources": [
+    "https://github.com/martin-rizzo/ComfyUI-ZImagePowerNodes"
+   ],
+   "confirmations": 1,
+   "source_families": [
+    "official"
+   ],
+   "insolita": "no",
+   "type": "vs_comfyui",
+   "executable": "yes",
+   "what_is_missing": "Z-Image Power Nodes for ComfyUI.",
+   "demonstration": "nothing"
+  },
+  {
+   "name": "Running on 4 GB VRAM via stable-diffusion.cpp (GTX 1050 Ti Pascal)",
+   "what_it_does": "Z-Image-Turbo Q8_0 GGUF runs on a 4 GB GTX 1050 Ti (Pascal, sm_61) with stable-diffusion.cpp, using CPU offload, memory-mapped weights, and loading the model to the GPU segment by segment. Peak GPU memory is 3057–3059 MiB, the process uses about 11 GB of system RAM, and each picture takes 188–193 s at 768×1344.",
+   "inputs": "Prompt text on 4 GB Pascal GPU with Windows",
+   "sources": [
+    "https://github.com/alexturkey/z-image-turbo-pascal-4gb"
+   ],
+   "confirmations": 1,
+   "source_families": [
+    "official"
+   ],
+   "insolita": "yes",
+   "type": "not_runnable",
+   "executable": "no: none of our engine's experiment types covers it",
+   "what_is_missing": "nothing",
+   "demonstration": "nothing"
+  },
+  {
+   "name": "cuDNN float32 VAE decode acceleration",
+   "what_it_does": "Decoding the VAE through NVIDIA's cuDNN float32 convolution shortens the VAE stage and reaches a PSNR of 71 to 73 dB when compared with a CPU float32 reference, and it falls back automatically from a full decode to a tiled decode.",
+   "inputs": "VAE decoding with cuDNN enabled.",
+   "sources": [
+    "https://github.com/alexturkey/z-image-turbo-pascal-4gb"
+   ],
+   "confirmations": 1,
+   "source_families": [
+    "official"
+   ],
+   "insolita": "yes",
+   "type": "not_runnable",
+   "executable": "no: none of our engine's experiment types covers it",
+   "what_is_missing": "nothing",
+   "demonstration": "nothing"
+  },
+  {
+   "name": "The Z-Image Carto web user interface, with LoRAs loaded dynamically.",
+   "what_it_does": "A local deployment WebUI supporting positive/negative prompts, aspect ratio presets (1:1, 2:3, 3:2, 9:16), custom dimensions 512–2048 aligned to 64 pixels, generation stop, LoRA import from browser with PEFT Adapter dynamic loading, layer validation, strength percentage control (0%–200%), and SQLite generation history.",
+   "inputs": "Prompt, dimensions, LoRA files, WebUI",
+   "sources": [
+    "https://github.com/ratszhu/Z-Image-Turbo-Carto"
+   ],
+   "confirmations": 1,
+   "source_families": [
+    "official"
+   ],
+   "insolita": "no",
+   "type": "vs_comfyui",
+   "executable": "yes",
+   "what_is_missing": "nothing",
+   "demonstration": "nothing"
+  },
+  {
+   "name": "The Z-Image Carto hardware and precision strategy (Apple Silicon, CUDA, CPU).",
+   "what_it_does": "Supports Apple Silicon with MPS and BF16 (VAE in FP32), NVIDIA CUDA with BF16 or FP16, automatic choice of offload strategy based on VRAM size (Sequential for under 16 GB, Model for 16 GB and above), and a CPU FP32 fallback.",
+   "inputs": "Hardware detection and configuration.",
+   "sources": [
+    "https://github.com/ratszhu/Z-Image-Turbo-Carto"
+   ],
+   "confirmations": 1,
+   "source_families": [
+    "official"
+   ],
+   "insolita": "no",
+   "type": "not_runnable",
+   "executable": "no: none of our engine's experiment types covers it",
+   "what_is_missing": "nothing",
+   "demonstration": "nothing"
+  },
+  {
+   "name": "Validation of the LoRA layer in Z-Image Carto.",
+   "what_it_does": "Checks LoRA A/B weight completeness before loading and verifies all target layers match the Z-Image Transformer, refusing partial-layer matches to prevent silent errors; only one LoRA active at a time.",
+   "inputs": "LoRA .safetensors file",
+   "sources": [
+    "https://github.com/ratszhu/Z-Image-Turbo-Carto"
+   ],
+   "confirmations": 1,
+   "source_families": [
+    "official"
+   ],
+   "insolita": "yes",
+   "type": "lora_weight",
+   "executable": "yes",
+   "what_is_missing": "nothing",
+   "demonstration": "nothing"
+  },
+  {
+   "name": "The Z-Image Carto generation history, which lets you reuse the parameters of an earlier run.",
+   "what_it_does": "SQLite-based generation history with pagination, storing LoRA name/ID/weight for later parameter reuse; deleting history also deletes corresponding image files.",
+   "inputs": "Generation results are stored in the database.",
+   "sources": [
+    "https://github.com/ratszhu/Z-Image-Turbo-Carto"
+   ],
+   "confirmations": 1,
+   "source_families": [
+    "official"
+   ],
+   "insolita": "no",
+   "type": "vs_comfyui",
+   "executable": "yes",
+   "what_is_missing": "nothing",
+   "demonstration": "nothing"
+  },
+  {
+   "name": "The Z-Image Carto API endpoints (FastAPI).",
+   "what_it_does": "Provides a REST API for status, generation, stopping generation, LoRA management (upload, list, delete), and retrieving history page by page.",
+   "inputs": "HTTP API requests.",
+   "sources": [
+    "https://github.com/ratszhu/Z-Image-Turbo-Carto"
+   ],
+   "confirmations": 1,
+   "source_families": [
+    "official"
+   ],
+   "insolita": "no",
+   "type": "vs_comfyui",
+   "executable": "yes",
+   "what_is_missing": "nothing",
+   "demonstration": "nothing"
+  },
+  {
+   "name": "One-click Windows installer with a Gradio WebUI (Low VRAM).",
+   "what_it_does": "A beginner-friendly Windows package with automatic hardware detection, setup wizard that saves configuration, automatic model download, isolated Python venv creation, and Gradio WebUI.",
+   "inputs": "Prompt text, Windows 10/11, one-click batch file",
+   "sources": [
+    "https://github.com/airesearch-official/Z-Image-Turbo-Windows"
+   ],
+   "confirmations": 1,
+   "source_families": [
+    "official"
+   ],
+   "insolita": "no",
+   "type": "vs_comfyui",
+   "executable": "yes",
+   "what_is_missing": "nothing",
+   "demonstration": "nothing"
+  },
+  {
+   "name": "Low-VRAM presets for 4GB, 6-8GB, and 10GB+ GPUs.",
+   "what_it_does": "4GB mode enables CPU offload, diffusion flash attention, VAE tiling, and direct VAE convolution with optional text encoder on CPU; 6-8GB enables CPU offload and flash attention with optional VAE tiling; 10GB+ uses lighter command for faster GPU usage.",
+   "inputs": "Choosing a VRAM preset in the user interface.",
+   "sources": [
+    "https://github.com/airesearch-official/Z-Image-Turbo-Windows"
+   ],
+   "confirmations": 1,
+   "source_families": [
+    "official"
+   ],
+   "insolita": "no",
+   "type": "settings_comparison",
+   "executable": "yes",
+   "what_is_missing": "nothing",
+   "demonstration": "nothing"
+  },
+  {
+   "name": "Background generation queue",
+   "what_it_does": "Lets you add new prompts while another image is still being generated; the queue shows running, queued, done, failed, stopped, and stopping states; it runs one job at a time to protect low-VRAM GPUs; it is managed by the local Python app, so refreshing the browser does not stop the queue.",
+   "inputs": "Multiple prompts queued through the UI.",
+   "sources": [
+    "https://github.com/airesearch-official/Z-Image-Turbo-Windows"
+   ],
+   "confirmations": 1,
+   "source_families": [
+    "official"
+   ],
+   "insolita": "no",
+   "type": "vs_comfyui",
+   "executable": "yes",
+   "what_is_missing": "nothing",
+   "demonstration": "nothing"
+  },
+  {
+   "name": "LoRA support via models\\loras\\ folder",
+   "what_it_does": "Supports Z-Image-compatible LoRA files placed in a dedicated folder; the UI passes the selected LoRAs to stable-diffusion.cpp using prompt tags and the configured LoRA model directory.",
+   "inputs": ".safetensors LoRA file, LoRA strength setting",
+   "sources": [
+    "https://github.com/airesearch-official/Z-Image-Turbo-Windows"
+   ],
+   "confirmations": 1,
+   "source_families": [
+    "official"
+   ],
+   "insolita": "no",
+   "type": "lora_weight",
+   "executable": "yes",
+   "what_is_missing": "nothing",
+   "demonstration": "nothing"
+  },
+  {
+   "name": "Experimental img2img (image-to-image generation).",
+   "what_it_does": "It uses the stable-diffusion.cpp --init-img and --strength options. The output size is matched automatically to the aspect ratio of the uploaded image. A strength between 0.50 and 0.60 is a practical range for edits that are clearly visible.",
+   "inputs": "Input image, prompt, strength value",
+   "sources": [
+    "https://github.com/airesearch-official/Z-Image-Turbo-Windows"
+   ],
+   "confirmations": 1,
+   "source_families": [
+    "official"
+   ],
+   "insolita": "yes",
+   "type": "modification",
+   "executable": "yes",
+   "what_is_missing": "nothing",
+   "demonstration": "A photo of a cat sitting on a windowsill repainted in an oil painting style, while keeping the cat's pose and the window arrangement unchanged."
+  },
+  {
+   "name": "Experimental inpainting (editing part of an image with a mask).",
+   "what_it_does": "It uses the stable-diffusion.cpp --init-img and --mask options. The user paints over the areas they want to change. Because Z-Image Turbo is not a dedicated inpainting model, the result may behave more like a masked img2img run than like a perfectly local edit.",
+   "inputs": "Source image, painted mask, inpaint prompt",
+   "sources": [
+    "https://github.com/airesearch-official/Z-Image-Turbo-Windows"
+   ],
+   "confirmations": 1,
+   "source_families": [
+    "official"
+   ],
+   "insolita": "yes",
+   "type": "modification",
+   "executable": "yes",
+   "what_is_missing": "nothing",
+   "demonstration": "A photo of a beach where the masked part of the sky has been repainted with dramatic sunset clouds, while the rest of the beach stays the same."
+  },
+  {
+   "name": "Hybrid backend setup (automatic and manual stable-diffusion.cpp)",
+   "what_it_does": "Automatically downloads recommended stable-diffusion.cpp backend files for beginners; advanced users can manually place binaries in sd_bin\\; supports both current sd-cli.exe and legacy sd.exe.",
+   "inputs": "Setup mode selection",
+   "sources": [
+    "https://github.com/airesearch-official/Z-Image-Turbo-Windows"
+   ],
+   "confirmations": 1,
+   "source_families": [
+    "official"
+   ],
+   "insolita": "no",
+   "type": "vs_comfyui",
+   "executable": "yes",
+   "what_is_missing": "nothing",
+   "demonstration": "nothing"
+  },
+  {
+   "name": "Metadata .txt file saved with each generated image",
+   "what_it_does": "Saves a metadata text file next to each generated image containing the prompt, seed, command, selected LoRAs, and timing.",
+   "inputs": "Generated image output.",
+   "sources": [
+    "https://github.com/airesearch-official/Z-Image-Turbo-Windows"
+   ],
+   "confirmations": 1,
+   "source_families": [
+    "official"
+   ],
+   "insolita": "no",
+   "type": "vs_comfyui",
+   "executable": "yes",
+   "what_is_missing": "nothing",
+   "demonstration": "nothing"
+  },
+  {
+   "name": "MCP Server (Model Context Protocol) integration",
+   "what_it_does": "Exposes image generation capabilities through the standardized Model Context Protocol, allowing AI assistants like Claude to generate images programmatically; supports stdio (local) and HTTP/SSE (remote) transport modes.",
+   "inputs": "MCP client request with prompt and parameters",
+   "sources": [
+    "https://github.com/Aaryan-Kapoor/z-image-turbo"
+   ],
+   "confirmations": 1,
+   "source_families": [
+    "official"
+   ],
+   "insolita": "yes",
+   "type": "not_runnable",
+   "executable": "no: none of our engine's experiment types covers it",
+   "what_is_missing": "nothing",
+   "demonstration": "nothing"
+  },
+  {
+   "name": "MCP tools: generate_image, get_model_info, update_model_config",
+   "what_it_does": "Provides generate_image (with prompt, width, height, steps, guidance_scale, seed), get_model_info (model status), and update_model_config (cache_dir, cpu_offload) as MCP tools; also exposes curated example prompts as a resource.",
+   "inputs": "MCP tool calls with parameters",
+   "sources": [
+    "https://github.com/Aaryan-Kapoor/z-image-turbo"
+   ],
+   "confirmations": 1,
+   "source_families": [
+    "official"
+   ],
+   "insolita": "yes",
+   "type": "not_runnable",
+   "executable": "no: none of our engine's experiment types covers it",
+   "what_is_missing": "nothing",
+   "demonstration": "nothing"
+  },
+  {
+   "name": "A web user interface with a glassmorphism design, smart presets, and real-time progress display.",
+   "what_it_does": "Premium dark UI with glassmorphism design, quick aspect ratio presets (1:1, 3:4, 16:9) and resolution presets (480p–1080p), sliders for dimensions/steps/guidance/seed, real-time generation tracking, custom model cache directory, and CPU offload option.",
+   "inputs": "Browser-based user interface interaction",
+   "sources": [
+    "https://github.com/Aaryan-Kapoor/z-image-turbo"
+   ],
+   "confirmations": 1,
+   "source_families": [
+    "official"
+   ],
+   "insolita": "no",
+   "type": "vs_comfyui",
+   "executable": "yes",
+   "what_is_missing": "nothing",
+   "demonstration": "nothing"
+  },
+  {
+   "name": "Native resolution support up to 2MP.",
+   "what_it_does": "Native support for resolutions up to 2MP (for example, 1024×1536 or 1440×1440).",
+   "inputs": "The width and height parameters.",
+   "sources": [
+    "https://github.com/Aaryan-Kapoor/z-image-turbo"
+   ],
+   "confirmations": 1,
+   "source_families": [
+    "official"
+   ],
+   "insolita": "no",
+   "type": "settings_comparison",
+   "executable": "yes",
+   "what_is_missing": "nothing",
+   "demonstration": "nothing"
+  },
+  {
+   "name": "MCP production configuration (lazy loading, TTL, concurrency limit)",
+   "what_it_does": "Configurable lazy loading (the model loads on the first request by default), automatic unloading after a number of idle minutes (model_ttl_minutes), a limit on concurrent requests to avoid GPU OOM, and a configurable log level.",
+   "inputs": "mcp_config.json settings",
+   "sources": [
+    "https://github.com/Aaryan-Kapoor/z-image-turbo"
+   ],
+   "confirmations": 1,
+   "source_families": [
+    "official"
+   ],
+   "insolita": "yes",
+   "type": "not_runnable",
+   "executable": "no: none of our engine's experiment types covers it",
+   "what_is_missing": "nothing",
+   "demonstration": "nothing"
+  },
+  {
+   "name": "Qwen 4B text encoder and FLUX VAE",
+   "what_it_does": "Uses the Qwen 4B language model for text conditioning and the Flux Autoencoder for image decoding.",
+   "inputs": "Internal model components",
+   "sources": [
+    "https://github.com/Aaryan-Kapoor/z-image-turbo"
+   ],
+   "confirmations": 1,
+   "source_families": [
+    "official"
+   ],
+   "insolita": "no",
+   "type": "not_runnable",
+   "executable": "no: none of our engine's experiment types covers it",
+   "what_is_missing": "nothing",
+   "demonstration": "nothing"
+  },
+  {
+   "name": "Integration with AURA, covering the local Generate and Autopilot features.",
+   "what_it_does": "Request to add Z-Image-Turbo as a local-server preset among the model choices in AURA's Generate and Autopilot, using the Turbo diffusion weights, the Qwen3-4B-Instruct-2507 encoder, and the FLUX.1 VAE with 8 steps and CFG 1.",
+   "inputs": "Prompt from AURA Generate or Autopilot",
+   "sources": [
+    "https://github.com/rupertgermann/ai-image-aura/issues/226"
+   ],
+   "confirmations": 1,
+   "source_families": [
+    "github"
+   ],
+   "insolita": "no",
+   "type": "not_runnable",
+   "executable": "no: none of our engine's experiment types covers it",
+   "what_is_missing": "nothing",
+   "demonstration": "nothing"
+  },
+  {
+   "name": "ai-toolkit standalone Diffusers inference example",
+   "what_it_does": "A self-contained example using Diffusers that generates an image with Z-Image Turbo from the provided prompt and generation settings and saves it as example.png, with optional notes on attention, compilation, and offloading work to the CPU.",
+   "inputs": "Python script execution",
+   "sources": [
+    "https://github.com/ostris/ai-toolkit/pull/1126"
+   ],
+   "confirmations": 1,
+   "source_families": [
+    "github"
+   ],
+   "insolita": "no",
+   "type": "not_runnable",
+   "executable": "no: none of our engine's experiment types covers it",
+   "what_is_missing": "nothing",
+   "demonstration": "nothing"
+  },
+  {
+   "name": "Z-Image-Turbo Helm chart for deploying on Kubernetes",
+   "what_it_does": "A Helm chart for deploying Z-Image-Turbo in a Kubernetes environment via openllm-setup.",
+   "inputs": "Kubernetes cluster, Helm chart",
+   "sources": [
+    "https://github.com/ScilifelabDataCentre/openllm-setup/pull/67"
+   ],
+   "confirmations": 1,
+   "source_families": [
+    "github"
+   ],
+   "insolita": "yes",
+   "type": "not_runnable",
+   "executable": "no: none of our engine's experiment types covers it",
+   "what_is_missing": "nothing",
+   "demonstration": "nothing"
+  },
+  {
+   "name": "macOS CoreAI model conversion (Apple Silicon)",
+   "what_it_does": "A reference conversion built with CoreAI that produces a 1024 px image in about 70 s on an M4 Max, reaching 42.3 dB PSNR against the fp32 reference; it stays on macOS because fp16 produces NaN values and the coreai-build compiler rejects bf16.",
+   "inputs": "Prompt text on Apple Silicon Mac",
+   "sources": [
+    "https://github.com/apple/coreai-models/issues/454"
+   ],
+   "confirmations": 1,
+   "source_families": [
+    "github"
+   ],
+   "insolita": "yes",
+   "type": "not_runnable",
+   "executable": "no: none of our engine's experiment types covers it",
+   "what_is_missing": "nothing",
+   "demonstration": "nothing"
+  },
+  {
+   "name": "DashScope API integration (Z-Image on Alibaba Cloud)",
+   "what_it_does": "Z-Image-Turbo is available through DashScope's native API endpoint for multimodal generation. A gateway problem was found where the z-image prefix was missing from the catalog, so routing had to be fixed to point at the correct DashScope native API.",
+   "inputs": "A request sent to the DashScope API.",
+   "sources": [
+    "https://github.com/yetone/magpie/issues/7834"
+   ],
+   "confirmations": 1,
+   "source_families": [
+    "github"
+   ],
+   "insolita": "yes",
+   "type": "not_runnable",
+   "executable": "no: none of our engine's experiment types covers it",
+   "what_is_missing": "nothing",
+   "demonstration": "nothing"
+  },
+  {
+   "name": "Inverse-and-Edit framework for text-guided image editing on Z-Image-Turbo",
+   "what_it_does": "A framework fine-tuning only 1.5–7% of Z-Image-Turbo parameters through two lightweight LoRA adapters (forward and backward), trained on fewer than 10K triplets from the HQ-Edit dataset, achieving the strongest editing alignment within the backbone family on PIE-Bench.",
+   "inputs": "Source image, editing instruction",
+   "sources": [
+    "http://arxiv.org/abs/2506.19103v2"
+   ],
+   "confirmations": 1,
+   "source_families": [
+    "guide"
+   ],
+   "insolita": "yes",
+   "type": "modification",
+   "executable": "yes",
+   "what_is_missing": "nothing",
+   "demonstration": "nothing"
+  },
+  {
+   "name": "OrbitQuant quantization for Z-Image-Turbo.",
+   "what_it_does": "A data-agnostic weight-activation quantizer using randomized permuted block-Hadamard rotation and Lloyd-Max codebooks that sets state of the art for post-training quantization of Z-Image-Turbo at several low-bit settings, pushing to W2A4 with usable quality.",
+   "inputs": "Quantized model weights",
+   "sources": [
+    "http://arxiv.org/abs/2607.02461v1"
+   ],
+   "confirmations": 1,
+   "source_families": [
+    "guide"
+   ],
+   "insolita": "yes",
+   "type": "settings_comparison",
+   "executable": "yes",
+   "what_is_missing": "nothing",
+   "demonstration": "nothing"
+  },
+  {
+   "name": "UltraText Bench evaluation of Z-Image-Turbo text rendering",
+   "what_it_does": "Benchmark evaluation showing that Z-Image-Turbo gains 3.81 clarity points over Z-Image-Base while losing 14.76 fidelity points for dense visual text rendering across English and Chinese prompts.",
+   "inputs": "Evaluation dataset with 432 prompts.",
+   "sources": [
+    "http://arxiv.org/abs/2610.09823v1"
+   ],
+   "confirmations": 1,
+   "source_families": [
+    "guide"
+   ],
+   "insolita": "yes",
+   "type": "not_runnable",
+   "executable": "no: none of our engine's experiment types covers it",
+   "what_is_missing": "nothing",
+   "demonstration": "nothing"
+  },
+  {
+   "name": "The Velocity Correction Framework, a method for making the model follow instructions more closely.",
+   "what_it_does": "A small correction model with fewer than 20M parameters that learns extra velocity adjustments at selected sampling steps for an unmodified (frozen) Z-Image-Turbo, improving instruction following by +17.60 percentage points in side-by-side comparisons while adding only 26.9 ms of extra time per image.",
+   "inputs": "A complex prompt with several subjects, interactions between them, or attributes tied to the wrong subject.",
+   "sources": [
+    "http://arxiv.org/abs/2610.12899v1"
+   ],
+   "confirmations": 1,
+   "source_families": [
+    "guide"
+   ],
+   "insolita": "yes",
+   "type": "settings_comparison",
+   "executable": "yes",
+   "what_is_missing": "nothing",
+   "demonstration": "nothing"
+  },
+  {
+   "name": "Browser-based online playground (z-img.net, z-image.app)",
+   "what_it_does": "Free browser-based demos that need no GPU and no setup, running through a hosted API; they offer fast photorealistic generation, accurate Chinese text rendering, no-login access, and a lightweight interface.",
+   "inputs": "Prompt text in browser",
+   "sources": [
+    "https://news.ycombinator.com/item?id=46070116",
+    "https://news.ycombinator.com/item?id=46077556"
+   ],
+   "confirmations": 2,
+   "source_families": [
+    "forum"
+   ],
+   "insolita": "no",
+   "type": "vs_comfyui",
+   "executable": "yes",
+   "what_is_missing": "nothing",
+   "demonstration": "nothing"
+  }
+ ]
+}

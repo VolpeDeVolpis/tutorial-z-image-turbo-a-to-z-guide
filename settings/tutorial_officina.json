@@ -1,0 +1,86 @@
+{
+ "what": "Officina in DUE TEMPI (utente 12/12/2026). Fase A, tappa «officina» dopo «indagini» e «miglioramenti» e PRIMA di scaletta e testo: per ogni ENTRATA (ipotesi che richiede una MODIFICA AL CODICE di un motore, con file coinvolti e obiettivo misurato) il modello (Claude via API, ruolo sotto, tetto di spesa del ponte) scrive la modifica come sostituzioni esatte; si applica in un git worktree su un ramo nuovo, si controlla (sintassi, prova a secco del motore del worktree, prove dichiarate prima/dopo, misura ALTERNATA prima/dopo a scenari con riscaldamento e ripetizioni, come i confronti degli esperimenti) e se e' meglio oltre il rumore si attiva SUBITO per il motore di prova del tutorial (le tappe che usano il motore si rifanno). Fase B, tappa «officina_dopo» dopo il «pacchetto»: la modifica gia' verificata va nella catena del documentario, documentazione e guide, avviso all'utente per presa visione; cio' che arriva solo qui e' un «aggiornamento disponibile» per la corsa dopo. Letto da apidoc/tutorial/workshop/.",
+ "no_mark": "none",
+ "role": "strong",
+ "role_reason": "utente 12/12: codice e analisi li fa Claude via API (ruolo «forte» = Claude Opus in config/impostazioni.json); il modello locale solo se le API di Claude mancano del tutto (sezione «officina» di config/tutorial_studio.json, se un giorno c'e')",
+ "maximum_attempts": 3,
+ "attempts_reason": "at most N attempts per hypothesis; each attempt receives the failure cause of the previous ones",
+ "truncated_redos": 2,
+ "truncated_redos_reason": "12/12: una risposta troncata dal limite di uscita e' un guasto della DOMANDA, non un esito della modifica: non conta come tentativo; la domanda si rifa' piu' PICCOLA (rifacimento 1: modifica minima in formato compatto; dal 2: un file alla volta), mai con il limite alzato; dopo N rifacimenti «troncata dopo N: non contato» con avviso e voce rimandata (apidoc/tutorial/workshop/ask.py, shrink.py). La spesa di ogni domanda resta nel registro dei consumi",
+ "characters_per_file": 24000,
+ "minimum_gain_percent": 5,
+ "noise_factor": 1.0,
+ "motif_thresholds": "come config/tutorial_applica.json: il guadagno deve superare il minimo e il rumore misurato x fattore; rumore non misurato = non si attiva",
+ "work_folder": "<folder>",
+ "state_files": "officina.json",
+ "reports": "reports",
+ "guide": "docs/modelli/officina",
+ "scenario_mode": "ours",
+ "scenario_mode_reason": "il modo di config/tutorial_scenari.json che lancia il motore: si lancia due volte, dalla cartella di prima e da quella del worktree (--cartella-motore), alternati",
+ "warm-up": true,
+ "warm_up_reason": "one session per side before the repetitions, discarded (PC disks and cache), like the queue warm-up workload",
+ "active_files": "dati/tutorial/officina/attivi.json",
+ "git_wait_s": 120,
+ "test_wait_s": 1800,
+ "forbidden_files": [
+  "guardia*.py",
+  "*lucchetto*",
+  "*gate*",
+  "*porta*",
+  "*turno*",
+  "wait_for_card",
+  "*.env",
+  "*chiav*",
+  "*secret*",
+  "*token*",
+  "*.json",
+  "*.bat",
+  "*.ps1"
+ ],
+ "forbidden_files_reason": "utente 12/12: vietato toccare lucchetto e Porta, file del turno, chiavi e config del PC; formati comuni (lucchetto, figli.jsonl, coda) leggibili dal Documentario principale",
+ "engines": {
+  "images": {
+   "repository": "<folder>",
+   "engine_folder_in_the_repository": "immagini_lab/motore",
+   "base_branch": "documentary-api",
+   "base_branch_reason": "12/12: per decisione dell'utente NON si fanno commit su api-documentario; ogni modifica su un ramo nuovo officina/<id> in un worktree",
+   "tests": {
+    "interpreter": "python",
+    "commands": [
+     [
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "tests/test_percorsi_catena.py",
+      "tests/test_guardia_rientro_figlio.py",
+      "tests/test_scrittore_zimage.py"
+     ]
+    ],
+    "comparison": "for a failed test: no new red tests compared with before the change",
+    "reason": "12/12: test_percorsi_catena, test_guardia_rientro_figlio e le prove del motore toccato (test_scrittore_zimage per coda_zimage: DA CONFERMARE dall'utente)"
+   },
+   "activation": {
+    "tutorial": true,
+    "tutorial_like": "attivi.json: le famiglie del tutorial lanciano il motore dalla cartella del worktree attivo (apidoc/tutorial/workshop/active.py)",
+    "documentary_chain": {
+     "switch": true,
+     "how": "files_in_the_copy",
+     "as_a_reason": "utente 12/12 (decisione data): attivare DOVE POSSIBILE anche nel motore della catena del documentario. Nessun commit su api-documentario: i file cambiati dal commit officina (gia' provato e misurato) si scrivono nell'albero della copia senza commit, solo se oggi sono identici alla base del commit (nessuna modifica di altri in corso); si annullano con git checkout -- <file> o tornando al commit «precedente» di attivi.json. Se non si puo': «non attivata: motivo» nell'avviso"
+    }
+   }
+  }
+ },
+ "bench_failure_reasons": [
+  "No module named (the requested module does not exist).",
+  "ModuleNotFoundError (Python could not find the requested module).",
+  "FileNotFoundError",
+  "bench fault"
+ ],
+ "truncation_reasons": [
+  "response truncated at the limit"
+ ],
+ "truncation_reasons_reason": "12/12: tentativi gia' registrati scartati perche' la risposta del modello e' stata troncata dal limite di uscita: al caricamento di officina.json non si contano e la voce torna da provare (revisit.recount)",
+ "bench_failure_reasons_reason": "utente 12/12: un tentativo scartato con questi motivi e' un guasto del banco (copia di lavoro che non parte, modulo o file mancante), non una modifica: al caricamento di officina.json non si conta e la voce torna da provare (apidoc/tutorial/workshop/step.py)"
+}

@@ -1,4 +1,6 @@
 __pycache__/
 *.pyc
-images/
-launcher_settings.json
+.env
+*.key
+*.pem
+secrets*

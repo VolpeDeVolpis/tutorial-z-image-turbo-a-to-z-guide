@@ -1,0 +1,42 @@
+{
+ "id": "z-image-turbo.vram_gb.4f7b7d784d",
+ "tool": "z-image-turbo",
+ "metric": "vram_gb",
+ "unit": "GB",
+ "value": 16.64,
+ "condition": "only",
+ "settings": {
+  "experiment": "ricerca-z-image-turbo-8ddc1b47",
+  "what_changes": "passi: 8 / 9 (stesso prompt e seme, una sola cosa cambia)",
+  "launched_at": "20261214-043216",
+  "measure": "peak of the dedicated memory over the whole test (all jobs)",
+  "dedicated_base_mb": 24031
+ },
+ "case": "ricerca-z-image-turbo-8ddc1b47",
+ "date": "2026-12-14",
+ "origin": "ours",
+ "source": "sorveglianza della prova: <HOME>\\AppData\\Local\\Programs\\Python\\Python312\\python.exe <tutorial data>/queue_driver.py <tutorial data>/lavori.json",
+ "artifacts": [
+  {
+   "type": "image",
+   "path": "<tutorial data>/ricerca-z-image-turbo-8ddc1b47-v2.1.png"
+  },
+  {
+   "type": "image",
+   "path": "<tutorial data>/ricerca-z-image-turbo-8ddc1b47-v1.1.png"
+  },
+  {
+   "type": "image",
+   "path": "<tutorial data>/ricerca-z-image-turbo-8ddc1b47-rif.1.png"
+  }
+ ],
+ "experiment": "ricerca-z-image-turbo-8ddc1b47",
+ "hypothesis": "using fewer inference steps reduces generation time proportionally | Using the 8-step distilled model will produce clearer images with reasonable composition compared to using more steps. | Raising steps from 9 to a higher value will not significantly improve output quality",
+ "engine": {
+  "origin": "workshop",
+  "commit": "7634a32ce67a285505c134946d979ae34897f741",
+  "branch": "officina/studio-z-image-turbo-a9a304de-3-rimisura",
+  "folder": "<engine folder>",
+  "reason": "engine activated by the workshop for the tutorial"
+ }
+}
