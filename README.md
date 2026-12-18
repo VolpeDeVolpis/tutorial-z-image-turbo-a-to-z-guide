@@ -54,14 +54,7 @@ Verdict: cold start (from process off to ready): not demonstrated: remeasure aft
 
 Hypothesis: search rule z-image-turbo-1d4d313d: before-versus-after setting across all scenarios
 
-Verdict: non eseguibile: nostro motore Z-Image (coda): impostazioni prima/dopo della regola non lette dalla misura; nostro motore Z-Image (coda): impostazioni prima/dopo della regola non lette dalla misura
-
-| scenario | before (s) | after (s) | factor | noise % | beyond noise | verdict |
-|---|---|---|---|---|---|---|
-| cold_start | None | None | None | None | None | non eseguibile: nostro motore Z-Image (coda): impostazioni prima/dopo della regola non lette dalla misura; nostro motore Z-Image (coda): impostazioni prima/dopo della regola non lette dalla misura |
-| first_result | None | None | None | None | None | non eseguibile: nostro motore Z-Image (coda): impostazioni prima/dopo della regola non lette dalla misura; nostro motore Z-Image (coda): impostazioni prima/dopo della regola non lette dalla misura |
-| warm_single | None | None | None | None | None | non eseguibile: nostro motore Z-Image (coda): impostazioni prima/dopo della regola non lette dalla misura; nostro motore Z-Image (coda): impostazioni prima/dopo della regola non lette dalla misura |
-| real_job | None | None | None | None | None | non eseguibile: nostro motore Z-Image (coda): impostazioni prima/dopo della regola non lette dalla misura; nostro motore Z-Image (coda): impostazioni prima/dopo della regola non lette dalla misura |
+Not measured in this run: no result to compare.
 
 ### scenari-z-image-turbo-0d2f2aa1 (z-image-turbo)
 
@@ -168,4 +161,4 @@ States: not enabled: 40, pending: 121
 
 ## Notes
 
-- nessuno
+- none
